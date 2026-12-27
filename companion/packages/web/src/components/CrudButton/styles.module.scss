@@ -1,0 +1,24 @@
+@use "scss/meta" as *;
+
+.wrapperClasses {
+  display: flex;
+  @include print-style {
+    display: none;
+  }
+}
+
+.saving {
+  margin-left: 0.3em;
+}
+
+.linkButton {
+  font-weight: 600;
+  color: var(--accent);
+  border: 0;
+  background: transparent;
+  font-size: 1em;
+  padding: .25rem 0;
+  min-height: 44px;
+  font-size: .925rem;
+  &:disabled { opacity: .5; }
+}

@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: CC0-1.0
+# Dell OVTI5678 RGB-IR with the software ISP. The 10-bit black pedestal
+# of about 64 becomes 16 in the 8-bit statistics (4122 in this 16-bit field).
+# Colour sums are normalised to the same scale by 0001-colour-exposure.patch.
+# Keep automatic white balance; meter linear light with headroom for broad
+# highlights instead of the upstream five-bin midpoint target.
+%YAML 1.1
+---
+version: 1
+algorithms:
+  - BlackLevel:
+      blackLevel: 4122
+  - Awb:
+  - Ccm:
+      ccms:
+        - ct: 5000
+          ccm: [1.81986320, -0.77644408, -0.04341904, -0.12864910, 1.56615222, -0.43750316, -0.13377318, -0.78377765, 1.91755080]
+  - Adjust:
+  - Agc:
+      targetMean: 0.22
+      highlightQuantile: 0.999
+      highlightTarget: 0.72
+...

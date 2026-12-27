@@ -1,0 +1,17 @@
+services:
+  catalogs:
+    image: halloinge-design-systems:20261227-1
+    pull_policy: never
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    expose:
+      - "8080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

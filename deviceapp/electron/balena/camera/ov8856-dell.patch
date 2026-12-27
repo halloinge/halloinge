@@ -1,0 +1,128 @@
+--- a/ov8856.c
++++ b/ov8856.c
+@@ -4,6 +4,7 @@
+ #include <linux/acpi.h>
+ #include <linux/clk.h>
+ #include <linux/delay.h>
++#include <linux/dmi.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/i2c.h>
+ #include <linux/module.h>
+@@ -1423,6 +1424,7 @@
+ 
+ 	struct clk		*xvclk;
+ 	struct gpio_desc	*reset_gpio;
++	struct gpio_desc *powerdown_gpio;
+ 	struct regulator_bulk_data supplies[ARRAY_SIZE(ov8856_supply_names)];
+ 
+ 	/* V4L2 Controls */
+@@ -2059,13 +2061,20 @@
+ 	return ret;
+ }
+ 
++static bool ov8856_acpi_manages_power(struct device *dev)
++{
++    return is_acpi_node(dev_fwnode(dev)) &&
++           !(dmi_match(DMI_SYS_VENDOR, "Dell Inc.") &&
++             dmi_match(DMI_PRODUCT_NAME, "Latitude 7320 Detachable"));
++}
++
+ static int ov8856_power_on(struct device *dev)
+ {
+ 	struct v4l2_subdev *sd = dev_get_drvdata(dev);
+ 	struct ov8856 *ov8856 = to_ov8856(sd);
+ 	int ret;
+ 
+-	if (is_acpi_node(dev_fwnode(dev)))
++	if (ov8856_acpi_manages_power(dev))
+ 		return 0;
+ 
+ 	ret = clk_prepare_enable(ov8856->xvclk);
+@@ -2086,6 +2095,8 @@
+ 		goto disable_clk;
+ 	}
+ 
++	gpiod_set_value_cansleep(ov8856->powerdown_gpio, 0);
++	usleep_range(2000, 2500);
+ 	gpiod_set_value_cansleep(ov8856->reset_gpio, 0);
+ 	usleep_range(1500, 1800);
+ 
+@@ -2103,10 +2114,11 @@
+ 	struct v4l2_subdev *sd = dev_get_drvdata(dev);
+ 	struct ov8856 *ov8856 = to_ov8856(sd);
+ 
+-	if (is_acpi_node(dev_fwnode(dev)))
++	if (ov8856_acpi_manages_power(dev))
+ 		return 0;
+ 
+ 	gpiod_set_value_cansleep(ov8856->reset_gpio, 1);
++	gpiod_set_value_cansleep(ov8856->powerdown_gpio, 1);
+ 	regulator_bulk_disable(ARRAY_SIZE(ov8856_supply_names),
+ 			       ov8856->supplies);
+ 	clk_disable_unprepare(ov8856->xvclk);
+@@ -2266,7 +2278,11 @@
+ 	if (!fwnode)
+ 		return -ENXIO;
+ 
+-	ov8856->xvclk = devm_v4l2_sensor_clk_get_legacy(dev, "xvclk", false, 0);
++	if (!ov8856_acpi_manages_power(dev) && is_acpi_node(fwnode)) {
++        ov8856->xvclk = devm_v4l2_sensor_clk_get(dev, NULL);
++	} else {
++        ov8856->xvclk = devm_v4l2_sensor_clk_get_legacy(dev, "xvclk", false, 0);
++	}
+ 	if (IS_ERR(ov8856->xvclk))
+ 		return dev_err_probe(dev, PTR_ERR(ov8856->xvclk),
+ 				     "could not get xvclk clock\n");
+@@ -2276,7 +2292,9 @@
+ 		dev_warn(dev, "external clock rate %u is unsupported",
+ 			 xvclk_rate);
+ 
+-	if (!is_acpi_node(fwnode)) {
++	if (!ov8856_acpi_manages_power(dev)) {
++		ov8856->powerdown_gpio = devm_gpiod_get_optional(dev, "powerdown", GPIOD_OUT_HIGH);
++		if (IS_ERR(ov8856->powerdown_gpio)) return PTR_ERR(ov8856->powerdown_gpio);
+ 		ov8856->reset_gpio = devm_gpiod_get_optional(dev, "reset",
+ 							     GPIOD_OUT_LOW);
+ 		if (IS_ERR(ov8856->reset_gpio))
+@@ -2357,7 +2375,9 @@
+ 	pm_runtime_disable(ov8856->dev);
+ 	mutex_destroy(&ov8856->mutex);
+ 
+-	ov8856_power_off(ov8856->dev);
++	if (!pm_runtime_status_suspended(ov8856->dev))
++		ov8856_power_off(ov8856->dev);
++	pm_runtime_set_suspended(ov8856->dev);
+ }
+ 
+ static int ov8856_probe(struct i2c_client *client)
+@@ -2413,6 +2433,11 @@
+ 		goto probe_error_v4l2_ctrl_handler_free;
+ 	}
+ 
++	/* Set the device's state to active if it's in D0 state. */
++	if (full_power)
++		pm_runtime_set_active(ov8856->dev);
++	pm_runtime_enable(ov8856->dev);
++	pm_runtime_get_noresume(ov8856->dev);
+ 	ret = v4l2_async_register_subdev_sensor(&ov8856->sd);
+ 	if (ret < 0) {
+ 		dev_err(ov8856->dev, "failed to register V4L2 subdev: %d",
+@@ -2420,15 +2445,13 @@
+ 		goto probe_error_media_entity_cleanup;
+ 	}
+ 
+-	/* Set the device's state to active if it's in D0 state. */
+-	if (full_power)
+-		pm_runtime_set_active(ov8856->dev);
+-	pm_runtime_enable(ov8856->dev);
+-	pm_runtime_idle(ov8856->dev);
++	pm_runtime_put(ov8856->dev);
+ 
+ 	return 0;
+ 
+ probe_error_media_entity_cleanup:
++	pm_runtime_put_noidle(ov8856->dev);
++	pm_runtime_disable(ov8856->dev);
+ 	media_entity_cleanup(&ov8856->sd.entity);
+ 
+ probe_error_v4l2_ctrl_handler_free:

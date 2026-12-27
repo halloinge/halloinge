@@ -1,0 +1,12 @@
+.meter {
+  display: grid;
+  gap: 0.4rem;
+  width: min(100%, 34rem);
+  margin: 0 auto;
+  font-size: 1.25rem;
+  meter {
+    width: 100%;
+    height: 1.7rem;
+    accent-color: #67d5ff;
+  }
+}

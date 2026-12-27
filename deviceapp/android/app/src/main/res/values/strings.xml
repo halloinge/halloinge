@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hallo Inge</string>
+    <string name="offline_title">Keine Verbindung</string>
+    <string name="offline_message">Hallo Inge kann gerade nicht geladen werden. Prüfe die Internetverbindung und versuche es erneut.</string>
+    <string name="retry">Erneut versuchen</string>
+</resources>

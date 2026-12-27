@@ -1,0 +1,35 @@
+{
+  "name": "@halloinge/helpers",
+  "version": "1.225.0",
+  "main": "build/bundle.js",
+  "module": "build/bundle.mjs",
+  "types": "dist/bundle.d.ts",
+  "files": [
+    "build",
+    "dist"
+  ],
+  "scripts": {
+    "test": "TZ=Europe/Berlin vitest run src",
+    "prepack": "npm run build",
+    "_clear": "node -e \"require('node:fs').rmSync('build/compiled', {recursive:true, force:true})\"",
+    "_tsc": "tsc --resolveJsonModule",
+    "_make-bundle": "rollup --config",
+    "build": "npm run _clear && npm run _tsc && npm run _make-bundle",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix"
+  },
+  "dependencies": {
+    "@rollup/plugin-json": "^6.1.0",
+    "date-fns": "^2.29.3",
+    "date-fns-tz": "^2.0.0",
+    "rollup": "^3.2.5",
+    "rollup-plugin-dts": "^5.3.0",
+    "rrule": "^2.7.1",
+    "typescript": "^5.2.2"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.9"
+  },
+  "license": "MIT",
+  "private": true
+}

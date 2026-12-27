@@ -1,0 +1,23 @@
+.scenariosApp {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow-y: auto;
+  background: #080a0f;
+  color: #f5f7fb;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.scenariosAppActive {
+  z-index: 1200;
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.content {
+  min-height: 100%;
+  padding: clamp(8rem, 15vh, 9.5rem) clamp(0.25rem, 1vw, 1rem) 3rem;
+}

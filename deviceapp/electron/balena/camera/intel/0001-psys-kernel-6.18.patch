@@ -1,0 +1,24 @@
+--- a/drivers/media/pci/intel/ipu6/psys/ipu6-psys.c
++++ b/drivers/media/pci/intel/ipu6/psys/ipu6-psys.c
+@@ -542,6 +542,13 @@
+ 					unsigned int psys_divisor,
+ 					unsigned int psys_qos_floor)
+ {
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 16, 0)
++	/* Mainline's clock descriptor is read-only. The core owns the fixed
++	 * clock; the old PSYS code already omits the hardware DVFS write on
++	 * these kernels, so do not write its requested ratio into rodata. */
++	dev_dbg(&isp->psys->auxdev.dev, "Core-managed PSYS clock (requested %u/%u)\n",
++		psys_divisor, psys_qos_floor);
++#else
+ 	struct ipu6_buttress_ctrl *ctrl = isp->psys->ctrl;
+ 
+ 	mutex_lock(&isp->buttress.power_mutex);
+@@ -565,6 +572,7 @@
+ #endif
+ out_mutex_unlock:
+ 	mutex_unlock(&isp->buttress.power_mutex);
++#endif
+ }
+ 
+ static void ipu_buttress_set_psys_freq(struct ipu6_device *isp,

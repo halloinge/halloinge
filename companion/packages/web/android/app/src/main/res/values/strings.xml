@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Hallo Inge Companion</string>
+    <string name="title_activity_main">Hallo Inge Companion</string>
+    <string name="package_name">com.halloinge.companion</string>
+    <string name="custom_url_scheme">com.halloinge.companion</string>
+</resources>

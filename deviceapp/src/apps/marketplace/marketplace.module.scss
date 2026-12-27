@@ -1,0 +1,165 @@
+@use "../../scss/device-ui" as ui;
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  min-height: 0;
+  color: ui.$text;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.header {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(12rem, auto) minmax(0, 1fr) 12rem;
+  align-items: center;
+  gap: ui.$space-3;
+  padding: ui.$space-3;
+}
+
+.card {
+  width: min(94%, 68rem);
+  margin: auto;
+  padding: ui.$space-4;
+  text-align: center;
+  overflow-y: auto;
+
+  p {
+    margin: ui.$space-5 auto 0;
+    font-size: clamp(1.75rem, 3.5vw, 3rem);
+    line-height: 1.35;
+    text-wrap: balance;
+    color: ui.$text-secondary;
+  }
+}
+
+.listContent,
+.choices,
+.entry {
+  width: min(92%, 68rem);
+  padding: ui.$space-2;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: ui.$space-3;
+  overflow-y: auto;
+}
+
+.listContent {
+  flex: 1;
+  > * { flex-shrink: 0; }
+  flex-direction: column;
+}
+
+.listContent button,
+.choices button,
+.entry button[type="submit"],
+.entry input {
+  min-height: clamp(4.5rem, 10dvh, 6rem);
+  padding: ui.$space-2 ui.$space-4;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.empty {
+  color: ui.$text-secondary;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  margin-block: auto;
+}
+
+.list {
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  list-style: none;
+  font-size: clamp(1.3rem, 2.5vw, 2rem);
+  font-weight: 650;
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: ui.$space-3;
+    min-height: clamp(3.75rem, 9dvh, 6.5rem);
+    padding-block: ui.$space-2;
+    border-bottom: 0.125rem solid ui.$border;
+  }
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: ui.$space-1;
+    color: #8be2bc;
+    white-space: nowrap;
+  }
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  margin: auto;
+
+  button {
+    overflow-wrap: anywhere;
+    min-width: 0;
+    min-height: clamp(5rem, 16dvh, 10rem);
+  }
+
+  .selected {
+    @include ui.focus-ring;
+  }
+
+  button[tabindex="-1"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+.entry {
+  margin-block: ui.$space-2;
+  flex: none;
+
+  input {
+    @include ui.surface;
+    min-width: 0;
+    flex: 1;
+    border-radius: ui.$radius-control;
+    border-width: ui.$control-border-width;
+
+    &:focus {
+      @include ui.focus-ring;
+    }
+  }
+}
+
+@media (max-width: 800px) {
+  .header {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.frameNotice {
+  margin: 0 ui.$space-3 ui.$space-3;
+  color: ui.$text-secondary;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  text-align: center;
+}
+
+.frame {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  border-top: 0.125rem solid ui.$border;
+}

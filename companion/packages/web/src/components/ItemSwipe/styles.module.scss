@@ -1,0 +1,36 @@
+.motionWrapper {
+  display: flex;
+  width: 130%;
+}
+.navLink {
+  display: flex;
+  width: 100%;
+}
+
+.deleteQuestionRemove {
+  width: 30%;
+  background: var(--danger);
+  color: #fff;
+  position: relative;
+  > div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+  }
+
+  &::after {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0;
+    right: -299%;
+    bottom: 0;
+    width: 300%;
+    background: var(--danger);
+  }
+}
+
+.deleteIcon {
+  display: block;
+}

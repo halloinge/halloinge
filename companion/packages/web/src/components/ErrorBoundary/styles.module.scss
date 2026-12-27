@@ -1,0 +1,12 @@
+.errorWrapper {
+  max-width: 34rem;
+  margin: auto;
+  padding: 1.5rem;
+  max-height: 100dvh;
+  overflow: auto;
+
+  pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}

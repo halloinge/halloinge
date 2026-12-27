@@ -1,0 +1,9 @@
+body { background: #141b24; color: #f4f7fa; font: 1.15rem/1.45 system-ui, sans-serif; margin: 0; }
+main { margin: auto; max-width: 28rem; padding: 1.2rem; }
+h1 { font-size: 1.8rem; }
+h1, p { margin: 0 0 1rem; }
+#status { color: #cae1fc; overflow-wrap: anywhere; }
+input, select, button { display: block; width: 100%; min-height: 3.5rem; box-sizing: border-box; padding: .6rem; margin: .25rem 0 1.1rem; font: inherit; border: 2px solid #b5c4d6; border-radius: .65rem; }
+button { background: #2361ad; color: white; font-weight: bold; cursor: pointer; }
+button:disabled { background: #384354; }
+:focus-visible { outline: 4px solid #ffc44c; outline-offset: 3px; }

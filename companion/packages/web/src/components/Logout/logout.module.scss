@@ -1,0 +1,13 @@
+.logout {
+  min-height: 100dvh;
+  align-content: center;
+  overflow-wrap: anywhere;
+
+  [data-slot="actions"] {
+    justify-content: center;
+  }
+}
+
+.emailIcon {
+  width: 6rem;
+}

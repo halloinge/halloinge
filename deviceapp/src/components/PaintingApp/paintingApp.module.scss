@@ -1,0 +1,373 @@
+.app {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #f3efe9;
+  color: #202936;
+}
+
+.choiceHeader {
+  min-height: 6.5rem;
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr) 13rem;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #d8d1c8;
+  background: #fffaf4;
+}
+
+.headerSpacer {
+  width: 13rem;
+}
+
+.modeChoice {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(16rem, 28rem));
+  align-content: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(0.75rem, 2vh, 2rem);
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.9), transparent 32%),
+    #eee7de;
+}
+
+.modeCard {
+  min-height: clamp(15rem, 42vh, 30rem);
+}
+
+.templateChoice {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.8), transparent 35%),
+    #e5ded5;
+}
+
+.templateStage {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.templateLayout {
+  width: min(100%, 90rem);
+}
+
+.templateVisual {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 10 / 7;
+  align-self: center;
+  border: 3px solid #d1c7bc;
+  border-radius: 1.4rem;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 1rem 2.4rem rgba(71, 53, 39, 0.16);
+}
+
+.templatePreview {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: block;
+  background: #fff;
+}
+
+.templateDetails {
+  max-width: 38rem;
+  gap: clamp(1.5rem, 3vh, 2.5rem);
+}
+
+.templateIntro {
+  display: grid;
+  gap: 0.65rem;
+  text-align: left;
+}
+
+.templateIntro > span {
+  color: #6b3f91;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  font-weight: 850;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.templateIntro h2,
+.templateIntro p {
+  margin: 0;
+}
+
+.templateIntro h2 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1;
+}
+
+.templateIntro p {
+  max-width: 34ch;
+  color: #657080;
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  line-height: 1.45;
+}
+
+.templateDetails > .chooseButton {
+  width: min(100%, 28rem);
+  min-height: 6.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.75rem;
+  border: 3px solid #633983;
+  border-radius: 1.25rem;
+  background: #744599;
+  color: #fff;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.paintingWorkspace {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: clamp(15rem, 20vw, 18rem) minmax(0, 1fr);
+}
+
+.paintControls {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.75rem, 2vh, 1.25rem);
+  overflow-y: auto;
+  padding: 1.25rem;
+  border-right: 1px solid #d8d1c8;
+  background: #fffaf4;
+}
+
+.sharedStatus {
+  display: block;
+  padding: 0.65rem 0.75rem;
+  border: 2px solid #6b3f91;
+  border-radius: 0.75rem;
+  background: #eee2f7;
+  color: #4f2d6b;
+  font-size: 1rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.colorGrid {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 0.55rem 0.75rem;
+}
+
+.colorGrid button {
+  width: 100%;
+  max-width: 6.4rem;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  align-self: center;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  padding: 0.3rem;
+  box-sizing: border-box;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.colorGrid button span {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  border: 2px solid rgba(28, 33, 41, 0.18);
+  border-radius: 50%;
+  background: var(--paint-color);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.18);
+}
+
+.colorGrid button:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.colorGrid button.colorActive {
+  border-color: #6b3f91;
+  background: #eee2f7;
+}
+
+.artboard {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.8), transparent 35%),
+    #e5ded5;
+}
+
+.canvasFrame,
+.coloringPage {
+  width: 100%;
+  min-height: 0;
+  display: block;
+  border: 1px solid #cfc6bb;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 1rem 2.4rem rgba(71, 53, 39, 0.16);
+}
+
+.canvasFrame {
+  position: relative;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #fff;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.coloringPage {
+  height: 100%;
+  object-fit: contain;
+}
+
+.coloringPage [role="button"] {
+  cursor: pointer;
+  outline: none;
+  transition: filter 120ms ease;
+  touch-action: manipulation;
+}
+
+.coloringPage [role="button"]:hover,
+.coloringPage [role="button"]:focus-visible {
+  filter: brightness(0.94);
+  stroke: #714795;
+  stroke-width: 10;
+}
+
+.chooseButton:focus-visible,
+.colorGrid button:focus-visible {
+  outline: 3px solid #4d8dff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 920px) {
+  .choiceHeader {
+    grid-template-columns: 11.5rem minmax(0, 1fr) 11.5rem;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .headerSpacer {
+    width: 11.5rem;
+  }
+
+  .modeChoice {
+    grid-template-columns: repeat(2, minmax(13rem, 1fr));
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+
+  .paintingWorkspace {
+    grid-template-columns: 13rem minmax(0, 1fr);
+  }
+
+  .paintControls {
+    padding: 0.9rem;
+  }
+
+  .colorGrid {
+    gap: 0.35rem;
+  }
+}
+
+@media (max-height: 680px) {
+  .choiceHeader {
+    min-height: 5.25rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .templateChoice {
+    min-height: 0;
+  }
+
+  .templateDetails {
+    gap: 0.55rem;
+  }
+
+  .templateDetails > .chooseButton {
+    min-height: 5.25rem;
+    margin-top: 0;
+  }
+
+  .paintControls {
+    gap: 0.75rem;
+    padding: 0.65rem;
+  }
+
+  .colorGrid {
+    gap: 0.2rem 0.45rem;
+  }
+
+  .colorGrid button {
+    max-width: 5.5rem;
+    padding: 0.2rem;
+  }
+}
+
+.artworkActions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.75rem 1.25rem;
+  background: #fffaf4;
+  color: #27313d;
+}
+
+.artworkActions p {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.colorGrid { container-type: size; }
+.colorGrid button {
+  max-width: min(6.4rem, calc((100cqh - 2.25rem) / 5));
+  min-height: 0;
+}
+@media (max-height: 740px) {
+  .artworkActions { gap: 1rem; }
+  .artworkActions button { font-size: 1.75rem; white-space: nowrap; }
+  .artworkActions p { font-size: 1.125rem; }
+}

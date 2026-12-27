@@ -1,0 +1,8 @@
+.collection.collection {
+  height: 100%;
+  overflow-y: auto;
+  align-content: start;
+  padding: 1rem;
+  grid-auto-rows: minmax(9rem, auto);
+  > button { min-height: 9rem; }
+}

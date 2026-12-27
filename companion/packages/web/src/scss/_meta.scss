@@ -1,0 +1,66 @@
+@use "sass:map";
+
+$breakpoints: (
+  md: 672px,
+  lg: 992px,
+  xlg: 1320px,
+);
+@mixin breakpoint-up($size) {
+  @media (min-width: map.get($breakpoints, $size)) {
+    @content;
+  }
+}
+@mixin breakpoint-down($size) {
+  @media (max-width: (map.get($breakpoints, $size) - 0.02px)) {
+    @content;
+  }
+}
+@mixin breakpoint($size) {
+  @include breakpoint-up($size) {
+    @content;
+  }
+}
+@mixin breakpoint-between($min, $max) {
+  @include breakpoint-up($min) {
+    @include breakpoint-down($max) {
+      @content;
+    }
+  }
+}
+@mixin darkmode {
+  :global([data-theme="dark"]) & {
+    @content;
+  }
+}
+@mixin print-style {
+  @media print {
+    @content;
+  }
+  :global(.print) & {
+    @content;
+  }
+}
+@mixin typescale($size) {
+  font-size: map.get(
+    (
+      caption: 0.8125rem,
+      zeta: 0.875rem,
+      epsilon: 1rem,
+      delta: 1.125rem,
+      gamma: 1.375rem,
+    ),
+    $size
+  );
+  line-height: 1.4;
+}
+
+$spacing-01: 0.125rem;
+$spacing-02: 0.25rem;
+$spacing-03: 0.5rem;
+$spacing-04: 0.75rem;
+$spacing-05: 1rem;
+$spacing-06: 1.5rem;
+$spacing-07: 2rem;
+$radius-02: 0.5rem;
+$radius-03: 0.75rem;
+$radius-04: var(--radius);

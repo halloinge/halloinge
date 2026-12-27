@@ -1,0 +1,41 @@
+{
+  admin off
+  auto_https disable_redirects
+  skip_install_trust
+  servers {
+    protocols h1 h2
+  }
+}
+
+import companion.caddy
+
+http://127.0.0.1:3000 {
+  bind 127.0.0.1
+  @readCode {
+    path /home-code
+    method GET HEAD
+    header Sec-Fetch-Site same-origin
+    header X-Omat-Setup reveal
+  }
+  handle @readCode {
+    header Cache-Control no-store
+    header Content-Type text/plain
+    root * /run/enrol
+    rewrite * /code
+    file_server
+  }
+  handle /home-code {
+    respond 403
+  }
+  handle /home-start {
+    header Cache-Control no-store
+    header X-Frame-Options DENY
+    header Content-Security-Policy "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'"
+    root * /srv
+    rewrite * /index.html
+    file_server
+  }
+  handle {
+    reverse_proxy unix//run/omat/device.sock
+  }
+}

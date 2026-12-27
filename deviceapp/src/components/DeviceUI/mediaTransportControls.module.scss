@@ -1,0 +1,10 @@
+@use "../../scss/device-ui" as ui;
+
+.controls {
+  align-items: stretch;
+}
+
+.controls > * {
+  min-height: ui.$touch-target;
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+}

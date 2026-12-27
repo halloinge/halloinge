@@ -1,0 +1,25 @@
+# Run on the device, alongside the local browser. See docs/dokploy.md.
+services:
+  web:
+    extends:
+      file: docker-compose.dokploy.yml
+      service: web
+    ports:
+      - "127.0.0.1:${LOCAL_DEVICE_PORT:-3000}:3000"
+    environment:
+      PORT: "3000"
+      HOST: 0.0.0.0
+      AUTH_MODE: memo-api-key
+      APP_BASE_URL: http://127.0.0.1:${LOCAL_DEVICE_PORT:-3000}
+      MEMO_API_URL: https://${COMPANION_HOST:?Set COMPANION_HOST}/v1
+      COMPANION_API_URL: https://${COMPANION_HOST}/v1
+      COMPANION_DEVICE_SOCKET_URL: wss://${COMPANION_HOST}/v1/companion/ws/sync
+      NEXT_PUBLIC_MEMO_WSS_URL: wss://${COMPANION_HOST}/v1
+      NEXT_PUBLIC_WEBRTC_ICE_SERVERS: ${WEBRTC_ICE_SERVERS:-}
+      YOLO_URL: http://yolo:8000
+  yolo:
+    extends:
+      file: docker-compose.dokploy.yml
+      service: yolo
+    environment:
+      PORT: "8000"

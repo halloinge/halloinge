@@ -1,0 +1,226 @@
+.scenarioPicker {
+  width: min(100%, 92rem);
+  margin: 0 auto;
+}
+
+.scenarioHeader {
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+
+  h1 {
+    margin: 0.2rem 0 0.45rem;
+    color: #f7f9fc;
+    font-size: clamp(2rem, 3.2vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  p {
+    max-width: 44rem;
+    margin: 0;
+    color: #aeb8c7;
+    font-size: clamp(1rem, 1.3vw, 1.2rem);
+    line-height: 1.5;
+  }
+}
+
+.eyebrow {
+  color: #75b8ff;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.scenarioButtons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.5vw, 1.25rem);
+  width: 100%;
+}
+
+.scenarioButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(10.5rem, 22vh, 13rem);
+  width: 100%;
+  gap: clamp(1rem, 1.4vw, 1.35rem);
+  padding: clamp(1.15rem, 1.8vw, 1.65rem);
+  overflow: hidden;
+  color: #f6f9ff;
+  text-align: left;
+  background:
+    radial-gradient(circle at 0 0, rgba(31, 136, 255, 0.2), transparent 56%),
+    linear-gradient(145deg, #171d28, #10151e);
+  border: 1px solid rgba(143, 173, 210, 0.22);
+  border-radius: 1.35rem;
+  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  min-width: 0;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+
+  &:hover {
+    border-color: rgba(82, 163, 255, 0.7);
+    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.3);
+    transform: translateY(-0.2rem);
+  }
+
+  &:focus-visible {
+    outline: 0.22rem solid #6db5ff;
+    outline-offset: 0.25rem;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.scenarioButtonIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(4.2rem, 6vw, 5.25rem);
+  height: clamp(4.2rem, 6vw, 5.25rem);
+  color: #8bc5ff;
+  font-size: clamp(2.1rem, 3.5vw, 3rem);
+  background: rgba(50, 145, 255, 0.12);
+  border: 1px solid rgba(107, 180, 255, 0.26);
+  border-radius: 1.1rem;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.scenarioButtonLabel {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+
+  strong {
+    font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+    line-height: 1.18;
+  }
+
+  small {
+    color: #aeb8c7;
+    font-size: clamp(0.82rem, 1vw, 0.95rem);
+    line-height: 1.4;
+  }
+}
+
+.scenarioButtonNumber {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.9rem;
+  display: inline-grid;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.45rem;
+  color: #8bc5ff;
+  font-size: 0.85rem;
+  font-weight: 750;
+  background: rgba(112, 183, 255, 0.12);
+  border: 1px solid rgba(112, 183, 255, 0.25);
+  border-radius: 999px;
+  place-items: center;
+}
+
+.scenarioDelayToggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+  padding: 0.85rem 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+
+    &:checked + .toggleTrack {
+      background: #2f91ff;
+      border-color: #70b7ff;
+
+      span {
+        transform: translateX(1.45rem);
+      }
+    }
+  }
+
+  &:focus-within {
+    outline: 0.18rem solid #6db5ff;
+    outline-offset: 0.2rem;
+  }
+}
+
+.toggleTrack {
+  position: relative;
+  width: 3.25rem;
+  height: 1.8rem;
+  background: #343d4b;
+  border: 1px solid #596577;
+  border-radius: 999px;
+  flex: 0 0 auto;
+  transition: background-color 160ms ease;
+
+  span {
+    position: absolute;
+    top: 0.19rem;
+    left: 0.2rem;
+    width: 1.3rem;
+    height: 1.3rem;
+    background: #f8fbff;
+    border-radius: 50%;
+    box-shadow: 0 0.1rem 0.3rem rgba(0, 0, 0, 0.35);
+    transition: transform 160ms ease;
+  }
+}
+
+.toggleCopy {
+  display: grid;
+  gap: 0.15rem;
+
+  strong {
+    font-size: 0.95rem;
+  }
+
+  small {
+    color: #aeb8c7;
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+}
+
+@media (max-width: 980px) {
+  .scenarioButtons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .scenarioButtons {
+    grid-template-columns: 1fr;
+  }
+
+  .scenarioButton {
+    min-height: 8.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scenarioButton,
+  .toggleTrack,
+  .toggleTrack span {
+    transition: none;
+  }
+}

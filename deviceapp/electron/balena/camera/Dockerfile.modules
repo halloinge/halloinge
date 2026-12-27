@@ -1,0 +1,9 @@
+# Build with the electron directory as context. This image never loads drivers.
+FROM node:24-bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates curl git patch build-essential bison flex libelf-dev \
+    libssl-dev bc xz-utils kmod python3 \
+ && rm -rf /var/lib/apt/lists/*
+COPY balena/camera/build-modules.sh /build-modules.sh
+RUN bash /build-modules.sh /build
+CMD ["sh", "-c", "tar -C /build/output -czf - modules source-sha256.txt"]

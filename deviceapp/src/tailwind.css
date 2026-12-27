@@ -1,0 +1,41 @@
+/* Keep the app's own base styles, including embedded media and print layouts. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./components/DeviceUI";
+@source "./components/AccessibleButton";
+@source "./design-system";
+
+@theme inline {
+  --color-canvas: var(--device-canvas);
+  --color-surface: var(--device-surface);
+  --color-surface-raised: var(--device-surface-raised);
+  --color-surface-interactive: var(--device-surface-interactive);
+  --color-surface-interactive-hover: var(--device-surface-interactive-hover);
+  --color-surface-light: var(--device-surface-light);
+  --color-surface-light-raised: var(--device-surface-light-raised);
+  --color-text: var(--device-text);
+  --color-text-on-light: var(--device-text-on-light);
+  --color-text-secondary: var(--device-text-secondary);
+  --color-border: var(--device-border);
+  --color-border-strong: var(--device-border-strong);
+  --color-border-on-light: var(--device-border-on-light);
+  --color-border-strong-on-light: var(--device-border-strong-on-light);
+  --color-focus: var(--device-focus);
+  --color-focus-on-light: var(--device-focus-on-light);
+  --color-primary-border: var(--device-primary-border);
+  --color-primary-fill: var(--device-primary-fill);
+  --color-primary-hover: var(--device-primary-hover);
+  --color-confirm-fill: var(--device-confirm-fill);
+  --color-danger-fill: var(--device-danger-fill);
+  --color-danger: var(--device-danger);
+  --color-info: var(--device-info);
+  --color-success: var(--device-success);
+  --color-danger-text: var(--device-danger-text);
+  --color-success-text: var(--device-success-text);
+  --radius-control: var(--device-radius-control);
+  --radius-panel: var(--device-radius-surface);
+  --spacing-touch: var(--device-touch-target);
+  --spacing-prominent: var(--device-touch-target-prominent);
+  --spacing-settings: var(--device-touch-target-settings);
+}

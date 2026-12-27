@@ -1,0 +1,259 @@
+.store {
+  display: grid;
+  min-width: 0;
+  gap: 2rem;
+  overflow-wrap: anywhere;
+
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+  h2 {
+    font-size: 1.125rem;
+  }
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 650;
+  }
+  p {
+    line-height: 1.5;
+  }
+  > section > button {
+    justify-self: start;
+  }
+}
+
+.catalog {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  .panel {
+    grid-template-rows: auto 1fr auto;
+  }
+}
+.title {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: nowrap;
+  > div {
+    min-width: 0;
+  }
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 3rem;
+  height: 3rem;
+  border-radius: 0.875rem;
+  color: var(--success);
+  background: var(--success-bg);
+  &[data-view="cards"] {
+    color: var(--accent);
+    background: var(--tint);
+  }
+}
+
+.muted,
+.manage summary,
+.items s {
+  color: var(--muted);
+  font-size: 0.925rem;
+}
+.manage {
+  border-top: 1px solid var(--line);
+  summary {
+    cursor: pointer;
+    font-weight: 550;
+    padding-top: 0.9rem;
+  }
+  .actions {
+    margin-top: 1rem;
+  }
+}
+
+.entry {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.store [data-slot="actions"] button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 22rem;
+  overflow: auto;
+  &:empty {
+    display: none;
+  }
+  li + li {
+    border-top: 1px solid var(--line);
+  }
+}
+
+.permissions {
+  padding: 1rem;
+  background: var(--canvas);
+  border-radius: var(--radius);
+  p {
+    margin-top: 0.75rem;
+  }
+  ul {
+    padding-inline-start: 1.2rem;
+    margin: 0.5rem 0;
+  }
+}
+
+.card {
+  padding: 1.25rem;
+  text-align: center;
+  strong {
+    font-size: 1.125rem;
+  }
+}
+
+.devices {
+  border: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  legend {
+    padding: 0;
+    font-weight: 650;
+    margin-bottom: 0.5rem;
+  }
+}
+
+.builtins {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.25rem 1rem;
+
+  summary,
+  a {
+    padding: 0.75rem 0;
+    cursor: pointer;
+    min-height: 44px;
+    font-weight: 600;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent);
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  > a {
+    border-top: 1px solid var(--line);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    column-gap: 1.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0;
+    a {
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-top: 1px solid var(--line);
+      img, svg {
+        flex-shrink: 0;
+      }
+    }
+    svg {
+      margin-left: auto;
+      color: var(--muted);
+    }
+  }
+}
+
+.preview {
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.65rem 0;
+  }
+  ul,
+  ol {
+    padding-inline-start: 1.5rem;
+    margin: 0;
+  }
+  li + li {
+    margin-top: 0.5rem;
+  }
+}
+
+.icon[data-view="iframe"] {
+  background: var(--tint);
+  color: var(--accent);
+}
+
+.repository {
+  display: grid;
+  min-width: 0;
+  gap: 0.8rem;
+  grid-template-columns: minmax(0, 1fr) minmax(8rem, 11rem);
+  @media (max-width: 1090px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.source {
+  display: grid;
+  min-width: 0;
+  gap: 0.6rem;
+  line-height: 1.4;
+
+  summary {
+    cursor: pointer;
+    font-weight: 550;
+    color: var(--muted);
+    padding: 0.45rem 0;
+  }
+}
+
+.hash {
+  display: block;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+
+.update p {
+  margin-top: 0.6rem;
+}
+
+.imageRow {
+  display: grid;
+  gap: 0.625rem;
+  min-width: 0;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+
+  button {
+    justify-self: start;
+  }
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Hallo Inge – WLAN einrichten</title>
+  <link rel="stylesheet" href="../node_modules/simple-keyboard/build/css/index.css">
+  <link rel="stylesheet" href="recovery.css">
+</head>
+<body>
+  <main class="wifi-screen">
+    <div class="wifi-heading"><button id="wifi-back" type="button" hidden>← Zurück</button><h1 id="wifi-title" tabindex="-1">WLAN einrichten</h1><button id="retry" type="button" class="primary">Hallo Inge öffnen</button></div>
+        <div class="connection-status"><span class="status-dot" aria-hidden="true"></span><p id="connection-status" role="status">Verbindungsstatus wird geprüft …</p></div>
+        <p id="status" role="status" aria-live="polite">WLAN-Netze werden gesucht …</p>
+        <section id="network-step" aria-label="Verfügbare WLANs">
+          <div class="network-heading"><h2>Verfügbare WLANs</h2><div class="network-tools"><button id="phone-open" type="button" hidden>Vom Handy</button><button id="qr-scan" type="button">QR-Code scannen</button><button id="sms-open" type="button" hidden>SMS ansehen</button><button id="scan" type="button">Erneut suchen</button></div></div>
+          <button id="network-portal" type="button" hidden>Im Netzwerk anmelden</button>
+          <div id="networks" class="network-list"></div>
+          <div class="network-footer"><button id="previous-networks" type="button">← Vorherige</button><span id="network-page"></span><button id="next-networks" type="button">Nächste →</button><button id="manual" type="button">WLAN-Namen selbst eingeben</button></div>
+        </section>
+        <section id="phone-step" aria-labelledby="phone-title" hidden>
+          <div>
+            <h2 tabindex="-1" id="phone-title">WLAN vom Handy übernehmen</h2>
+            <p id="phone-help">Scanne den Code mit deinem Android-Handy und öffne die Seite in Chrome. Du brauchst Internet auf dem Handy und Bluetooth.</p>
+            <p id="phone-name"></p>
+            <button type="button" class="primary" id="phone-confirm" hidden>Verbinden</button>
+            <button type="button" id="phone-retry" hidden>Neuen Code anzeigen</button>
+            <button type="button" id="phone-cancel">Zurück zur WLAN-Auswahl</button>
+          </div>
+          <img id="phone-qr" hidden alt="QR-Code zur einmaligen WLAN-Übertragung">
+        </section>
+        <section id="sms-step" class="sms-step" aria-labelledby="sms-title" hidden>
+          <h2 id="sms-title" tabindex="-1">SMS der SIM-Karte</h2>
+          <p>Hier stehen zum Beispiel Aktivierungscodes des Mobilfunkanbieters.</p>
+          <p id="sms-status" role="status"></p>
+          <article id="sms-message" hidden><h3 id="sms-sender"></h3><p id="sms-date"></p><p id="sms-text"></p><p id="sms-truncated" hidden>Diese lange Nachricht wird gekürzt angezeigt.</p></article>
+          <div class="network-footer"><button id="sms-previous" type="button">← Vorherige</button><span id="sms-page"></span><button id="sms-next" type="button">Nächste →</button><button id="sms-refresh" type="button">SMS aktualisieren</button></div>
+          <p class="hint">SMS benötigen kein Internet. Die SIM muss im Mobilfunknetz angemeldet sein. Im Modus „Nur WLAN“ ist Mobilfunk ausgeschaltet.</p>
+        </section>
+        <section id="qr-step" class="qr-step" aria-labelledby="qr-title" hidden>
+          <h2 id="qr-title" tabindex="-1">WLAN-Code scannen</h2>
+          <p id="qr-message" role="status" aria-live="polite">Kamera wird gestartet …</p>
+          <div class="qr-preview"><video id="qr-video" autoplay muted playsinline aria-label="Kamerabild für den WLAN-QR-Code"></video><div class="qr-guide" aria-hidden="true"></div></div>
+          <div class="qr-controls"><label>Kamera<select id="qr-camera" aria-label="Kamera für QR-Code" disabled><option>Standardkamera</option></select></label><button id="qr-restart" type="button">Kamera neu starten</button><button id="qr-manual" type="button">WLAN selbst eingeben</button></div>
+          <p class="hint">Zum Beispiel den WLAN-Code auf dem Router oder unter „WLAN teilen“ auf einem Smartphone.</p>
+        </section>
+        <section id="success-step" class="wifi-success" aria-labelledby="success-title" hidden>
+          <div class="success-check" aria-hidden="true">✓</div>
+          <h2 id="success-title" tabindex="-1">WLAN verbunden</h2>
+          <p id="success-description">Deine WLAN-Einrichtung ist abgeschlossen.</p>
+          <button id="portal-open" class="primary" type="button" hidden>Im Netzwerk anmelden →</button>
+          <button id="success-open" class="primary" type="button">Hallo Inge öffnen <span aria-hidden="true">→</span></button>
+          <p id="success-message" role="status" aria-live="polite"></p>
+          <button id="success-other" type="button">Anderes WLAN auswählen</button>
+        </section>
+        <form id="wifi-form" hidden>
+          <h2 id="selected-network"></h2>
+          <div class="credentials">
+            <label id="ssid-label" hidden>WLAN-Name<input id="ssid" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+            <label id="identity-label" hidden>Benutzername<input id="identity" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+            <div id="password-label"><label for="passphrase">WLAN-Passwort</label><div class="password-input"><input id="passphrase" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="show-password" type="button" aria-pressed="false">Anzeigen</button></div></div>
+          </div>
+          <details id="advanced"><summary>Weitere Einstellungen</summary>
+            <div class="advanced-fields"><label>Sicherheit<select id="security"><option value="wpa">WPA / WPA2 (auch gemischtes WPA3)</option><option value="wpa3">WPA3 Personal</option><option value="none">Offenes WLAN</option><option value="owe">Verschlüsseltes offenes WLAN (OWE)</option><option value="enterprise">eduroam / Firma / Einrichtung</option><option value="wep">WEP</option></select></label><label class="checkbox-label"><input id="hidden-network" type="checkbox"> Verborgenes WLAN</label></div>
+            <p class="hint">Für ein verborgenes WLAN den Namen genau wie am Router eingeben. Für eduroam „eduroam / Firma / Einrichtung“ wählen.</p>
+          </details>
+          <section id="enterprise-fields" hidden aria-label="eduroam und Einrichtung">
+            <p class="hint">Übernimm diese Angaben aus der WLAN-Anleitung deiner Heimateinrichtung. Der Benutzername enthält meist @ und die Einrichtungs-Domain.</p>
+            <div class="advanced-fields">
+              <label>Anmeldeverfahren<select id="eap"><option value="peap">PEAP</option><option value="ttls">TTLS</option><option value="tls">TLS · persönliches Zertifikat</option></select></label>
+              <label id="phase2-label">Innere Anmeldung<select id="phase2"><option value="mschapv2">MSCHAPv2</option><option value="gtc">GTC</option></select></label>
+              <label>Server-Domain<input id="domain" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Angabe deiner Einrichtung"></label>
+              <label>Anonyme Identität (optional)<input id="anonymous-identity" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+              <label>CA-Zertifikat<select id="ca-mode"><option value="system">Systemzertifikate verwenden</option><option value="file">Zertifikat der Einrichtung auswählen</option></select></label>
+              <label id="ca-file-label" hidden>Zertifikatsdatei (PEM / DER)<input id="ca-file" type="file" accept=".pem,.crt,.cer,.der"></label>
+            </div>
+            <label id="client-file-label" hidden>Persönliches Zertifikat (.p12 / .pfx)<input id="client-file" type="file" accept=".p12,.pfx"></label>
+            <p class="hint">Das Server-Zertifikat wird immer geprüft. Persönliche Zertifikate erhältst du bei deiner Einrichtung.</p>
+          </section>
+          <div class="form-actions"><button id="connect" class="primary" type="submit">Verbinden</button><button id="edit-keyboard" type="button">Tastatur öffnen</button></div>
+        </form>
+  </main>
+  <section id="keyboard-panel" aria-label="Bildschirmtastatur" hidden><div class="keyboard-bar"><span id="keyboard-label">Passwort eingeben</span><button id="hide-keyboard" type="button">Fertig</button></div><div class="simple-keyboard"></div></section>
+  <script src="../node_modules/jsqr/dist/jsQR.js"></script>
+  <script src="../node_modules/simple-keyboard/build/index.js"></script>
+  <script type="module" src="recovery.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Hallo Inge – Gerätemenü</title>
+  <link rel="stylesheet" href="../node_modules/simple-keyboard/build/css/index.css">
+  <link rel="stylesheet" href="debug.css">
+  <link rel="stylesheet" href="../recovery/recovery.css">
+</head>
+<body data-mode="collapsed">
+  <button id="menu" class="menu" data-page="toolbar">⚙ Menü</button>
+  <div id="surface">
+    <header id="toolbar">
+      <nav aria-label="Gerätesteuerung">
+        <button id="shutdown">⚡ Aus</button><button id="reboot">↻ Reboot</button><button id="restart">⟳ Reload</button><button id="cache">▧ Cache</button>
+        <button data-page="dashboard">Dashboard</button><button data-page="wifi" id="wifi-button">WLAN</button><button data-page="kiosk">Vollbild / URL</button><button data-page="collapsed">Menü schließen</button>
+      </nav>
+      <div class="quick-controls">
+        <label>Lautstärke <output id="volume-value">–</output><input aria-label="Lautstärke" id="volume" type="range" min="0" max="100" disabled></label>
+        <label>Helligkeit <output id="brightness-value">–</output><input aria-label="Helligkeit" id="brightness" type="range" min="10" max="100" disabled></label>
+        <label>Ein/Aus-Taster<select id="power-mode" aria-describedby="power-mode-description" disabled><option value="screen-off">Nur Bildschirm aus</option><option value="suspend">Standby</option></select></label>
+        <p id="power-mode-description">Mit Ein/Aus wieder einschalten. Die Auswahl wird auf diesem Gerät gespeichert.</p>
+        <p id="device-status">Gerätestatus wird geladen …</p>
+      </div>
+      <p id="notice" role="status" aria-live="polite"></p>
+    </header>
+    <main>
+      <section data-panel="dashboard" aria-labelledby="dashboard-title">
+        <h1 id="dashboard-title" tabindex="-1">Geräte-Dashboard</h1>
+        <div class="columns">
+          <section class="card"><h2>Audioausgabe</h2>
+            <p>Teste Lautsprecher, Kopfhörer und die einzelnen Kanäle.</p>
+            <div class="actions"><button id="refresh-audio">Audiogeräte suchen</button><button id="stop-audio">Alle Testtöne stoppen</button></div>
+            <div id="outputs">Audiogeräte werden geladen …</div>
+          </section>
+          <section class="card"><h2>Kamera</h2>
+            <label>Kamera auswählen<select id="camera-device"><option value="">Standardkamera</option></select></label>
+            <video id="camera-preview" autoplay muted playsinline aria-label="Kameravorschau"></video>
+            <div class="actions"><button id="start-camera">Kamera starten</button><button id="stop-camera">Kamera stoppen</button><button id="snapshot">Foto aufnehmen</button><button id="restart-camera">Kamera neu starten</button><button id="reload-camera-driver" disabled>USB-Kameratreiber neu laden</button></div>
+            <p id="camera-status">Kamera ist ausgeschaltet.</p>
+            <figure id="photo" hidden><img id="photo-image" alt="Aufgenommenes Testfoto"><figcaption id="photo-meta"></figcaption><a id="save-photo" download="omat-kameratest.png">Foto speichern</a><button id="delete-photo">Foto löschen</button></figure>
+          </section>
+          <section class="card"><h2>Mikrofon</h2>
+            <label>Mikrofon auswählen<select id="microphone-device"><option value="">Standardmikrofon</option></select></label>
+            <label>Eingangspegel<meter id="mic-level" min="0" max="1" value="0" aria-describedby="mic-level-value"></meter></label>
+            <p id="mic-level-value">Mikrofon ist ausgeschaltet.</p>
+            <div class="actions"><button id="listen-mic">Pegel anzeigen</button><button id="record-mic">3 Sekunden aufnehmen</button><button id="stop-mic">Mikrofon stoppen</button></div>
+            <p id="mic-status">Mikrofon ist ausgeschaltet.</p>
+            <audio id="recording" controls hidden></audio>
+            <div id="inputs"></div><div id="boosts"></div>
+          </section>
+          <section class="card"><h2>Geräteinformationen</h2><dl id="system-info"></dl>
+            <h3>Fernbedienung</h3><p id="controller-status"></p>
+            <div class="actions"><button id="refresh-controller">Fernbedienung prüfen</button><button id="toggle-controller">Fernbedienung aktivieren</button></div>
+            <details><summary>Grafikbeschleunigung</summary><dl id="gpu-info"></dl></details>
+          </section>
+        </div>
+      </section>
+      <section data-panel="wifi" class="wifi-screen" aria-labelledby="wifi-title">
+        <div class="wifi-heading"><button class="wifi-exit" data-page="toolbar" type="button">← Zurück</button><button id="wifi-back" type="button" hidden>← Zurück</button><h1 id="wifi-title" tabindex="-1">WLAN einrichten</h1><button id="retry" type="button" class="primary">Hallo Inge öffnen</button></div>
+        <div class="connection-status"><span class="status-dot" aria-hidden="true"></span><p id="connection-status" role="status">Verbindungsstatus wird geprüft …</p></div>
+        <p id="status" role="status" aria-live="polite">WLAN-Netze werden gesucht …</p>
+        <section id="network-step" aria-label="Verfügbare WLANs">
+          <div class="network-heading"><h2>Verfügbare WLANs</h2><div class="network-tools"><button id="qr-scan" type="button">QR-Code scannen</button><button id="scan" type="button">Erneut suchen</button></div></div>
+          <button id="network-portal" type="button" hidden>Im Netzwerk anmelden</button>
+          <div id="networks" class="network-list"></div>
+          <div class="network-footer"><button id="previous-networks" type="button">← Vorherige</button><span id="network-page"></span><button id="next-networks" type="button">Nächste →</button><button id="manual" type="button">WLAN-Namen selbst eingeben</button></div>
+        </section>
+        <section id="qr-step" class="qr-step" aria-labelledby="qr-title" hidden>
+          <h2 id="qr-title" tabindex="-1">WLAN-Code scannen</h2>
+          <p id="qr-message" role="status" aria-live="polite">Kamera wird gestartet …</p>
+          <div class="qr-preview"><video id="qr-video" autoplay muted playsinline aria-label="Kamerabild für den WLAN-QR-Code"></video><div class="qr-guide" aria-hidden="true"></div></div>
+          <div class="qr-controls"><label>Kamera<select id="qr-camera" aria-label="Kamera für QR-Code" disabled><option>Standardkamera</option></select></label><button id="qr-restart" type="button">Kamera neu starten</button><button id="qr-manual" type="button">WLAN selbst eingeben</button></div>
+          <p class="hint">Zum Beispiel den WLAN-Code auf dem Router oder unter „WLAN teilen“ auf einem Smartphone.</p>
+        </section>
+        <section id="success-step" class="wifi-success" aria-labelledby="success-title" hidden>
+          <div class="success-check" aria-hidden="true">✓</div>
+          <h2 id="success-title" tabindex="-1">WLAN verbunden</h2>
+          <p id="success-description">Deine WLAN-Einrichtung ist abgeschlossen.</p>
+          <button id="portal-open" class="primary" type="button" hidden>Im Netzwerk anmelden →</button>
+          <button id="success-open" class="primary" type="button">Hallo Inge öffnen <span aria-hidden="true">→</span></button>
+          <p id="success-message" role="status" aria-live="polite"></p>
+          <button id="success-other" type="button">Anderes WLAN auswählen</button>
+        </section>
+        <form id="wifi-form" hidden>
+          <h2 id="selected-network"></h2>
+          <div class="credentials">
+            <label id="ssid-label" hidden>WLAN-Name<input id="ssid" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+            <label id="identity-label" hidden>Benutzername<input id="identity" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+            <div id="password-label"><label for="passphrase">WLAN-Passwort</label><div class="password-input"><input id="passphrase" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="show-password" type="button" aria-pressed="false">Anzeigen</button></div></div>
+          </div>
+          <details id="advanced"><summary>Weitere Einstellungen</summary>
+            <div class="advanced-fields"><label>Sicherheit<select id="security"><option value="wpa">WPA / WPA2 (auch gemischtes WPA3)</option><option value="wpa3">WPA3 Personal</option><option value="none">Offenes WLAN</option><option value="owe">Verschlüsseltes offenes WLAN (OWE)</option><option value="enterprise">eduroam / Firma / Einrichtung</option><option value="wep">WEP</option></select></label><label class="checkbox-label"><input id="hidden-network" type="checkbox"> Verborgenes WLAN</label></div>
+            <p class="hint">Für ein verborgenes WLAN den Namen genau wie am Router eingeben. Für eduroam „eduroam / Firma / Einrichtung“ wählen.</p>
+          </details>
+          <section id="enterprise-fields" hidden aria-label="eduroam und Einrichtung">
+            <p class="hint">Übernimm diese Angaben aus der WLAN-Anleitung deiner Heimateinrichtung. Der Benutzername enthält meist @ und die Einrichtungs-Domain.</p>
+            <div class="advanced-fields">
+              <label>Anmeldeverfahren<select id="eap"><option value="peap">PEAP</option><option value="ttls">TTLS</option><option value="tls">TLS · persönliches Zertifikat</option></select></label>
+              <label id="phase2-label">Innere Anmeldung<select id="phase2"><option value="mschapv2">MSCHAPv2</option><option value="gtc">GTC</option></select></label>
+              <label>Server-Domain<input id="domain" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Angabe deiner Einrichtung"></label>
+              <label>Anonyme Identität (optional)<input id="anonymous-identity" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+              <label>CA-Zertifikat<select id="ca-mode"><option value="system">Systemzertifikate verwenden</option><option value="file">Zertifikat der Einrichtung auswählen</option></select></label>
+              <label id="ca-file-label" hidden>Zertifikatsdatei (PEM / DER)<input id="ca-file" type="file" accept=".pem,.crt,.cer,.der"></label>
+            </div>
+            <label id="client-file-label" hidden>Persönliches Zertifikat (.p12 / .pfx)<input id="client-file" type="file" accept=".p12,.pfx"></label>
+            <p class="hint">Das Server-Zertifikat wird immer geprüft. Persönliche Zertifikate erhältst du bei deiner Einrichtung.</p>
+          </section>
+          <div class="form-actions"><button id="connect" class="primary" type="submit">Verbinden</button><button id="edit-keyboard" type="button">Tastatur öffnen</button></div>
+        </form>
+      </section>
+      <section data-panel="kiosk" class="card wifi" aria-labelledby="kiosk-title">
+        <h1 id="kiosk-title" tabindex="-1">Website im Vollbild</h1>
+        <p>Die Website läuft weiter, während das Gerätemenü geöffnet ist.</p>
+        <label>Hallo Inge-Adresse<input id="kiosk-url" type="url" inputmode="url"></label>
+        <p>Adressen dieser Website können hier geöffnet werden. Eine andere Website lässt sich über KIOSK_URL in Balena einrichten.</p>
+        <div class="actions"><button id="open-url">Adresse öffnen</button><button data-page="collapsed">Zur laufenden Anwendung</button></div>
+      </section>
+      <section data-panel="confirm" class="card confirmation" aria-labelledby="confirm-title" role="alertdialog" aria-modal="true" aria-describedby="confirm-text">
+        <h1 id="confirm-title" tabindex="-1"></h1><p id="confirm-text"></p>
+        <label id="clear-data-label" hidden><input id="clear-data" type="checkbox"> Auch Anmeldungen und gespeicherte Hallo Inge-Websitedaten löschen</label>
+        <div class="actions"><button id="cancel">Abbrechen</button><button id="confirm-action"></button></div>
+      </section>
+    </main>
+    <footer id="version"></footer>
+  </div>
+  <section id="keyboard-panel" aria-label="Bildschirmtastatur" hidden><div class="keyboard-bar"><span id="keyboard-label">Text eingeben</span><button id="hide-keyboard">Fertig</button></div><div class="simple-keyboard"></div></section>
+  <script src="../node_modules/jsqr/dist/jsQR.js"></script>
+  <script src="../node_modules/simple-keyboard/build/index.js"></script>
+  <script type="module" src="debug.js"></script>
+</body>
+</html>

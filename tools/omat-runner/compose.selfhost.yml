@@ -1,0 +1,45 @@
+# Loaded only through docker-compose.selfhost.yml. No host socket or public ports.
+services:
+  omat-runner:
+    depends_on:
+      omat-worker:
+        condition: service_healthy
+    volumes:
+      - omat-worker-socket:/run/omat:ro
+
+  # This is the only privileged service. Keep it off the API and data networks.
+  # The explicit dockerd command bypasses the image's default TCP listener.
+  omat-worker:
+    image: docker:29-dind@sha256:2e5afaf0dca61bfd7da2939d4d446772b9fdcd2f9da0d18a4613d4a454dfb30c
+    privileged: true
+    cgroup: private
+    restart: unless-stopped
+    networks: [omat-pulls]
+    labels:
+      traefik.enable: "false"
+    command:
+      - dockerd
+      - --host=unix:///run/omat/docker.sock
+      - --group=1000
+      - --bridge=none
+      - --iptables=false
+      - --ip6tables=false
+      - --ip-forward=false
+      - --ip-masq=false
+      - --exec-opt=native.cgroupdriver=cgroupfs
+    volumes:
+      - omat-worker-socket:/run/omat
+      - omat-worker-data:/var/lib/docker
+    healthcheck:
+      test: ["CMD", "docker", "--host", "unix:///run/omat/docker.sock", "info", "--format", "{{.ServerVersion}}"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+networks:
+  omat-pulls: {}
+
+volumes:
+  omat-worker-data:
+  omat-worker-socket:

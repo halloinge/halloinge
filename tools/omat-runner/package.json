@@ -1,0 +1,12 @@
+{
+  "name": "omat-runner",
+  "description": "Internal Docker executor for Omat community backends",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

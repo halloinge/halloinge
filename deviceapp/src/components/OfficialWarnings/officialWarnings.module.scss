@@ -1,0 +1,227 @@
+.backdrop {
+  --warning-accent: #d33a34;
+  --warning-surface: #fff8f6;
+  position: fixed;
+  z-index: 300000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 3rem);
+  background: rgba(3, 5, 8, 0.86);
+  color: #191b20;
+  backdrop-filter: blur(12px);
+}
+
+.extreme {
+  --warning-accent: #781b27;
+  --warning-surface: #fff3f4;
+}
+
+.severe {
+  --warning-accent: #bb282e;
+  --warning-surface: #fff5f4;
+}
+
+.moderate {
+  --warning-accent: #d67600;
+  --warning-surface: #fff9ed;
+}
+
+.minor {
+  --warning-accent: #2867b2;
+  --warning-surface: #f2f7ff;
+}
+
+.cancellation {
+  --warning-accent: #177356;
+  --warning-surface: #f0fbf6;
+}
+
+.dialog {
+  width: min(100%, 74rem);
+  max-height: calc(100dvh - clamp(2rem, 6vw, 6rem));
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: hidden;
+  border: 0.45rem solid var(--warning-accent);
+  border-radius: 2rem;
+  background: var(--warning-surface);
+  box-shadow: 0 2.5rem 8rem rgba(0, 0, 0, 0.48);
+}
+
+.header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+  padding: clamp(1.75rem, 4vw, 3.5rem);
+  border-bottom: 1px solid color-mix(in srgb, var(--warning-accent) 24%, transparent);
+}
+
+.icon {
+  width: clamp(5rem, 9vw, 7.5rem);
+  height: clamp(5rem, 9vw, 7.5rem);
+  display: grid;
+  place-items: center;
+  border-radius: 1.5rem;
+  background: var(--warning-accent);
+  color: #fff;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+.eyebrow {
+  margin: 0 0 0.65rem;
+  color: var(--warning-accent);
+  font-size: clamp(1.2rem, 2vw, 1.7rem);
+  font-weight: 800;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.header h1 {
+  margin: 0;
+  color: #17191e;
+  font-size: clamp(2.25rem, 4.4vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.readingArea {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.content {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 3vw, 3rem) clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.content section {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.content h2 {
+  margin: 0;
+  color: var(--warning-accent);
+  font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+}
+
+.content p {
+  margin: 0;
+  color: #292d35;
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+.instructions {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border-left: 0.45rem solid var(--warning-accent);
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--warning-accent) 8%, #fff);
+}
+
+.description p {
+  color: #4a4f59;
+}
+
+.footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.42fr);
+  gap: clamp(1rem, 3vw, 2.5rem);
+  align-items: center;
+  padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1.75rem, 4vw, 3.5rem);
+  border-top: 1px solid color-mix(in srgb, var(--warning-accent) 24%, transparent);
+}
+
+.meta {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  color: #4f545d;
+  font-size: clamp(1rem, 1.55vw, 1.35rem);
+}
+
+.meta strong {
+  overflow: hidden;
+  color: #22252b;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.acknowledgeButton,
+.reopenButton {
+  border: 0;
+  background: var(--warning-accent, #bb282e);
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.acknowledgeButton {
+  min-height: 5.5rem;
+  padding: 1rem 1.5rem;
+  border-radius: 1.2rem;
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+}
+
+.acknowledgeButton:focus-visible,
+.reopenButton:focus-visible {
+  outline: 0.3rem solid #78a9ff;
+  outline-offset: 0.3rem;
+}
+
+.reopenButton {
+  position: fixed;
+  z-index: 300000;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 4.5rem;
+  padding: 0.9rem 1.4rem;
+  border: 0.25rem solid color-mix(in srgb, #bb282e 72%, #fff);
+  border-radius: 0.875rem;
+  background: #bb282e;
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.38);
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+}
+
+@media (max-width: 760px) {
+  .backdrop {
+    padding: 0;
+  }
+
+  .dialog {
+    width: 100%;
+    max-height: 100dvh;
+    min-height: 100dvh;
+    border-width: 0.35rem;
+    border-radius: 0;
+  }
+
+  .header {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+
+  .icon {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 1rem;
+  }
+
+  .footer {
+    grid-template-columns: 1fr;
+  }
+
+  .meta {
+    display: none;
+  }
+}

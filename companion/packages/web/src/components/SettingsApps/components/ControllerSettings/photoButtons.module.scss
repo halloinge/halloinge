@@ -1,0 +1,80 @@
+.editor, .editor fieldset {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+}
+
+.editor fieldset {
+  border: 1px solid currentColor;
+  border-radius: .75rem;
+  padding: 1rem;
+}
+
+.preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: .75rem;
+
+  button {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    background: #101927;
+    color: #fff;
+    padding: .75rem;
+    border-radius: .75rem;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  img {
+    width: min(100%, 8rem);
+    border-radius: .65rem;
+    margin-bottom: .5rem;
+  }
+}
+
+.print { display: none; }
+
+@media print {
+  :global(body):has(> .print) > :not(.print) { display: none !important; }
+  .print {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6mm;
+    background: white;
+    color: black;
+
+    div {
+      box-sizing: border-box;
+      width: 65mm;
+      border: .3mm dashed;
+      padding: 3mm;
+      text-align: center;
+      break-inside: avoid;
+      font-size: 19pt;
+      overflow-wrap: anywhere;
+    }
+    img { width: 100%; }
+  }
+}
+
+@media print {
+  :global(body[data-print-cards="cards"]) .print[data-template="buttons"],
+  :global(body[data-print-cards="buttons"]) .print[data-template="cards"] { display: none; }
+
+  .print[data-template="cards"] div {
+    width: 54mm;
+    min-height: 85.6mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2mm;
+    line-height: 1.1;
+
+    img {
+      width: 39mm;
+      align-self: center;
+    }
+  }
+}

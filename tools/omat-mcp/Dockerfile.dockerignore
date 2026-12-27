@@ -1,0 +1,6 @@
+**
+!tools/omat-mcp/package.json
+!tools/omat-mcp/package-lock.json
+!tools/omat-mcp/server.mjs
+!apps/builtins.json
+!companion/packages/api/src/marketplace/packages.ts

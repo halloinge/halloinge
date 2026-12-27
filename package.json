@@ -1,0 +1,17 @@
+{
+  "name": "halloinge",
+  "version": "0.0.1",
+  "description": "Hallo Inge device app, companion app and self-hosting tools",
+  "license": "MIT",
+  "scripts": {
+    "deploy": "balena push",
+    "balena:prepare:home-assistant": "node deviceapp/scripts/prepare-balena-home-assistant.cjs",
+    "yolo:install": "cd yolo && (test -x .venv/bin/python || python3 -m venv .venv) && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -r requirements.txt",
+    "yolo:setup": "yarn yolo:install",
+    "yolo:dev": "cd yolo && (test -x .venv/bin/python || python3 -m venv .venv) && PORT=${PORT:-8000} .venv/bin/python yolo_server.py"
+  },
+  "dependencies": {
+    "react-simple-keyboard": "^3.8.133"
+  },
+  "private": true
+}

@@ -1,0 +1,505 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2400;
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #f7f9ff;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(38, 92, 164, 0.22), transparent 42%),
+    linear-gradient(145deg, #08111e 0%, #090d15 58%, #101521 100%);
+  isolation: isolate;
+  color-scheme: dark;
+}
+
+.overlay::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.overlay:focus {
+  outline: none;
+}
+
+.overlayMinimized {
+  inset: 1.25rem 1.25rem auto auto;
+  width: min(38rem, calc(100vw - 2.5rem));
+  height: auto;
+  min-height: 5.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 0.55fr);
+  align-items: stretch;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.65rem;
+  overflow: visible;
+  border: 0.2rem solid rgba(var(--accent-rgb), 0.75);
+  border-radius: 1rem;
+  background: rgba(8, 17, 30, 0.97);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.45);
+}
+
+.compactStatus,
+.compactClose {
+  min-width: 0;
+  min-height: 4.5rem;
+  color: #fff;
+}
+
+.compactStatus {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.35rem 0.65rem;
+  text-align: left;
+  font-size: 1.25rem;
+}
+
+.compactStatus > span:last-child {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.compactStatus strong,
+.compactStatus small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.compactStatus strong {
+  font-size: 1.2rem;
+}
+
+.compactStatus small {
+  color: #c7d0de;
+  font-size: 1.25rem;
+}
+
+.compactIcon {
+  width: 3.1rem;
+  height: 3.1rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #07111d;
+  background: var(--accent);
+}
+
+.compactClose {
+  padding: 0.75rem;
+  gap: 0.5rem;
+  border: 0.25rem solid #ffc0c0;
+  background: #942525;
+  display: grid;
+  place-items: center;
+  border-radius: 0.75rem;
+  font-size: 1.45rem;
+}
+
+.compactStatus:focus-visible,
+.compactClose:focus-visible {
+  outline: 0.25rem solid #fff;
+  outline-offset: 0.1rem;
+}
+
+.retryButton {
+  min-height: 4.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  border-radius: 0.85rem;
+  padding: 0.75rem 1.35rem;
+  color: #fff;
+  font: inherit;
+  font-size: clamp(1.1rem, 1.7vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1.1;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.retryButton:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 3px;
+}
+
+.content {
+  width: min(100%, 82rem);
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(21rem, 0.9fr) minmax(28rem, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  margin: auto;
+  padding: clamp(1.5rem, 4vh, 3.5rem) clamp(1.5rem, 4vw, 4rem);
+  overflow-y: auto;
+}
+
+.contentCentered {
+  grid-template-columns: minmax(0, 58rem);
+  justify-content: center;
+}
+
+.statusArea {
+  --accent: #75b7ff;
+  --accent-rgb: 117, 183, 255;
+
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.connecting {
+  --accent: #a9c9ee;
+  --accent-rgb: 169, 201, 238;
+}
+
+.listening {
+  --accent: #67d7ff;
+  --accent-rgb: 103, 215, 255;
+}
+
+.userSpeaking {
+  --accent: #70e6b0;
+  --accent-rgb: 112, 230, 176;
+}
+
+.thinking {
+  --accent: #b5a1ff;
+  --accent-rgb: 181, 161, 255;
+}
+
+.assistantSpeaking {
+  --accent: #ffd074;
+  --accent-rgb: 255, 208, 116;
+}
+
+.errorState {
+  --accent: #ff8585;
+  --accent-rgb: 255, 133, 133;
+}
+
+.statusVisual {
+  position: relative;
+  width: clamp(11rem, 20vw, 15rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.outerRing,
+.innerRing,
+.iconDisc {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.outerRing {
+  inset: 0;
+  border: 2px solid rgba(var(--accent-rgb), 0.18);
+  background: rgba(var(--accent-rgb), 0.045);
+  animation: ringPulse 2.7s ease-in-out infinite;
+}
+
+.innerRing {
+  inset: 14%;
+  border: 2px solid rgba(var(--accent-rgb), 0.35);
+  background: rgba(var(--accent-rgb), 0.08);
+  animation: ringPulse 2.7s 0.3s ease-in-out infinite;
+}
+
+.iconDisc {
+  inset: 28%;
+  display: grid;
+  place-items: center;
+  color: #07111d;
+  background: var(--accent);
+  box-shadow: 0 0 3rem rgba(var(--accent-rgb), 0.35);
+}
+
+.statusIcon {
+  width: 45%;
+  height: 45%;
+}
+
+.thinking .statusIcon {
+  animation: gentlePulse 1.3s ease-in-out infinite;
+}
+
+.errorState .outerRing,
+.errorState .innerRing {
+  animation: none;
+}
+
+.waveform {
+  height: 4.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.35rem, 0.8vw, 0.6rem);
+  margin: 0.75rem 0 1.25rem;
+}
+
+.waveform span {
+  width: clamp(0.42rem, 0.8vw, 0.65rem);
+  height: 28%;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 1rem rgba(var(--accent-rgb), 0.3);
+  animation: quietWave 1.8s ease-in-out infinite;
+}
+
+.waveform span:nth-child(2),
+.waveform span:nth-child(6) {
+  animation-delay: -0.35s;
+}
+
+.waveform span:nth-child(3),
+.waveform span:nth-child(5) {
+  animation-delay: -0.7s;
+}
+
+.waveform span:nth-child(4) {
+  animation-delay: -1.05s;
+}
+
+.userSpeaking .waveform span,
+.assistantSpeaking .waveform span {
+  animation-name: activeWave;
+  animation-duration: 0.95s;
+}
+
+.thinking .waveform span {
+  animation-duration: 1.25s;
+}
+
+.errorState .waveform span {
+  height: 0.55rem;
+  animation: none;
+}
+
+.statusCopy {
+  max-width: 54rem;
+}
+
+.statusCopy h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.75rem, 6vw, 5.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.statusCopy p {
+  margin: 1rem auto 0;
+  color: #c7d0de;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.4;
+}
+
+.retryButton {
+  min-width: min(100%, 22rem);
+  margin-top: 1.75rem;
+  border: 2px solid #ffc0c0;
+  color: #180506;
+  background: #ff9797;
+}
+
+.retryButton:hover {
+  background: #ffb0b0;
+}
+
+.transcript {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.message {
+  padding: clamp(1.25rem, 2.6vw, 2rem);
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1.25rem;
+  background: rgba(20, 29, 43, 0.92);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.2);
+}
+
+.userMessage {
+  border-color: rgba(112, 230, 176, 0.5);
+  background: rgba(25, 65, 59, 0.75);
+}
+
+.assistantMessage {
+  border-color: rgba(117, 183, 255, 0.5);
+  background: rgba(24, 48, 78, 0.8);
+}
+
+.messageLabel,
+.messageText {
+  margin: 0;
+}
+
+.messageLabel {
+  margin-bottom: 0.65rem;
+  color: #cbd8ea;
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  font-weight: 850;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.messageText {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #fff;
+  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+@keyframes ringPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.94);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes gentlePulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes quietWave {
+  0%,
+  100% {
+    height: 22%;
+    opacity: 0.65;
+  }
+
+  50% {
+    height: 55%;
+    opacity: 1;
+  }
+}
+
+@keyframes activeWave {
+  0%,
+  100% {
+    height: 22%;
+  }
+
+  50% {
+    height: 100%;
+  }
+}
+
+@media (max-width: 54rem) {
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 2rem;
+  }
+
+  .contentCentered {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .statusVisual {
+    width: clamp(8rem, 25vw, 11rem);
+  }
+
+  .waveform {
+    height: 3.2rem;
+    margin: 0.4rem 0 0.8rem;
+  }
+
+  .transcript {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 42rem) {
+  .transcript {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-height: 42rem) and (min-width: 54.01rem) {
+  .content {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .statusVisual {
+    width: 8.5rem;
+  }
+
+  .waveform {
+    height: 2.75rem;
+    margin: 0.25rem 0 0.6rem;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .outerRing,
+  .innerRing,
+  .statusIcon,
+  .waveform span {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .overlay,
+  .message {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .statusCopy h2,
+  .statusCopy p,
+  .messageLabel,
+  .messageText,
+  .retryButton {
+    color: CanvasText;
+  }
+
+  .iconDisc,
+  .waveform span {
+    color: HighlightText;
+    background: Highlight;
+  }
+}

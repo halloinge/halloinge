@@ -1,0 +1,426 @@
+.sectionNav {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.reportFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: end;
+}
+.exportTable {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 42rem;
+  caption { text-align: left; padding-block: 0.75rem; }
+  th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: 0.85rem; line-height: 1.5; }
+  th { background: var(--canvas); }
+  summary { cursor: pointer; }
+  details[open] { max-width: 40rem; }
+  p, dd { white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+.records {
+  container-type: inline-size;
+}
+
+@container (max-width: 46rem) {
+  .exportTable {
+    display: block;
+    min-width: 0;
+    caption, tbody, tr { display: block; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tr { padding: 0.75rem; border-top: 1px solid var(--line); }
+    td { display: block; padding: 0.35rem 0; border: 0; overflow-wrap: anywhere; }
+    td[data-label] {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 0.5rem;
+      &::before { content: attr(data-label); color: var(--muted); }
+    }
+  }
+}
+
+.exportDetails {
+  margin-top: 1rem;
+  > div { margin-bottom: 0.75rem; }
+  dt { font-weight: 600; }
+  dd { margin: 0.25rem 0 0; }
+}
+
+.root,
+.records {
+  min-width: 0;
+  margin-block: 2rem;
+
+  p {
+    margin-block: 0.75rem;
+    line-height: 1.6;
+  }
+}
+
+.report {
+  min-width: 0;
+
+  pre {
+    margin-block: 0.75rem;
+    padding: 1rem;
+    background: var(--canvas);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+.toolbar,
+.feedback {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block: 1rem;
+
+  > strong,
+  > span {
+    margin-right: auto;
+  }
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  align-items: end;
+  margin-block: 1.25rem;
+}
+.controls > * {
+  min-width: 0;
+}
+
+.instructions {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1rem 1.25rem 1rem 2.5rem;
+  background: var(--canvas);
+  border-radius: 0.65rem;
+  line-height: 1.6;
+  margin: 1rem 0 1.5rem;
+  li {
+    flex: 1;
+    padding-left: 0.25rem;
+  }
+}
+.test {
+  margin-top: 1.25rem;
+  overflow: hidden;
+}
+.testHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 1.1rem 1.25rem 0;
+  h4 {
+    font-size: 1rem;
+  }
+}
+.testMeta {
+  padding: 0 1.25rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.actions {
+  padding: 0.25rem 1.25rem 1.25rem;
+  align-items: start;
+}
+.reportDisclosure {
+  border-top: 1px solid var(--line);
+}
+
+.tabs {
+  :global(.ui-tabs) { flex-wrap: wrap; }
+  button {
+    border: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+  }
+}
+
+.reportHint {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-inline-start: 0.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  vertical-align: middle;
+  cursor: help;
+}
+.timingList {
+  border-block-start: 1px solid var(--line);
+  details { border-block-end: 1px solid var(--line); }
+  summary { padding-block: 0.6rem; cursor: pointer; font-variant-numeric: tabular-nums; }
+  dl { margin-inline-start: 1rem; }
+}
+
+.reportBody {
+  padding: 1.25rem;
+  > * + * {
+    margin-top: 1.25rem;
+  }
+}
+.resultSummary {
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 0.6rem 0.6rem 0;
+  background: var(--canvas);
+  line-height: 1.6;
+  strong {
+    font-size: 1.1rem;
+  }
+  p {
+    margin-bottom: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  small {
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--muted);
+  }
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+  > div {
+    padding: 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+    min-width: 0;
+  }
+  dt {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  dd {
+    margin: 0.45rem 0 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+}
+.verification {
+  margin: 0.75rem 0;
+  > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(7rem, 1fr);
+    gap: 1rem;
+    border-bottom: 1px solid var(--line);
+    padding: 0.65rem 0;
+    line-height: 1.5;
+  }
+  dt {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+.findings {
+  ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin-top: 0.5rem;
+    line-height: 1.6;
+  }
+}
+.sectionHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  time {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+}
+.transcript,
+.logs {
+  display: grid;
+  gap: 0.85rem;
+  padding: 0;
+  list-style: none;
+  margin: 1.25rem 0;
+  li {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.7rem;
+  }
+  p {
+    margin: 0.6rem 0 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.65;
+  }
+}
+.transcript li > div {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  span {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+}
+.patientMessage {
+  margin-left: 2rem;
+  background: var(--canvas);
+}
+.assistantMessage {
+  margin-right: 2rem;
+}
+.frameToolbar {
+  justify-content: space-between;
+  margin: 1rem 0;
+  font-size: 0.85rem;
+}
+.tableScroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+@media (max-width: 48rem) {
+  .sectionNav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    button { padding-inline: 0.4rem; }
+  }
+  .controls {
+    grid-template-columns: 1fr;
+  }
+  .instructions {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .actions button {
+    flex: 1 1 12rem;
+  }
+  .testHeader,
+  .reportBody {
+    padding: 1rem;
+  }
+  .patientMessage {
+    margin-left: 0.75rem;
+  }
+  .assistantMessage {
+    margin-right: 0.75rem;
+  }
+}
+.statusBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.previewGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+}
+.previewCard {
+  margin: 0;
+  min-width: 0;
+  max-width: 500px;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+
+  figcaption { padding: 0.85rem; overflow-wrap: anywhere; }
+  strong, small { display: block; }
+  small { margin-block: 0.4rem; color: var(--muted); }
+  p { margin-block: 0.6rem; line-height: 1.5; }
+}
+.previewVisual {
+  position: relative;
+  > img { display: block; width: 100%; height: auto; background: #222; }
+  > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+}
+.previewScores {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.3rem;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  text-align: right;
+  pointer-events: none;
+}
+.previewHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.previewTimestamp {
+  position: relative;
+  cursor: help;
+  > svg { margin-left: 0.2rem; color: var(--muted); font-size: 0.8em; }
+}
+
+.previewAnimation {
+  max-width: 500px;
+  .toolbar { margin-bottom: 1rem; }
+}
+.previewTimeline {
+  display: grid;
+  gap: 0.5rem;
+  margin-block: 1rem;
+  input { width: 100%; min-height: 2rem; margin: 0; }
+}
+
+.triggerSettings { display: grid; gap: .75rem; margin: 1.5rem 0; max-width: 680px; }
+
+.timeframe {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.durationFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 32rem;
+}
+.timeframeSteps {
+  display: grid;
+  gap: .5rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}

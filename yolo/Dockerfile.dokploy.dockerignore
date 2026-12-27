@@ -1,0 +1,4 @@
+# Use the model downloaded in the Dockerfile, even in a developer checkout.
+**
+!yolo/*.py
+!yolo/requirements.txt

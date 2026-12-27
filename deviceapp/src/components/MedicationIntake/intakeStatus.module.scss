@@ -1,0 +1,26 @@
+@use "../../scss/device-ui" as ui;
+
+.status {
+  gap: ui.$space-3;
+  text-align: center;
+
+  .icon { margin-bottom: clamp(1rem, 2.5dvh, 2rem); }
+}
+
+.icon {
+  align-self: center;
+  font-size: clamp(3rem, 5vw, 4rem);
+}
+
+.info, .loading { color: ui.$info; }
+.success { color: ui.$success; }
+.warning { color: ui.$warning; }
+
+.source {
+  width: 100%;
+  margin: 0;
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  line-height: 1.3;
+  color: ui.$text-secondary;
+}
+

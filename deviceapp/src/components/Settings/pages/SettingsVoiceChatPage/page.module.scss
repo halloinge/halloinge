@@ -1,0 +1,58 @@
+@use "../shared" as shared;
+@use "../../../../scss/meta" as *;
+
+.infoText {
+  @include shared.status(
+    rgba(255, 255, 255, 0.12),
+    rgba(30, 30, 34, 0.94)
+  );
+}
+
+.numberField,
+.selectField {
+  @include shared.field;
+  color: $text-body-default;
+}
+
+.numberField > span,
+.selectField > span {
+  @include shared.fieldHeader;
+}
+
+.numberField strong,
+.selectField strong {
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.numberField small,
+.selectField small,
+.helperText {
+  color: rgba(235, 235, 245, 0.62);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.rangeRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: $spacing-03;
+  align-items: center;
+}
+
+.helperText {
+  margin: 0;
+}
+
+.warningText {
+  margin: 0;
+  color: #ffcc66;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 720px) {
+  .rangeRow {
+    grid-template-columns: 1fr;
+  }
+}

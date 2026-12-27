@@ -1,0 +1,12 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+.python-version
+venv/
+.venv/
+yolo-env/
+.git
+.gitignore
+.DS_Store

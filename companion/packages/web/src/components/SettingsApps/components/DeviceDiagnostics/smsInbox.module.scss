@@ -1,0 +1,5 @@
+.inbox {
+  header { display: flex; gap: .5rem 1rem; flex-wrap: wrap; justify-content: space-between; }
+  p { line-height: 1.5; }
+}
+.message { white-space: pre-wrap; overflow-wrap: anywhere; }

@@ -1,0 +1,18 @@
+# Optional amd64 provisioning tool, separate from the ARM64-capable kiosk build.
+FROM node:24-bookworm-slim AS build
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates git patch build-essential cmake pkg-config automake autoconf libtool \
+    libexpat1-dev libdrm-dev libglib2.0-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+COPY balena/camera/intel /scripts
+RUN bash /scripts/build-runtime.sh /build
+
+FROM ubuntu:24.04
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gstreamer1.0-tools gstreamer1.0-plugins-base libdrm-intel1 libstdc++6 \
+ && rm -rf /var/lib/apt/lists/*
+COPY --from=build /usr/local/bin/node /usr/local/bin/node
+COPY --from=build /opt/omat-intel-camera /opt/omat-intel-camera
+COPY balena/camera/intel/bundle-runtime.cjs /bundle-runtime.cjs
+RUN node /bundle-runtime.cjs /output/omat-intel-camera \
+ && cp -a /opt/omat-intel-camera/licenses /opt/omat-intel-camera/source-revisions.txt /output/omat-intel-camera/
+CMD ["tar", "-czf", "-", "-C", "/output", "omat-intel-camera"]

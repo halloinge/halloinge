@@ -1,0 +1,474 @@
+.instrument {
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  gap: clamp(0.6rem, 1.5vh, 1.1rem);
+  font-size: 1.5rem;
+}
+
+.audioButton,
+.playable {
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.remoteStatus {
+  margin: 0;
+  text-align: center;
+}
+
+.audioButton {
+  justify-self: center;
+  font-size: clamp(1.5rem, 2vw, 2rem);
+}
+
+.instrumentSurface {
+  min-height: clamp(25rem, 62vh, 43rem);
+  display: grid;
+  place-items: center;
+}
+
+.playable {
+  color: #15202b;
+  transition: transform 80ms ease, filter 80ms ease, box-shadow 80ms ease;
+}
+
+.playable:focus-visible {
+  outline: 0.3rem solid #ffffff;
+  outline-offset: 0.2rem;
+  z-index: 20;
+}
+
+.playableRemote {
+  filter: brightness(1.2);
+  outline: 0.3rem solid #ffffff;
+  outline-offset: 0.16rem;
+}
+
+/* Piano */
+
+.pianoCase {
+  width: 100%;
+  padding: clamp(1rem, 2vw, 1.7rem) clamp(1rem, 2.3vw, 2rem) clamp(1.2rem, 2.4vw, 2rem);
+  border: 0.3rem solid #170d07;
+  border-radius: 1.1rem;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04), transparent 18%, rgba(255, 255, 255, 0.05) 52%, transparent 76%),
+    linear-gradient(160deg, #4e2916, #26130b 58%, #140a06);
+  box-shadow:
+    inset 0 0.15rem 0 rgba(255, 223, 181, 0.2),
+    inset 0 -0.6rem 0 rgba(0, 0, 0, 0.3),
+    0 1rem 2.2rem rgba(0, 0, 0, 0.34);
+}
+
+.pianoPanel {
+  height: clamp(3.8rem, 8vh, 5.8rem);
+  display: grid;
+  place-items: center;
+  border: 0.2rem solid rgba(14, 7, 4, 0.72);
+  border-bottom: 0;
+  border-radius: 0.65rem 0.65rem 0 0;
+  background: linear-gradient(172deg, #62341d, #2b160d 64%, #1a0d08);
+  color: #d8b56f;
+  box-shadow: inset 0 0.2rem 0 rgba(255, 231, 190, 0.12);
+  font-size: clamp(1.5rem, 1.8vw, 1.9rem);
+  font-weight: 850;
+  letter-spacing: 0.32em;
+}
+
+.pianoKeyboard {
+  position: relative;
+  height: clamp(18rem, 50vh, 34rem);
+  border: 0.32rem solid #120b08;
+  border-radius: 0 0 0.55rem 0.55rem;
+  background: #15100d;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0.35rem 0.5rem rgba(0, 0, 0, 0.7),
+    0 0.45rem 0 rgba(9, 5, 3, 0.8);
+}
+
+.pianoWhiteKey,
+.pianoBlackKey {
+  position: absolute;
+  top: 0;
+  border-radius: 0 0 0.38rem 0.38rem;
+}
+
+.pianoWhiteKey {
+  width: 12.5%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0.25rem clamp(0.75rem, 2vh, 1.3rem);
+  border: 0.11rem solid #302c27;
+  border-top: 0;
+  background: linear-gradient(90deg, #dad8d0, #fffef6 18%, #f8f6ec 78%, #c8c5bb);
+  box-shadow:
+    inset 0 -0.55rem 0.7rem rgba(70, 63, 51, 0.22),
+    inset 0.18rem 0 0.25rem rgba(255, 255, 255, 0.8);
+  font-size: clamp(3rem, 4.5vw, 4.5rem);
+  font-weight: 850;
+}
+
+.pianoWhiteKey span {
+  display: grid;
+  justify-items: center;
+  gap: 0.12rem;
+}
+
+.pianoWhiteKey small {
+  font-size: clamp(1.5rem, 1.8vw, 1.9rem);
+  text-transform: uppercase;
+}
+
+.pianoWhiteKey:active,
+.pianoWhiteKey.playableRemote {
+  transform: translateY(0.35rem);
+  background: linear-gradient(90deg, #b6d2df, #e6f7ff 22%, #d6eef8 78%, #9ab7c4);
+  box-shadow: inset 0 0.35rem 0.8rem rgba(35, 64, 77, 0.3);
+}
+
+.pianoBlackKey {
+  z-index: 4;
+  width: 7.2%;
+  height: 61%;
+  padding: 0;
+  border: 0.18rem solid #050505;
+  border-top: 0;
+  background: linear-gradient(90deg, #050505, #292929 22%, #101010 72%, #020202);
+  box-shadow:
+    inset 0 -0.45rem 0 #000000,
+    inset 0.15rem 0 0.15rem rgba(255, 255, 255, 0.13),
+    0 0.35rem 0.35rem rgba(0, 0, 0, 0.62);
+}
+
+.pianoBlackKey:active,
+.pianoBlackKey.playableRemote {
+  transform: translateY(0.3rem);
+  background: linear-gradient(90deg, #111d23, #315365 25%, #172b34 72%, #05090b);
+  box-shadow: inset 0 -0.1rem 0 #000000;
+}
+
+.pianoWhiteKey[data-note="c4"] { left: 0; }
+.pianoWhiteKey[data-note="d4"] { left: 12.5%; }
+.pianoWhiteKey[data-note="e4"] { left: 25%; }
+.pianoWhiteKey[data-note="f4"] { left: 37.5%; }
+.pianoWhiteKey[data-note="g4"] { left: 50%; }
+.pianoWhiteKey[data-note="a4"] { left: 62.5%; }
+.pianoWhiteKey[data-note="b4"] { left: 75%; }
+.pianoWhiteKey[data-note="c5"] { left: 87.5%; }
+.pianoBlackKey[data-note="cSharp4"] { left: 8.9%; }
+.pianoBlackKey[data-note="dSharp4"] { left: 21.4%; }
+.pianoBlackKey[data-note="fSharp4"] { left: 46.4%; }
+.pianoBlackKey[data-note="gSharp4"] { left: 58.9%; }
+.pianoBlackKey[data-note="aSharp4"] { left: 71.4%; }
+
+/* Glockenspiel */
+
+.glockenspielFrame {
+  position: relative;
+  width: 100%;
+  min-height: clamp(24rem, 58vh, 40rem);
+  display: grid;
+  grid-template-columns: clamp(1.4rem, 3vw, 2.8rem) 1fr clamp(1.4rem, 3vw, 2.8rem);
+  align-items: stretch;
+  gap: clamp(0.55rem, 1.2vw, 1rem);
+  padding: clamp(1.2rem, 2vw, 1.8rem);
+  border: 0.3rem solid #3c210e;
+  border-radius: 1.25rem;
+  background:
+    repeating-linear-gradient(92deg, rgba(61, 30, 9, 0.2) 0 0.15rem, transparent 0.15rem 2.1rem),
+    linear-gradient(155deg, #b87635, #7a401d 55%, #4e280f);
+  box-shadow:
+    inset 0.18rem 0.2rem 0 rgba(255, 224, 166, 0.28),
+    inset -0.25rem -0.35rem 0 rgba(45, 21, 6, 0.35),
+    0 1rem 2rem rgba(0, 0, 0, 0.34);
+  transform: perspective(70rem) rotateX(2deg);
+}
+
+.glockenspielRail {
+  border: 0.18rem solid #42220e;
+  border-radius: 0.65rem;
+  background: linear-gradient(90deg, #5b2d11, #a8672e 48%, #4c240d);
+  box-shadow: inset 0.18rem 0 0 rgba(255, 215, 149, 0.18);
+}
+
+.glockenspielBars {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(0.38rem, 0.9vw, 0.75rem);
+}
+
+.glockenspielBar {
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(0.65rem, 1.5vh, 1rem) 0.2rem;
+  border: 0.18rem solid rgba(29, 35, 40, 0.7);
+  border-radius: 0.6rem;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.5), transparent 18%, transparent 75%, rgba(0, 0, 0, 0.22)),
+    linear-gradient(#e9edf0, #aeb9c0 48%, #77858e);
+  box-shadow:
+    inset 0.12rem 0.12rem 0 rgba(255, 255, 255, 0.65),
+    0.28rem 0.45rem 0.45rem rgba(46, 25, 10, 0.45);
+}
+
+.glockenspielBar:nth-child(2),
+.glockenspielBar:nth-child(7) { height: 93%; }
+.glockenspielBar:nth-child(3),
+.glockenspielBar:nth-child(6) { height: 86%; }
+.glockenspielBar:nth-child(4),
+.glockenspielBar:nth-child(5) { height: 79%; }
+
+.glockenspielBar strong {
+  font-size: clamp(3rem, 4.5vw, 4.5rem);
+  line-height: 1;
+}
+
+.barPin {
+  width: clamp(0.62rem, 1.25vw, 0.95rem);
+  aspect-ratio: 1;
+  border: 0.12rem solid #49535a;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #9aa4aa 45%, #4c555a 70%);
+  box-shadow: 0 0.1rem 0.15rem rgba(0, 0, 0, 0.45);
+}
+
+.glockenspielBar:active,
+.glockenspielBar.playableRemote {
+  transform: translateY(0.35rem);
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.55), transparent 18%, transparent 75%, rgba(0, 0, 0, 0.16)),
+    linear-gradient(#fff2b5, #d6b85a 52%, #9b792d);
+  box-shadow: inset 0 0.3rem 0.55rem rgba(74, 55, 6, 0.24);
+}
+
+/* Drum kit */
+
+.drumStage {
+  position: relative;
+  width: 100%;
+  min-height: clamp(26rem, 62vh, 43rem);
+  border-bottom: 0.32rem solid rgba(189, 201, 211, 0.52);
+}
+
+.drumStage::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 8%;
+  right: 8%;
+  bottom: -0.25rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.36);
+  filter: blur(0.4rem);
+}
+
+.drumStandLeft,
+.drumStandRight {
+  position: absolute;
+  z-index: 1;
+  top: 19%;
+  bottom: 0;
+  width: 0.25rem;
+  background: linear-gradient(90deg, #596169, #e5ecf0 50%, #4c555c);
+  transform-origin: top center;
+}
+
+.drumStandLeft { left: 16%; transform: rotate(4deg); }
+.drumStandRight { right: 16%; transform: rotate(-4deg); }
+
+.drumElement {
+  position: absolute;
+  z-index: 3;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.drumElement strong {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(1.75rem, 2.6vw, 3rem);
+  font-weight: 850;
+  line-height: 1;
+}
+
+.drumHead {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: clamp(0.24rem, 0.55vw, 0.42rem) solid #d3dae0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 42% 34%, rgba(255, 255, 255, 0.9), rgba(224, 231, 235, 0.92) 35%, rgba(158, 174, 184, 0.95) 76%),
+    #dce4e8;
+  box-shadow:
+    inset 0 0 0 0.2rem #697680,
+    0 0.4rem 0.55rem rgba(0, 0, 0, 0.4);
+}
+
+.drumShell {
+  display: none;
+}
+
+.bass {
+  left: 39.5%;
+  bottom: 0;
+  width: 21%;
+  z-index: 5;
+}
+
+.bass .drumHead {
+  height: 100%;
+  border-width: clamp(0.45rem, 0.85vw, 0.68rem);
+  background:
+    radial-gradient(circle at 50% 48%, #151a1e 0 17%, #d9e0e4 18% 47%, #aab7bf 70%);
+  box-shadow:
+    inset 0 0 0 0.28rem #4b555b,
+    0 0.6rem 0.75rem rgba(0, 0, 0, 0.48);
+}
+
+.bass .drumHead strong {
+  transform: translateY(3.2rem);
+  color: #ffffff;
+  text-shadow: 0 0.1rem 0.2rem #000000;
+}
+
+.bass .drumShell { display: none; }
+
+.snare {
+  left: 14%;
+  bottom: 2%;
+  width: 18%;
+}
+
+.snare .drumShell {
+  border-color: #545e64;
+  background: linear-gradient(90deg, #6d777d, #e7ecef 46%, #626c72);
+}
+
+.tom {
+  left: 29%;
+  top: 6%;
+  width: 15%;
+}
+
+.hihat {
+  left: 8%;
+  top: 2%;
+  width: 16%;
+}
+
+.cymbal {
+  right: 8%;
+  top: 0;
+  width: 16%;
+}
+
+.cymbalTop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border: 0.2rem solid #775a0b;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle at center, transparent 0 0.65rem, rgba(112, 83, 7, 0.18) 0.7rem 0.78rem),
+    radial-gradient(circle at center, #fff4ac, #e3bd4e 52%, #9d7919 78%);
+  box-shadow: 0 0.45rem 0.5rem rgba(0, 0, 0, 0.4);
+}
+
+.hihat .cymbalTop {
+  background:
+    repeating-radial-gradient(circle at center, transparent 0 0.55rem, rgba(112, 83, 7, 0.2) 0.6rem 0.68rem),
+    radial-gradient(circle at center, #f8e997, #cba434 55%, #886610 78%);
+}
+
+.cymbalBell {
+  position: absolute;
+  width: 18%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 45% 34%, #fff8bd, #b18a20 72%);
+  box-shadow: 0 0.12rem 0.15rem rgba(0, 0, 0, 0.36);
+}
+
+.floorTom {
+  right: 14%;
+  bottom: 2%;
+  width: 18%;
+}
+
+.floorTom .drumHead {
+  background:
+    radial-gradient(circle at 42% 34%, rgba(255, 255, 255, 0.9), rgba(224, 231, 235, 0.92) 35%, rgba(158, 174, 184, 0.95) 76%),
+    #dce4e8;
+}
+
+.drumElement:active,
+.drumElement.playableRemote {
+  transform: translateY(0.35rem) scale(0.97);
+  filter: brightness(1.25);
+}
+
+.remoteStatus {
+  min-height: 1.5em;
+  color: #aebbd0;
+  font-size: clamp(1.75rem, 2.25vw, 2.25rem);
+  font-weight: 700;
+}
+
+.remoteStatus:empty {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .instrumentSurface {
+    min-height: 17rem;
+  }
+
+  .pianoCase {
+    padding: 0.8rem;
+  }
+
+  .pianoPanel {
+    height: 3.2rem;
+  }
+
+  .pianoKeyboard {
+    height: 12rem;
+  }
+
+  .glockenspielFrame {
+    min-height: 16rem;
+    padding: 0.75rem;
+    grid-template-columns: 1rem 1fr 1rem;
+  }
+
+  .drumStage {
+    min-height: 19rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playable {
+    transition: none;
+  }
+}

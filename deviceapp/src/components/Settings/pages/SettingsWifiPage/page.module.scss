@@ -1,0 +1,178 @@
+@use "../shared" as shared;
+@use "../../../../scss/meta" as *;
+
+.wifiPage {
+  min-width: 0;
+}
+
+.pageWithKeyboard {
+  padding-bottom: clamp(17rem, 34vh, 22rem);
+}
+
+.primaryButton:disabled,
+.visibilityButton:disabled {
+  @include shared.disabledButton;
+}
+
+.wifiLayout {
+  display: grid;
+  grid-template-columns: minmax(18rem, 1fr) minmax(21rem, 0.92fr);
+  gap: $spacing-04;
+  align-items: start;
+}
+
+.networkList {
+  display: block;
+  max-height: calc(100dvh - 14rem);
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(30, 30, 34, 0.94);
+}
+
+.networkButton {
+  width: 100%;
+  min-height: 4.75rem;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0;
+  background: transparent;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) 1.5rem;
+  align-items: center;
+  gap: $spacing-03;
+  padding: $spacing-03 $spacing-04;
+  text-align: left;
+}
+
+.networkButton:last-child {
+  border-bottom: none;
+}
+
+.networkButton:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.networkButton strong,
+.networkButton small {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.networkButton small {
+  color: $text-body-secondary;
+  font-size: 0.85rem;
+  margin-top: $spacing-01;
+}
+
+.networkButtonActive {
+  background: #0a84ff;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.networkButtonActive:hover {
+  background: #0a84ff;
+}
+
+.networkButtonActive small {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.form {
+  display: grid;
+  gap: $spacing-04;
+  align-content: start;
+}
+
+.field {
+  @include shared.field;
+}
+
+.field > label {
+  @include shared.fieldHeader;
+}
+
+.field small {
+  color: $text-body-secondary;
+  font-weight: 600;
+}
+
+.field input {
+  @include shared.fieldInput;
+  min-height: 4.1rem;
+  padding: 0 $spacing-04;
+}
+
+.field input:focus {
+  @include shared.fieldInputFocus;
+}
+
+.field input:disabled {
+  color: $text-body-secondary;
+  opacity: 0.65;
+}
+
+.passwordField {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(8rem, auto);
+  gap: $spacing-03;
+}
+
+.visibilityButton {
+  min-height: 4.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(44, 44, 48, 0.96);
+  color: $text-body-default;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-02;
+  padding: 0 $spacing-03;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.visibilityButton:hover {
+  background: rgba(58, 58, 64, 0.96);
+}
+
+.primaryButton {
+  min-height: 4.1rem;
+  font-weight: 700;
+}
+
+@media (max-width: 899px), (max-width: 1199px) and (orientation: portrait) {
+  .wifiLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .networkList {
+    max-height: 18rem;
+  }
+
+  .passwordField {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1199px) and (orientation: landscape) {
+  .wifiLayout {
+    grid-template-columns: minmax(26rem, 1.08fr) minmax(22rem, 0.92fr);
+  }
+
+  .pageWithKeyboard .networkList {
+    max-height: 13rem;
+  }
+
+  .field input,
+  .visibilityButton,
+  .primaryButton {
+    min-height: 3.75rem;
+  }
+}

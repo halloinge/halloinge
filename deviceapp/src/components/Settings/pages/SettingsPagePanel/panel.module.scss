@@ -1,0 +1,38 @@
+@use "../shared" as shared;
+
+.panel {
+  @include shared.panel;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.panelHeader {
+  @include shared.header;
+}
+
+.panelHeader h1 {
+  @include shared.heading;
+}
+
+.eyebrow {
+  @include shared.eyebrow;
+}
+
+.actions {
+  @include shared.actionGroup;
+}
+
+@media (max-width: 1199px) {
+  .panelHeader {
+    @include shared.mobileHeaderStack;
+  }
+
+  .actions {
+    @include shared.mobileActionGroupStretch;
+  }
+}
+
+@media (max-width: 640px) {
+  .panelHeader h1 {
+    font-size: 2rem;
+  }
+}

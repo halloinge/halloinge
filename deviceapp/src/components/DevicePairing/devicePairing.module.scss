@@ -1,0 +1,92 @@
+@use "../../scss/device-ui" as ui;
+
+.page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: ui.$canvas;
+  color: ui.$text;
+}
+
+.card {
+  width: min(100%, 74rem);
+  min-width: 0;
+  text-align: center;
+}
+
+.intro {
+  margin: ui.$space-3 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.qrFrame {
+  width: min(100%, 64vh, 27rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: ui.$space-3;
+  border-radius: ui.$radius-surface;
+  background: ui.$text;
+  color: ui.$canvas;
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+.status {
+  margin: ui.$space-4 0 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.expiry {
+  color: ui.$text-secondary;
+  font-variant-numeric: tabular-nums;
+}
+.toolsAction {
+  margin-top: ui.$space-4;
+}
+
+.loading,
+.errorPanel {
+  display: grid;
+  place-items: center;
+  gap: ui.$space-3;
+  padding: ui.$space-4;
+  font-size: 1.2rem;
+}
+
+.errorPanel p {
+  max-width: 32rem;
+}
+
+.manualCode {
+  min-width: 0;
+  text-align: left;
+}
+
+.manualCodeHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: ui.$space-1;
+  font-weight: 600;
+}
+
+.manualCode code {
+  display: block;
+  max-height: 6rem;
+  overflow: auto;
+  padding: ui.$space-2;
+  border: 1px solid ui.$border;
+  border-radius: ui.$radius-control;
+  background: ui.$surface-raised;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  user-select: all;
+}

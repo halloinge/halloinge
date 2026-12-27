@@ -1,0 +1,104 @@
+@use "../../../scss/meta" as *;
+
+@mixin panel {
+  width: min(100%, 1040px);
+  margin: 0 auto;
+  display: grid;
+  gap: $spacing-04;
+}
+
+@mixin header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-04;
+}
+
+@mixin heading {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+@mixin eyebrow {
+  margin: 0 0 $spacing-02;
+  color: $text-body-secondary;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+@mixin actionGroup {
+  display: flex;
+  align-items: center;
+  gap: $spacing-03;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+@mixin settingsPanelContent {
+  min-width: 0;
+}
+
+@mixin status($border, $background) {
+  min-height: 3.5rem;
+  border-radius: 14px;
+  padding: $spacing-03 $spacing-04;
+  display: flex;
+  align-items: center;
+  gap: $spacing-03;
+  border: 1px solid $border;
+  background: $background;
+  font-weight: 700;
+}
+
+@mixin disabledButton {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+@mixin field {
+  display: grid;
+  gap: $spacing-02;
+  font-weight: 700;
+  min-width: 0;
+}
+
+@mixin fieldHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $spacing-03;
+}
+
+@mixin fieldInput {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(30, 30, 34, 0.94);
+  color: $text-body-default;
+  font: inherit;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  outline: none;
+}
+
+@mixin fieldInputFocus {
+  border-color: rgba(10, 132, 255, 0.95);
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.22);
+}
+
+@mixin mobileHeaderStack {
+  align-items: stretch;
+  flex-direction: column;
+}
+
+@mixin mobileActionGroupStretch {
+  justify-content: stretch;
+
+  > * {
+    flex: 1 1 12rem;
+  }
+}

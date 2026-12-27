@@ -1,0 +1,105 @@
+@use "../../../../scss/meta" as *;
+
+.content {
+  display: grid;
+  gap: $spacing-04;
+  min-width: 0;
+}
+
+.currentVariant strong {
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.currentVariant small {
+  color: rgba(235, 235, 245, 0.62);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.previewControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-04;
+  min-width: 0;
+}
+
+.currentVariant {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: $spacing-03;
+  color: $text-body-default;
+}
+
+.currentVariant svg {
+  width: 1.5rem;
+  color: #0a84ff;
+}
+
+.currentVariant span {
+  display: grid;
+  gap: $spacing-01;
+  min-width: 0;
+}
+
+.stepControls {
+  display: flex;
+  gap: $spacing-03;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.variantGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  gap: $spacing-03;
+}
+
+.variantButton {
+  min-height: 4.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: $spacing-03 $spacing-04;
+  background: rgba(30, 30, 34, 0.94);
+  color: $text-body-default;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: $spacing-03;
+  text-align: left;
+}
+
+.variantButton svg {
+  width: 1.2rem;
+  color: rgba(235, 235, 245, 0.62);
+  flex: 0 0 auto;
+}
+
+.variantButtonActive {
+  border-color: rgba(10, 132, 255, 0.9);
+  background: rgba(10, 132, 255, 0.18);
+}
+
+.variantButtonActive svg {
+  color: #0a84ff;
+}
+
+@media (max-width: 720px) {
+  .previewControls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .stepControls {
+    justify-content: stretch;
+  }
+
+  .stepControls > * {
+    flex: 1 1 10rem;
+  }
+}

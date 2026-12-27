@@ -1,0 +1,27 @@
+# Overlay for the shared Hallo Inge Dokploy host. Keep website HTTPS on Traefik.
+services:
+  relay:
+    ports: !reset []
+    environment:
+      OMAT_CONNECT_CONTROL_BIND: connect-private
+    networks:
+      default:
+        aliases: [connect-private]
+      dokploy-network: {}
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: dokploy-network
+      traefik.tcp.services.omat-connect.loadbalancer.server.port: "443"
+      traefik.tcp.routers.omat-connect.entrypoints: websecure
+      traefik.tcp.routers.omat-connect.rule: 'HostSNI(`connect.halloinge.com`) || HostSNIRegexp(`^[a-f0-9]{24}[.]connect[.]halloinge[.]com$`)'
+      traefik.tcp.routers.omat-connect.tls.passthrough: "true"
+      traefik.tcp.routers.omat-connect.service: omat-connect
+      # SniTun peers start with a ticket, without TLS ClientHello or SNI.
+      # Traefik uses this router only for non-TLS traffic on websecure.
+      traefik.tcp.routers.omat-peer.entrypoints: websecure
+      traefik.tcp.routers.omat-peer.rule: 'HostSNI(`*`)'
+      traefik.tcp.routers.omat-peer.priority: "1"
+      traefik.tcp.routers.omat-peer.service: omat-connect
+networks:
+  dokploy-network:
+    external: true

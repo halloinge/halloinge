@@ -1,0 +1,41 @@
+{
+  "name": "@avatarmediki/companion",
+  "version": "0.8.0",
+  "private": true,
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-x": "^5.30.9",
+    "eslint-plugin-security": "^4.2.1",
+    "globals": "^17.15.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "resolutions": {
+    "@types/glob": "8.1.0",
+    "@sentry/node": "10.56.0",
+    "@sentry/profiling-node": "10.56.0",
+    "qs": "6.17.2",
+    "body-parser": "2.4.0",
+    "puppeteer": "25.19.0"
+  },
+  "scripts": {
+    "dev:web": "yarn workspace @avatarmediki/companion-web dev",
+    "dev:api": "yarn workspace @avatarmediki/companion-api dev",
+    "dev:web-local": "yarn workspace @avatarmediki/companion-web start:local-https",
+    "dev:api-local": "yarn dev:api",
+    "build:helpers": "yarn workspace @halloinge/helpers build",
+    "build": "yarn build:helpers && yarn workspace @avatarmediki/companion-web build",
+    "typecheck": "yarn workspace @avatarmediki/companion-api typecheck && yarn workspace @avatarmediki/companion-web ts",
+    "lint": "eslint \"packages/*/src/**/*.{ts,tsx,mjs}\" scripts",
+    "lint:fix": "yarn lint --fix",
+    "test": "yarn workspace @halloinge/helpers test && yarn workspace @avatarmediki/companion-api test && yarn workspace @avatarmediki/companion-web test"
+  },
+  "dependencies": {},
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e",
+  "license": "MIT"
+}

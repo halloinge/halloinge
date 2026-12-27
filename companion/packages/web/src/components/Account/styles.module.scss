@@ -1,0 +1,59 @@
+@use "scss/meta" as *;
+
+.developer {
+  padding: 1em;
+  border: 2px solid var(--surface);
+  h2 {
+    font-weight: 600;
+    margin-bottom: 1em;
+  }
+}
+
+.loginProvider {
+  background: var(--surface);
+  padding: 1em;
+  //font-weight: 600;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+}
+
+.loginProviderIcon {
+  color: var(--accent);
+  margin-right: 0.5em;
+  font-size: 2em;
+}
+
+.manageLink {
+  display: inline-block;
+  margin-top: 0.5em;
+}
+
+.colorscheme {
+  @include breakpoint-up(md) {
+    max-width: 500px;
+  }
+
+  :global(.ui-input-group-inside) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .375rem;
+    > * {
+      min-width: 0;
+      margin: 0;
+      > label {
+        padding-inline: .125rem;
+        overflow-wrap: anywhere;
+        hyphens: auto;
+        font-size: .9375rem;
+      }
+    }
+  }
+}
+
+.backendRadioGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}

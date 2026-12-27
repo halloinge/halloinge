@@ -1,0 +1,16 @@
+# The main Compose engine is distinct from this unprivileged user daemon.
+# Do not mount the entire user runtime directory. It contains other services.
+services:
+  omat-runner:
+    group_add:
+      - "${OMAT_ROOTLESS_GID:?Run tools/omat-runner/rootless-setup.sh as the worker account}"
+    environment:
+      OMAT_ROOTLESS_UID: "${OMAT_ROOTLESS_UID:?Set the dedicated worker UID}"
+      OMAT_ROOTLESS_GID: "${OMAT_ROOTLESS_GID:?Set the socket group ID}"
+    volumes:
+      - type: bind
+        source: /run/user/${OMAT_ROOTLESS_UID:?Set the dedicated worker UID}/docker.sock
+        target: /run/omat/docker.sock
+        read_only: true
+        bind:
+          create_host_path: false

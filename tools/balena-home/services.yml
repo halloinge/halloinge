@@ -1,0 +1,90 @@
+volumes:
+  mongo-data:
+  mongo-config:
+  db-login:
+  identity:
+  enrol:
+  tls:
+  sockets:
+
+services:
+  mongo:
+    build: ./mongo
+    restart: always
+    networks: [database]
+    volumes:
+      - mongo-data:/data/db
+      - mongo-config:/data/configdb
+      - db-login:/run/db-login
+
+  companion-api:
+    build:
+      context: ./companion
+      dockerfile: packages/api/Dockerfile
+    depends_on: [mongo]
+    restart: always
+    networks: [default, database]
+    volumes:
+      - db-login:/run/db-login:ro
+      - identity:/var/lib/omat
+      - enrol:/run/enrol
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      TRUST_PROXY_HOPS: "2"
+      COMPANION_APP_URL: https://HOME_HOST
+      FRONTEND_URL: https://HOME_HOST/
+      CORS_WHITELIST: https://HOME_HOST,http://127.0.0.1:3000
+      BETTER_AUTH_URL: https://HOME_HOST
+      SELF_HOST_DEVICE_URL: http://127.0.0.1:3000
+      FHIR_PUBLIC_BASE_URL: https://HOME_HOST/v1/fhir/R4
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1))"]
+      start_period: 120s
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: ./device
+      dockerfile: deviceapp/Dockerfile.dokploy
+    restart: always
+    depends_on: [companion-api]
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOST: 0.0.0.0
+      TRUST_PROXY_HOPS: "2"
+      ENABLE_WIFI_CONTROL: "false"
+      AUTH_MODE: memo-api-key
+      APP_BASE_URL: http://127.0.0.1:3000
+      MEMO_API_URL: http://companion-api:3000/v1
+      COMPANION_API_URL: http://127.0.0.1:3000/v1
+      COMPANION_DEVICE_SOCKET_URL: ws://127.0.0.1:3000/v1/companion/ws/sync
+      NEXT_PUBLIC_MEMO_WSS_URL: ws://127.0.0.1:3000/v1
+
+  companion:
+    build:
+      context: ./companion
+      dockerfile: packages/web/Dockerfile
+      args:
+        NGINX_CONFIG: nginx.home.conf
+        COMPANION_SELF_HOST_ORIGIN: same-origin
+    restart: always
+    depends_on: [web, companion-api]
+    volumes:
+      - sockets:/run/omat
+
+  gateway:
+    build: ./gateway
+    restart: always
+    network_mode: host
+    depends_on: [companion]
+    volumes:
+      - sockets:/run/omat:ro
+      - enrol:/run/enrol:ro
+      - tls:/data
+
+networks:
+  database:

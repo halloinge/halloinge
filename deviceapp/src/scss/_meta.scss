@@ -1,0 +1,19 @@
+@use "device-ui" as ui;
+
+// Compact settings and diagnostics use the same scale as patient screens.
+$spacing-01: 0.125rem;
+$spacing-02: 0.25rem;
+$spacing-03: ui.$space-1;
+$spacing-04: ui.$space-2;
+$spacing-05: ui.$space-3;
+$spacing-06: ui.$space-4;
+
+$background-main: ui.$canvas;
+$layer: ui.$surface;
+$field-border: ui.$border;
+$text-body-default: ui.$text;
+$text-body-secondary: ui.$text-secondary;
+$interactive: ui.$info;
+$color__green: ui.$success;
+
+$medium: 42rem;

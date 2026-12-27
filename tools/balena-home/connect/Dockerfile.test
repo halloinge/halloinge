@@ -1,0 +1,6 @@
+ARG API=node:24-bookworm-slim
+FROM ${API}
+USER root
+RUN apt-get update -qq && apt-get install -y --no-install-recommends libnss3-tools && rm -rf /var/lib/apt/lists/*
+# An isolated browser profile trusts only the additional disposable lab CA.
+ENTRYPOINT ["/bin/sh", "-ec", "mkdir -p /tmp/browser/.pki/nssdb /tmp/browser/.local/share/pki; export HOME=/tmp/browser; ln -s $HOME/.pki/nssdb $HOME/.local/share/pki/nssdb; certutil -N -d sql:$HOME/.pki/nssdb --empty-password; certutil -A -d sql:$HOME/.pki/nssdb -n OmatTest -t C,, -i /tmp/root.pem; exec node --input-type=module"]

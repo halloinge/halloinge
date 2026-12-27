@@ -1,0 +1,135 @@
+@use "../../scss/device-ui" as ui;
+
+.list {
+  height: 100%;
+  max-width: 100rem;
+  margin: auto;
+  padding: 0 clamp(1.25rem, 4vw, 4rem);
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: clamp(1.45rem, 2.45vw, 2.5rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.24;
+
+  > li {
+    display: grid;
+    grid-template-columns: minmax(7rem, 15%) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: ui.$space-4;
+    padding: clamp(1rem, 2.4vh, 2rem) 0;
+    border-bottom: 2px solid ui.$border;
+    overflow-wrap: anywhere;
+  }
+
+  > li.ingredient {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  > li.meal {
+    grid-template-columns: minmax(10rem, 28%) 1fr;
+  }
+  small {
+    display: block;
+    font-size: clamp(1.15rem, 1.7vw, 1.8rem);
+    color: ui.$text-secondary;
+    font-weight: 500;
+  }
+}
+.time,
+.accent {
+  color: #97c5ff;
+  font-weight: 800;
+}
+.remaining {
+  color: ui.$success-text;
+}
+.cancelled {
+  color: ui.$danger-text;
+}
+.source {
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  text-align: center;
+  padding: ui.$space-3;
+  color: ui.$text-secondary;
+}
+.tools {
+  display: flex;
+  gap: ui.$space-2;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+button.button {
+  min-height: clamp(3.75rem, 9vh, 6rem);
+  padding: ui.$space-2 ui.$space-3;
+  font-size: clamp(1.2rem, 2.1vw, 2rem);
+  font-variant-numeric: tabular-nums;
+}
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  width: min(94%, 100rem);
+  height: 100%;
+  margin: 0 auto;
+  min-height: 0;
+  gap: clamp(1rem, 4vw, 4rem);
+  font-size: clamp(1.5rem, 2.6vw, 2.8rem);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-align: center;
+
+  > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    min-height: 0;
+  }
+  p {
+    margin: 0.6em 0;
+  }
+  small {
+    display: block;
+    color: ui.$text-secondary;
+    font-size: max(1.2rem, 75%);
+  }
+}
+.step {
+  max-height: 100%;
+  overflow-y: auto;
+  font-size: clamp(1.7rem, 3.2vw, 3.5rem);
+  font-weight: 650;
+  text-align: left;
+}
+
+.board {
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: ui.$canvas;
+  color: ui.$text;
+
+  > header {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, 3fr) minmax(max-content, 1fr);
+    justify-items: start;
+    align-items: center;
+    gap: ui.$space-3;
+    background: ui.$surface;
+    padding: ui.$space-3;
+    > :last-child {
+      justify-self: end;
+    }
+    h1 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+
+  > .list {
+    width: 100%;
+  }
+}

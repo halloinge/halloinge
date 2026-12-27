@@ -1,0 +1,51 @@
+version: "2.1"
+
+volumes:
+  settings:
+
+services:
+  # Historical Balena identifier, now the avatar-base kiosk only.
+  # The web app, APIs and YOLO remain on the hosted server.
+  next-pwa:
+    build: ./deviceapp/electron
+    restart: always
+    privileged: true
+    network_mode: host
+    environment:
+      KIOSK_URL: https://omat.wirewire.de/
+      BALENA_KIOSK: "1"
+      CELLULAR_FALLBACK: "1"
+      # Override with the Balena device/service variable: 1 enables the debug menu for maintenance.
+      KIOSK_DEBUG_GUI: "0"
+      # Optional maintenance: off, view or control. Password is set only in Balena.
+      KIOSK_REMOTE_MODE: "off"
+      # Optional HDMI-CEC on the Raspberry Pi. See deviceapp/docs/hallo-inge-tv.md.
+      KIOSK_TV_MODE: "off"
+      KIOSK_TV_ADAPTER: "0"
+      # KIOSK_REMOTE_PASSWORD: exactly 8 printable ASCII characters, no spaces.
+      # Optional CHROMIUM_DEBUG_PORT=9222 / ELECTRON_DEBUG_PORT=9229, unset by default.
+      AVATARMEDIKI_KIOSK: "true"
+      ELECTRON_USER_DATA_DIR: /data/electron
+      DBUS_SYSTEM_BUS_ADDRESS: unix:path=/host/run/dbus/system_bus_socket
+      PULSE_SERVER: unix:/run/pulse/native
+      DISPLAY: ":0"
+      UDEV: "1"
+    volumes:
+      - "settings:/data"
+    labels:
+      io.resin.features.dbus: "1"
+      io.balena.features.dbus: "1"
+      io.balena.features.supervisor-api: "1"
+      io.balena.features.kernel-modules: "1"
+      io.balena.features.firmware: "1"
+      io.balena.features.extra-firmware: "1"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3007/healthz').then(r => { if (!r.ok) process.exit(1); }).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 90s
+      retries: 3

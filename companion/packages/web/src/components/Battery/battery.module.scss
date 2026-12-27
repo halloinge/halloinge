@@ -1,0 +1,71 @@
+.battery {
+  height: auto;
+  overflow: visible;
+
+  text {
+    display: none;
+  }
+
+  .batteryUnknown {
+    text {
+      display: block;
+      fill: var(--muted);
+      font-size: 20em;
+      font-weight: 700;
+      stroke: red;
+      stroke-width: 300px;
+    }
+  }
+
+  path {
+    fill: var(--ink);
+  }
+
+  &.red {
+    .batteryStatus {
+      fill: var(--danger);
+    }
+  }
+
+  &.orange {
+    .batteryStatus {
+      fill: var(--warning);
+    }
+  }
+
+  &.green {
+    .batteryStatus {
+      fill: var(--success);
+    }
+  }
+}
+
+.batteryStatus {
+  fill: var(--success);
+}
+
+.batteryWrapper {
+  display: flex;
+}
+
+.percentage {
+  margin-left: 0.3em;
+}
+
+.boltMask {
+  stroke: black !important;
+  fill: black !important;
+}
+
+.boltMaskBackground {
+  stroke: white !important;
+  fill: white !important;
+}
+
+.noBattery {
+  font-size: 0.9em;
+}
+
+.noBatteryOnline {
+  color: var(--warning);
+}

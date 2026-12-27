@@ -1,0 +1,16 @@
+.usageKind {
+  width: 100%;
+  :global(.ui-input-group-inside) {
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 0.625rem;
+  }
+}
+.usageEntry {
+  flex: 1;
+  min-width: 0;
+  > label {
+    padding: 0.875rem 0.25rem;
+    text-wrap: balance;
+  }
+}

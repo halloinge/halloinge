@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>WLAN übertragen · Hallo Inge</title>
+  <link rel="stylesheet" href="/wifi-transfer.css">
+  <script type="module" src="/wifi-transfer.mjs"></script>
+</head>
+<body>
+  <main>
+    <p>Hallo Inge</p>
+    <h1>WLAN übertragen</h1>
+    <p id="status" role="status">Bitte öffne den QR-Code aus der WLAN-Einrichtung auf deinem Gerät.</p>
+    <form hidden autocomplete="off">
+      <label>WLAN-Name<input id="ssid" required maxlength="32" autocapitalize="off" spellcheck="false" autocomplete="off"></label>
+      <label>WLAN-Passwort<input type="password" id="password" required maxlength="64" autocomplete="off"></label>
+      <label>Verschlüsselung<select id="security"><option value="wpa">WPA / WPA2</option><option value="wpa3">WPA3</option></select></label>
+      <button type="submit">Mit Bluetooth übertragen</button>
+    </form>
+    <p>Die Eingaben werden auf diesem Handy verschlüsselt. Bestätige das WLAN anschließend auf deinem Hallo-Inge-Gerät.</p>
+    <p>Kein Bluetooth? Gib das WLAN-Passwort direkt am Gerät ein.</p>
+  </main>
+</body>
+</html>

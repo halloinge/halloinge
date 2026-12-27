@@ -1,0 +1,46 @@
+# Dokploy Compose service. Build context: companion/ha-remote.
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      HA_REMOTE_DOMAIN: ${HA_REMOTE_DOMAIN:?Set HA_REMOTE_DOMAIN}
+      HA_REMOTE_GRANT_KEY: ${HA_REMOTE_GRANT_KEY:?Set HA_REMOTE_GRANT_KEY}
+      HA_REMOTE_API_URL: ${HA_REMOTE_API_URL:?Set HTTPS API URL ending in /v1}
+      HA_REMOTE_COMPANION_ORIGINS: ${HA_REMOTE_COMPANION_ORIGINS:?Set HTTPS Companion origin}
+      HA_REMOTE_FRP_URL: http://frps:8080
+    networks: [ha-private, dokploy-network]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:8080/healthz').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  frps:
+    build:
+      context: .
+      dockerfile: Dockerfile.frps
+    restart: unless-stopped
+    ports: ["7000:7000"]
+    volumes:
+      - tunnel-tls:/run/tls:ro
+    networks: [ha-private]
+    depends_on: [gateway]
+  cert-sync:
+    build: .
+    user: "0:0"
+    command: [node, cert-sync.mjs]
+    restart: unless-stopped
+    network_mode: none
+    environment:
+      HA_REMOTE_TUNNEL_HOST: ${HA_REMOTE_TUNNEL_HOST:?Set tunnel hostname}
+    volumes:
+      - /etc/dokploy/traefik/dynamic:/acme:ro
+      - tunnel-tls:/run/tls
+volumes:
+  tunnel-tls:
+networks:
+  ha-private:
+  dokploy-network:
+    external: true

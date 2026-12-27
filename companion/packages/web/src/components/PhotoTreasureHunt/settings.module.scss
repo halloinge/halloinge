@@ -1,0 +1,36 @@
+@use "scss/meta" as *;
+
+.preview {
+  padding: 0;
+  gap: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  > div {
+    padding: $spacing-05;
+  }
+
+  span {
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+
+  h3 {
+    margin: $spacing-03 0 0;
+    line-height: 1.4;
+  }
+}
+
+@include breakpoint-down(md) {
+  .preview {
+    grid-template-columns: 1fr;
+  }
+}

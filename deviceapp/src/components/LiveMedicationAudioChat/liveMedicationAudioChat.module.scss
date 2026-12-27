@@ -1,0 +1,132 @@
+@use "../../scss/meta" as *;
+@use "../../scss/device-ui" as ui;
+
+.root {
+  display: grid;
+  gap: $spacing-04;
+  max-width: 920px;
+}
+
+.controls {
+  display: flex;
+  gap: $spacing-03;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.checkboxRow {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-03;
+  margin-left: auto;
+  color: $text-body-default;
+  cursor: pointer;
+  user-select: none;
+  font-size: 1rem;
+}
+
+.checkboxRow input {
+  margin: 0;
+}
+
+.promptEditor {
+  padding-top: $spacing-02;
+}
+
+.promptEditor :global(textarea) {
+  min-height: 24rem;
+}
+
+@media (max-width: 1199px) {
+  .checkboxRow {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+.status {
+  font-size: 1.125rem;
+  padding: $spacing-03 $spacing-04;
+  background: rgba(30, 30, 34, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  text-align: center;
+  font-weight: 500;
+  color: $text-body-secondary;
+}
+
+.conversationArea {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-04;
+  min-height: 200px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.userMessage,
+.aiMessage {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-02;
+  padding: $spacing-04;
+  border-radius: 18px;
+  max-width: 90%;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.userMessage {
+  align-self: flex-end;
+  background: ui.$primary-fill;
+  color: ui.$text;
+}
+
+.aiMessage {
+  align-self: flex-start;
+  background: rgba(44, 44, 48, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.messageLabel {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  opacity: 0.8;
+  margin-bottom: $spacing-02;
+}
+
+.messageText {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.error {
+  font-size: 1rem;
+  padding: $spacing-04;
+  background: ui.$danger-surface;
+  color: ui.$danger-text;
+  border-radius: 14px;
+  font-weight: 500;
+}
+
+.conclusion {
+  font-size: 1.375rem;
+  padding: $spacing-05;
+  background: ui.$success-surface;
+  color: ui.$success-text;
+  border-radius: 16px;
+  font-weight: 600;
+  text-align: center;
+  margin-top: $spacing-04;
+  border: 2px solid ui.$border-strong;
+  animation: fadeIn 0.5s ease-in;
+}

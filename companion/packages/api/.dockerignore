@@ -1,0 +1,32 @@
+node_modules
+.git
+.gitignore
+
+# Never send local environment files to Docker/Coolify builds
+.env
+.env.*
+!.env.example
+
+# Local editor/build artifacts
+.vscode
+coverage
+dist
+node_modules
+yarn-error.log
+
+# Python virtualenv/cache artifacts (large and not needed for Node API image)
+src/ai/yolo/yolo-env
+src/ai/yolo/yolov8n.pt
+src/ai/yolo/yolo11n.pt
+**/__pycache__
+*.pyc
+
+# Local secrets and tokens
+.npmrc
+token.txt
+token.management.txt
+.yalc
+.vscode
+**/*firebase-adminsdk*.json
+**/*.pem
+**/*.key

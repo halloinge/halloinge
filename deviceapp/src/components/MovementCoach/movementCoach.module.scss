@@ -1,0 +1,637 @@
+.app {
+  --exercise-accent: #ffd45a;
+
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: 6.75rem;
+  overflow: hidden;
+  background: radial-gradient(
+      circle at 78% 0%,
+      rgba(69, 201, 149, 0.16),
+      transparent 35%
+    ),
+    #080a0f;
+  color: #f7f9fc;
+}
+
+.exerciseGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.exerciseMedia {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  // Use the edge colors of the selection artwork, which differs from the videos.
+  background: #161a22;
+
+  &[data-exercise="wing-lift"] {
+    background: #08121e;
+  }
+
+  &[data-exercise="chair-march"] {
+    background: #181f2c;
+  }
+}
+
+.exerciseMedia > img.exerciseArtwork {
+  position: static;
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+  padding: 0;
+  display: block;
+  object-fit: contain;
+  mask-image:
+    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(to bottom, transparent, #000 2%, #000 97%, transparent);
+  mask-composite: intersect;
+}
+
+.preparationApp {
+  // Match the dark edge colors of the original exercise videos.
+  --video-backdrop: #0e151c;
+  --video-backdrop-soft: #11171f;
+
+  padding-top: 0;
+  background:
+    radial-gradient(ellipse at 18% 68%, var(--video-backdrop-soft), transparent 65%),
+    var(--video-backdrop);
+
+  &[data-exercise="wing-lift"] {
+    --video-backdrop: #090f19;
+    --video-backdrop-soft: #0c1522;
+  }
+
+  &[data-exercise="chair-march"] {
+    --video-backdrop: #161e2c;
+    --video-backdrop-soft: #192334;
+  }
+}
+
+.preparation {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+
+.instructionPlayer {
+  position: relative;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  &:focus-visible {
+    outline: 4px solid #78adff;
+    outline-offset: -4px;
+  }
+}
+
+.instructionVideo {
+  display: block;
+  // Keep the fade on the actual 16:9 picture, not on its letterbox area.
+  width: min(100cqw, 177.7778cqh);
+  height: min(100cqh, 56.25cqw);
+  min-height: 0;
+  object-fit: contain;
+  border-radius: 1.5rem;
+  mask-image:
+    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(to bottom, transparent, #000 3%, #000 96%, transparent);
+  mask-composite: intersect;
+}
+
+.instructionMessage {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background: #080a0f;
+  border-radius: 0.875rem;
+  text-align: center;
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  line-height: 1.3;
+}
+
+.preparationFooter {
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.65rem, 1.5vh, 1rem);
+  padding: clamp(0.65rem, 1.5vh, 1rem) 1.25rem clamp(1rem, 2vh, 1.5rem);
+  text-align: center;
+}
+
+.preparationSummary {
+  display: grid;
+  gap: 0.3rem;
+  max-width: 70rem;
+
+  p {
+    margin: 0;
+    font-size: clamp(1.1rem, 1.8vw, 1.65rem);
+    line-height: 1.2;
+  }
+
+  .preparationInstruction {
+    font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+    font-weight: 800;
+  }
+}
+
+.preparationStart {
+  min-width: min(30rem, 100%);
+  max-width: 100%;
+  justify-self: center;
+}
+
+.completeActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.85rem;
+  margin-top: auto;
+}
+
+.primaryButton {
+  min-height: 3.75rem;
+  padding: 0.7rem 1.25rem;
+  border: 2px solid #3c4351;
+  border-radius: 999px;
+  color: #fff;
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  font-weight: 820;
+  cursor: pointer;
+}
+
+.primaryButton {
+  border-color: #45c995;
+  background: linear-gradient(145deg, #45c995, #16815d);
+}
+
+.sessionApp {
+  position: relative;
+  padding-top: 0;
+  background: #030405;
+  isolation: isolate;
+}
+
+.sessionHeader {
+  position: absolute;
+  z-index: 8;
+  top: clamp(1rem, 2vw, 1.5rem);
+  right: clamp(1rem, 2vw, 1.5rem);
+  left: clamp(1rem, 2vw, 1.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+.sessionHeaderStart {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.cameraStage {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #030405;
+}
+
+.cameraVideo,
+.poseOverlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1);
+}
+
+.cameraVideo {
+  object-fit: contain;
+}
+
+.poseOverlay {
+  pointer-events: none;
+}
+
+.skeletonLine {
+  stroke: color-mix(in srgb, var(--exercise-accent) 68%, #fff 32%);
+  stroke-width: 8;
+  stroke-linecap: round;
+  opacity: 0.95;
+  filter: drop-shadow(0 0 6px #000);
+  vector-effect: non-scaling-stroke;
+}
+
+.skeletonHead {
+  fill: none;
+  stroke: color-mix(in srgb, var(--exercise-accent) 68%, #fff 32%);
+  stroke-width: 8;
+  filter: drop-shadow(0 0 6px #000);
+  vector-effect: non-scaling-stroke;
+}
+
+.joint {
+  fill: #fff;
+  stroke: #10141a;
+  stroke-width: 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.activeJoint {
+  fill: var(--exercise-accent);
+  stroke: #fff;
+  stroke-width: 6;
+  filter: drop-shadow(0 0 12px var(--exercise-accent));
+  vector-effect: non-scaling-stroke;
+}
+
+.targetGuide {
+  stroke: #fff;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 14 13;
+  opacity: 0.95;
+  filter: drop-shadow(0 0 6px #000);
+  vector-effect: non-scaling-stroke;
+}
+
+.bodyPartMarker {
+  > circle {
+    fill: color-mix(in srgb, var(--exercise-accent) 22%, transparent);
+    stroke: #fff;
+    stroke-width: 5;
+    vector-effect: non-scaling-stroke;
+    animation: bodyPartPulse 1.1s ease-in-out infinite;
+  }
+
+  rect {
+    fill: rgba(5, 7, 10, 0.94);
+    stroke: #fff;
+    stroke-width: 3;
+    vector-effect: non-scaling-stroke;
+  }
+
+  text {
+    fill: #fff;
+    font-size: 19px;
+    font-weight: 950;
+    letter-spacing: 0.04em;
+  }
+}
+
+.guideLine {
+  stroke: var(--exercise-accent);
+  stroke-width: 4;
+  stroke-dasharray: 14 10;
+  opacity: 0.85;
+}
+
+.target {
+  animation: targetPulse 1.1s ease-in-out infinite;
+
+  circle {
+    fill: color-mix(in srgb, var(--exercise-accent) 32%, #030405 68%);
+    stroke: var(--exercise-accent);
+    stroke-width: 7;
+    vector-effect: non-scaling-stroke;
+  }
+
+  text {
+    fill: #fff;
+    font-size: 52px;
+    filter: drop-shadow(0 0 8px #000);
+  }
+}
+
+.cameraMessage {
+  position: absolute;
+  z-index: 7;
+  right: 50%;
+  bottom: clamp(1rem, 3vh, 2rem);
+  width: min(90vw, 68rem);
+  transform: translateX(50%);
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: clamp(1rem, 2vw, 1.5rem) clamp(1.5rem, 4vw, 3rem);
+  border: 4px solid rgba(255, 255, 255, 0.82);
+  border-radius: 1.25rem;
+  background: rgba(5, 7, 10, 0.92);
+  text-align: center;
+  box-shadow: 0 0.9rem 2.5rem rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+
+  strong {
+    max-width: 28ch;
+    font-size: clamp(2rem, 4.5vw, 4rem);
+    line-height: 1.05;
+  }
+
+  span {
+    max-width: 32ch;
+    color: #fff;
+    font-size: clamp(1.25rem, 2.2vw, 2rem);
+    line-height: 1.2;
+  }
+}
+
+.cameraMessageCentered {
+  top: 50%;
+  bottom: auto;
+  width: auto;
+  min-width: 12rem;
+  transform: translate(50%, -50%);
+  border-color: var(--exercise-accent);
+}
+
+.countdownNumber {
+  color: var(--exercise-accent);
+  font-size: clamp(5rem, 13vw, 10rem) !important;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.85;
+}
+
+.calibrationProgress {
+  width: min(30rem, 80%);
+  height: 1rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #303642;
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--exercise-accent);
+    transition: width 220ms ease;
+  }
+}
+
+.skipCalibrationButton {
+  min-height: 4rem;
+  padding: 0.65rem 1.2rem;
+  border: 4px solid #596170;
+  border-radius: 0.8rem;
+  background: rgba(25, 30, 39, 0.9);
+  color: #fff;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.pointBurst {
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  z-index: 6;
+  transform: translateX(-50%);
+  color: var(--exercise-accent);
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  white-space: nowrap;
+  font-weight: 950;
+  text-shadow: 0 0 18px rgba(0, 0, 0, 0.8);
+  animation: pointBurst 850ms ease-out forwards;
+}
+
+.sessionProgress {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 4.75rem;
+  padding: 0.6rem 1.2rem;
+  border: 4px solid color-mix(in srgb, var(--exercise-accent) 65%, #fff);
+  border-radius: 0.9rem;
+  background: rgba(5, 7, 10, 0.92);
+  box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+
+  > svg {
+    color: var(--exercise-accent);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  span {
+    color: #fff;
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    font-weight: 850;
+  }
+
+  strong {
+    color: var(--exercise-accent);
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+}
+
+.feedback {
+  position: absolute;
+  z-index: 7;
+  right: 50%;
+  bottom: clamp(1rem, 3vh, 2rem);
+  width: min(90vw, 64rem);
+  transform: translateX(50%);
+  padding: clamp(1rem, 2vw, 1.5rem) clamp(1.5rem, 4vw, 3rem);
+  border: 4px solid color-mix(in srgb, var(--exercise-accent) 72%, #fff);
+  border-radius: 1.25rem;
+  background: rgba(5, 7, 10, 0.92);
+  text-align: center;
+  box-shadow: 0 0.9rem 2.5rem rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+
+  p {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(2rem, 4.5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.05;
+  }
+}
+
+.completeApp {
+  padding-top: 0;
+  background: radial-gradient(
+      circle at 50% 36%,
+      rgba(69, 201, 149, 0.22),
+      transparent 32%
+    ),
+    #080a0f;
+}
+
+.complete {
+  flex: 1 1 auto;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.8rem;
+  padding: 7rem 2rem 2rem;
+  text-align: center;
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    line-height: 1;
+  }
+}
+
+.completeIcon {
+  width: clamp(5rem, 10vw, 7.5rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #45c995;
+  color: #08100d;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+}
+
+.completeStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(8rem, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+
+  > div {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem 1.4rem;
+    border: 1px solid #303642;
+    border-radius: 1rem;
+    background: #141820;
+  }
+
+  strong {
+    color: #ffd45a;
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+  }
+
+  span {
+    color: #aeb5c1;
+    font-size: 0.85rem;
+  }
+}
+
+@keyframes targetPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes bodyPartPulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes pointBurst {
+  0% {
+    transform: translate(-50%, -20%) scale(0.65);
+    opacity: 0;
+  }
+  25% {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -120%) scale(1);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1600px) {
+  .sessionHeaderStart {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 880px) {
+  .exerciseGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .sessionProgress span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .target,
+  .bodyPartMarker > circle,
+  .pointBurst {
+    animation: none;
+    transition: none;
+  }
+}
+
+.wingZone {
+  fill: rgba(101, 217, 255, 0.12);
+  stroke: #65d9ff;
+  stroke-width: 6;
+  stroke-dasharray: 10 7;
+  vector-effect: non-scaling-stroke;
+}
+
+.wingZoneReached {
+  fill: rgba(111, 227, 167, 0.26);
+  stroke: #6fe3a7;
+  stroke-dasharray: none;
+}
+
+.feedbackSuccess { border-color: #6fe3a7; }
+
+@media (min-aspect-ratio: 4/3) and (max-height: 800px) {
+  .sessionHeader {
+    top: 0.75rem;
+    right: 0.75rem;
+    left: 0.75rem;
+  }
+
+  .feedback,
+  .cameraMessage {
+    bottom: 0.75rem;
+    padding-block: 0.75rem;
+  }
+}
+
+.app:has(> [data-slot="choice-panel"]) {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}

@@ -1,0 +1,8 @@
+# Only the host's Tailscale Serve process should use this upstream.
+http://:3080 {
+  bind 127.0.0.1
+  reverse_proxy unix//run/omat/companion.sock {
+    header_up Host HOME_HOST
+    header_up X-Forwarded-Proto https
+  }
+}

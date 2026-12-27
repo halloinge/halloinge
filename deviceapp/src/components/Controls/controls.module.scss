@@ -1,0 +1,40 @@
+@use "../../scss/meta" as *;
+
+.controlsWrapper {
+  margin-bottom: $spacing-05;
+  padding-bottom: $spacing-05;
+  border-bottom: none;
+  background-image: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 50%
+  );
+  background-position: bottom;
+  background-size: 12px 1px;
+  background-repeat: repeat-x;
+}
+
+.header {
+  margin-bottom: $spacing-03;
+}
+
+.title {
+  margin: 0 0 $spacing-02 0;
+  font-size: 1rem;
+  font-weight: 600;
+  //color: $textPrimary;
+}
+
+.description {
+  margin: 0;
+  font-size: 0.875rem;
+  //color: $textSecondary;
+  line-height: 1.4;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-03;
+  align-items: center;
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omat Zuhause</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 4vw;
+    font: clamp(18px, 2.2vw, 36px)/1.4 system-ui, sans-serif; color: #173a39; background: #f3f6ee }
+  main { width: min(100%, 42em) }
+  h1 { font-size: 1.8em; margin: 0 0 .45em; letter-spacing: -.035em }
+  section:not([hidden]) { display: flex; align-items: center; gap: 5%; flex-wrap: wrap }
+  aside { text-align: center; width: 34%; margin: auto; min-width: 190px; overflow-wrap: anywhere }
+  article { flex: 1; min-width: min(100%, 18em) }
+  svg { display: block; width: 100%; margin-bottom: .35em; border-radius: .6em }
+  small { font-size: .78em }
+  button { font: inherit; background: #165853; color: white; border: 0; padding: .6em 1em;
+    border-radius: .6em; cursor: pointer; margin-bottom: .6em }
+  output { display: block; white-space: pre-line; font: bold 1.15em/1.5 monospace; letter-spacing: .04em }
+</style>
+<main>
+  <h1>Omat Zuhause</h1>
+  <p id="status" role="status">Die Dienste auf diesem Gerät starten …</p>
+  <section hidden>
+    <aside>HOME_QR<small>https://HOME_HOST/</small></aside>
+    <article>
+      <p>PHONE_INSTRUCTIONS</p>
+      <p>Erstelle das erste Konto mit dem Einrichtungscode. Gib ihn ohne Leerzeichen ein.</p>
+      <button type="button">Einrichtungscode anzeigen</button>
+      <output></output>
+    </article>
+  </section>
+</main>
+<script>
+  const statusLine = document.querySelector('#status');
+  const section = document.querySelector('section');
+  const button = document.querySelector('button');
+  const output = document.querySelector('output');
+  const requestCode = method => fetch('/home-code', {
+    method, headers: { 'X-Omat-Setup': 'reveal' }, cache: 'no-store', signal: AbortSignal.timeout(5000),
+  });
+  let timer;
+  function hide() {
+    clearTimeout(timer);
+    output.textContent = '';
+    button.textContent = 'Einrichtungscode anzeigen';
+  }
+  button.onclick = async () => {
+    if (output.textContent) return hide();
+    try {
+      const response = await requestCode('GET');
+      const value = await response.text();
+      if (!response.ok || !/^[0-9a-f]{32}$/.test(value)) throw Error();
+      output.textContent = value.match(/.{16}/g).map(row => row.match(/.{4}/g).join(' ')).join('\n');
+      button.textContent = 'Code ausblenden';
+      timer = setTimeout(hide, 120000);
+    } catch {
+      button.textContent = 'Code erneut abrufen';
+    }
+  };
+  async function check() {
+    try {
+      const [api, device] = await Promise.all(['/v1/session/config', '/healthz'].map(path =>
+        fetch(path, { cache: 'no-store', signal: AbortSignal.timeout(5000) })));
+      if (!api.ok || !device.ok) throw Error();
+      const config = await api.json();
+      if (!('provider' in config)) throw Error();
+      if (!config.setup) {
+        hide();
+        location.replace('/');
+        return;
+      }
+      // The API publishes the code after its own startup check. Wait for the
+      // file to exist without downloading it before someone taps the button.
+      if (!(await requestCode('HEAD')).ok) throw Error();
+      statusLine.hidden = true;
+      section.hidden = false;
+    } catch {
+      hide();
+      section.hidden = true;
+      statusLine.hidden = false;
+      statusLine.textContent = 'Warte auf die lokalen Dienste. Omat versucht es automatisch erneut …';
+    }
+    setTimeout(check, 2500);
+  }
+  check();
+</script>
+</html>

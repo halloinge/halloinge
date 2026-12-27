@@ -1,0 +1,66 @@
+services:
+  minio:
+    build:
+      context: .
+      dockerfile: storage/minio/Dockerfile
+    container_name: avatarmediki-minio
+    hostname: avatarmediki-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${AWS_ACCESS_KEY_ID:?AWS_ACCESS_KEY_ID is required}
+      MINIO_ROOT_PASSWORD: ${AWS_SECRET_ACCESS_KEY:?AWS_SECRET_ACCESS_KEY is required}
+      # The shared API dependency uses virtual-host S3 addressing. These
+      # aliases keep bucket requests private on Dokploy's application network.
+      MINIO_DOMAIN: avatarmediki-minio
+    volumes:
+      - minio_data:/data
+    expose:
+      - "9000"
+      - "9001"
+    networks:
+      dokploy-network:
+        aliases:
+          - avatarmediki-minio
+          - ${AWS_S3_BUCKET_NAME:-avatarmediki}.avatarmediki-minio
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - -O
+        - /dev/null
+        - http://127.0.0.1:9000/minio/health/live
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 6
+    restart: unless-stopped
+
+  minio-init:
+    image: minio/mc:RELEASE.2025-08-13T08-35-41Z
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      MINIO_ROOT_USER: ${AWS_ACCESS_KEY_ID:?AWS_ACCESS_KEY_ID is required}
+      MINIO_ROOT_PASSWORD: ${AWS_SECRET_ACCESS_KEY:?AWS_SECRET_ACCESS_KEY is required}
+      MINIO_BUCKET: ${AWS_S3_BUCKET_NAME:-avatarmediki}
+    entrypoint:
+      - /bin/sh
+      - -c
+    command:
+      - >-
+        mc alias set local http://avatarmediki-minio:9000
+        "$${MINIO_ROOT_USER}" "$${MINIO_ROOT_PASSWORD}" &&
+        mc mb --ignore-existing "local/$${MINIO_BUCKET}"
+    networks:
+      - dokploy-network
+    restart: "no"
+
+volumes:
+  minio_data:
+    name: avatarmediki-minio-data
+
+networks:
+  dokploy-network:
+    external: true

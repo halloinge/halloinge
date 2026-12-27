@@ -1,0 +1,17 @@
+# The hosted web container does not need the desktop builds or local device state.
+**
+!deviceapp/package.json
+!deviceapp/package-lock.json
+!deviceapp/index.html
+!deviceapp/vite.config.mts
+!deviceapp/tsconfig*.json
+!deviceapp/electron/controlCommands.json
+!deviceapp/public/**
+!deviceapp/server/**
+!deviceapp/src/**
+**/node_modules
+**/.env*
+**/.npmrc
+**/.DS_Store
+!deviceapp/electron/homeAssistantClient.cjs
+!deviceapp/electron/homeAssistantClient.d.cts

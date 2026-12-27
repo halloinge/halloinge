@@ -1,0 +1,38 @@
+.app {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1rem;
+  padding: clamp(1.5rem, 4vw, 4rem);
+}
+
+.toggle {
+  width: min(100%, 34rem);
+  min-height: clamp(8rem, 20vh, 13rem);
+  border: 0;
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  color: #ffffff;
+  font: inherit;
+  font-size: clamp(1.55rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+
+  &:focus-visible {
+    outline: 4px solid #ffffff;
+    outline-offset: 5px;
+  }
+}
+
+.enabled {
+  background: linear-gradient(145deg, #1fba75, #08734b);
+}
+
+.disabled {
+  background: linear-gradient(145deg, #d45c57, #a42e32);
+}

@@ -1,0 +1,252 @@
+--- a/include/libcamera/internal/software_isp/swstats_cpu.h
++++ b/include/libcamera/internal/software_isp/swstats_cpu.h
+@@ -54,6 +54,8 @@
+ 	int configure(const StreamConfiguration &inputCfg);
+ 	void setWindow(const Rectangle &window);
+ 	void startFrame(uint32_t frame);
++	void setExposureGains(const RGB<float> &gains, float blackLevel)
++	{ exposureGains_ = gains; exposureBlackLevel_ = blackLevel; }
+ 	void finishFrame(uint32_t frame, uint32_t bufferId);
+ 	void processFrame(uint32_t frame, uint32_t bufferId, FrameBuffer *input);
+ 
+@@ -118,6 +120,8 @@
+ 
+ 	SharedMemObject<SwIspStats> sharedStats_;
+ 	SwIspStats stats_;
++	RGB<float> exposureGains_{ { 1.0f, 1.0f, 1.0f } };
++	float exposureBlackLevel_ = 0.0f;
+ 	Benchmark bench_;
+ };
+ 
+--- a/src/libcamera/software_isp/debayer_cpu.cpp
++++ b/src/libcamera/software_isp/debayer_cpu.cpp
+@@ -72,8 +72,30 @@
+ 	const pixel_t *curr = (const pixel_t *)src[1] + xShift_; \
+ 	const pixel_t *next = (const pixel_t *)src[2] + xShift_;
+ 
++/* Compress bright CCM output before the gamma LUT clips individual channels.
++ * A common RGB scale preserves hue; values below the knee remain unchanged.
++ * Enabled only by the existing RGBIR highlight-rolloff path. */
++static inline float highlightScale(float peak, float full)
++{
++	const float knee = 0.70f * full;
++	if (peak <= knee)
++		return 1.0f;
++	const float width = full - knee;
++	const float excess = peak - knee;
++	return (knee + width * (excess / (excess + width))) / peak;
++}
++
+ #define GAMMA(value) \
+ 	*dst++ = gammaLut_[std::clamp(value, 0, static_cast<int>(gammaLut_.size()) - 1)]
++
++#define GAMMA_RGB(b, g, r) \
++	do { \
++		const float outB = (b), outG = (g), outR = (r); \
++		const float scale = highlightScale(std::max({ outB, outG, outR }), gammaLut_.size() - 1); \
++		GAMMA(static_cast<int>(std::lround(outB * scale))); \
++		GAMMA(static_cast<int>(std::lround(outG * scale))); \
++		GAMMA(static_cast<int>(std::lround(outR * scale))); \
++	} while (0)
+ 
+ #define STORE_PIXEL(b_, g_, r_)                         \
+ 	if constexpr (ccmEnabled) {                     \
+@@ -100,9 +122,9 @@
+ 			const float wbB = rolloffGainB_ * (b_); \
+ 			const float wbG = rolloffGainG_ * (g_); \
+ 			const float wbR = rolloffGainR_ * (r_); \
+-			GAMMA(static_cast<int>(std::lround((blue.b + green.b + red.b) * d + wbB * t))); \
+-			GAMMA(static_cast<int>(std::lround((blue.g + green.g + red.g) * d + wbG * t))); \
+-			GAMMA(static_cast<int>(std::lround((blue.r + green.r + red.r) * d + wbR * t))); \
++			GAMMA_RGB((blue.b + green.b + red.b) * d + wbB * t, \
++				  (blue.g + green.g + red.g) * d + wbG * t, \
++				  (blue.r + green.r + red.r) * d + wbR * t); \
+ 		} else {                                \
+ 			GAMMA(blue.b + green.b + red.b);\
+ 			GAMMA(blue.g + green.g + red.g);\
+@@ -1080,6 +1102,7 @@
+ 		return;
+ 	}
+ 
++	stats_->setExposureGains(params.gains, params.blackLevel.g() * 255.0f);
+ 	stats_->startFrame(frame);
+ 
+ 	const uint8_t *srcData = in.planes()[0].data();
+--- a/include/libcamera/internal/software_isp/swisp_stats.h
++++ b/include/libcamera/internal/software_isp/swisp_stats.h
+@@ -43,6 +43,8 @@
+ 	 * \brief A histogram of luminance values of all the sampled pixels
+ 	 */
+ 	Histogram yHistogram;
++	/** Histogram of the strongest white-balanced channel, for CPU highlight metering. */
++	Histogram rgbMaxHistogram;
+ };
+ 
+ } /* namespace libcamera */
+--- a/src/libcamera/software_isp/swstats_cpu.cpp
++++ b/src/libcamera/software_isp/swstats_cpu.cpp
+@@ -182,12 +182,19 @@
+ 	yVal = r * kRedYMul;               \
+ 	yVal += g * kGreenYMul;            \
+ 	yVal += b * kBlueYMul;             \
+-	stats_.yHistogram[yVal * SwIspStats::kYHistogramSize / (256 * 256 * (div))]++;
+-
+-#define SWSTATS_FINISH_LINE_STATS() \
+-	stats_.sum_.r() += sumR;    \
+-	stats_.sum_.g() += sumG;    \
+-	stats_.sum_.b() += sumB;
++	stats_.yHistogram[yVal * SwIspStats::kYHistogramSize / (256 * 256 * (div))]++; \
++	const float samplePeak = std::max({ \
++	  std::max(0.0f, float(r)/(div)-exposureBlackLevel_) * exposureGains_.r(), \
++	  std::max(0.0f, float(g)/(div)-exposureBlackLevel_) * exposureGains_.g(), \
++	  std::max(0.0f, float(b)/(div)-exposureBlackLevel_) * exposureGains_.b() }); \
++	stats_.rgbMaxHistogram[static_cast<unsigned int>(std::clamp((samplePeak+exposureBlackLevel_) * SwIspStats::kYHistogramSize / 256, 0.0f, float(SwIspStats::kYHistogramSize-1)))]++;
++
++// AWB subtracts an 8-bit black level. Scale the accumulated line once,
++// retaining sub-byte precision until after summation for 10/12-bit input.
++#define SWSTATS_FINISH_LINE_STATS(div) \
++	stats_.sum_.r() += sumR / (div);    \
++	stats_.sum_.g() += sumG / (div);    \
++	stats_.sum_.b() += sumB / (div);
+ 
+ void SwStatsCpu::statsBGGR8Line0(const uint8_t *src[])
+ {
+@@ -211,7 +218,7 @@
+ 		SWSTATS_ACCUMULATE_LINE_STATS(1)
+ 	}
+ 
+-	SWSTATS_FINISH_LINE_STATS()
++	SWSTATS_FINISH_LINE_STATS(1)
+ }
+ 
+ void SwStatsCpu::statsBGGR10Line0(const uint8_t *src[])
+@@ -237,7 +244,7 @@
+ 		SWSTATS_ACCUMULATE_LINE_STATS(4)
+ 	}
+ 
+-	SWSTATS_FINISH_LINE_STATS()
++	SWSTATS_FINISH_LINE_STATS(4)
+ }
+ 
+ void SwStatsCpu::statsBGGR12Line0(const uint8_t *src[])
+@@ -263,7 +270,7 @@
+ 		SWSTATS_ACCUMULATE_LINE_STATS(16)
+ 	}
+ 
+-	SWSTATS_FINISH_LINE_STATS()
++	SWSTATS_FINISH_LINE_STATS(16)
+ }
+ 
+ void SwStatsCpu::statsBGGR10PLine0(const uint8_t *src[])
+@@ -289,7 +296,7 @@
+ 		SWSTATS_ACCUMULATE_LINE_STATS(1)
+ 	}
+ 
+-	SWSTATS_FINISH_LINE_STATS()
++	SWSTATS_FINISH_LINE_STATS(1)
+ }
+ 
+ void SwStatsCpu::statsGBRG10PLine0(const uint8_t *src[])
+@@ -315,7 +322,7 @@
+ 		SWSTATS_ACCUMULATE_LINE_STATS(1)
+ 	}
+ 
+-	SWSTATS_FINISH_LINE_STATS()
++	SWSTATS_FINISH_LINE_STATS(1)
+ }
+ 
+ /**
+@@ -334,6 +341,7 @@
+ 
+ 	stats_.sum_ = RGB<uint64_t>({ 0, 0, 0 });
+ 	stats_.yHistogram.fill(0);
++	stats_.rgbMaxHistogram.fill(0);
+ }
+ 
+ /**
+--- a/src/ipa/simple/algorithms/agc.h
++++ b/src/ipa/simple/algorithms/agc.h
+@@ -19,12 +19,17 @@
+ 	Agc();
+ 	~Agc() = default;
+ 
++	int init(IPAContext &context, const YamlObject &tuningData) override;
++
+ 	void process(IPAContext &context, const uint32_t frame,
+ 		     IPAFrameContext &frameContext,
+ 		     const SwIspStats *stats,
+ 		     ControlList &metadata) override;
+ 
+ private:
++	double targetMean_ = 0.0;
++	double highlightQuantile_ = 0.98;
++	double highlightTarget_ = 0.72;
+ 	void updateExposure(IPAContext &context, IPAFrameContext &frameContext, double exposureMSV);
+ };
+ 
+--- a/src/ipa/simple/algorithms/agc.cpp
++++ b/src/ipa/simple/algorithms/agc.cpp
+@@ -8,6 +8,9 @@
+ #include "agc.h"
+ 
+ #include <stdint.h>
++#include <cmath>
++#include <errno.h>
++#include <numeric>
+ 
+ #include <libcamera/base/log.h>
+ 
+@@ -39,6 +42,19 @@
+ 
+ Agc::Agc()
+ {
++}
++
++int Agc::init([[maybe_unused]] IPAContext &context, const YamlObject &tuningData)
++{
++	targetMean_ = tuningData["targetMean"].get<double>().value_or(0.0);
++	highlightQuantile_ = tuningData["highlightQuantile"].get<double>().value_or(0.98);
++	highlightTarget_ = tuningData["highlightTarget"].get<double>().value_or(0.72);
++	if (!std::isfinite(targetMean_) || !std::isfinite(highlightQuantile_) ||
++	    !std::isfinite(highlightTarget_) || targetMean_ < 0.0 || targetMean_ > 0.5 ||
++	    highlightQuantile_ < 0.90 || highlightQuantile_ > 0.999 ||
++	    highlightTarget_ < 0.5 || highlightTarget_ > 0.95)
++		return -EINVAL;
++	return 0;
+ }
+ 
+ void Agc::updateExposure(IPAContext &context, IPAFrameContext &frameContext, double exposureMSV)
+@@ -164,6 +180,33 @@
+ 	}
+ 
+ 	float exposureMSV = (denom == 0 ? 0 : static_cast<float>(num) / denom);
++	if (targetMean_ > 0.0) {
++		/* Meter the full histogram in black-subtracted linear light. A
++		 * percentile limit protects broad highlights without making a tiny
++		 * lamp dictate the exposure. Keep the sensor-delay-aware 10% steps
++		 * and existing gain/exposure limits in updateExposure(). */
++		const uint64_t count = std::accumulate(histogram.begin(), histogram.end(), uint64_t(0));
++		if (!count)
++			return;
++		const double black = context.activeState.blc.level;
++		uint64_t cumulative = 0;
++		double mean = 0.0, highlight = 0.0;
++		bool highlightFound = false;
++		for (unsigned int i = 0; i < histogram.size(); i++) {
++			const double value = std::clamp(((i + 0.5) * 256.0 / histogram.size() - black) / (255.0 - black), 0.0, 1.0);
++			mean += value * histogram[i] / count;
++			cumulative += stats->rgbMaxHistogram[i];
++			if (!highlightFound && cumulative >= highlightQuantile_ * count) {
++				highlight = value;
++				highlightFound = true;
++			}
++		}
++		const double ratio = std::min(targetMean_ / std::max(mean, 0.001),
++					      highlightTarget_ / std::max(highlight, 0.001));
++		/* A dead band avoids oscillation from quantised/noisy statistics. */
++		exposureMSV = ratio < 0.94 ? 5.0 : ratio > 1.06 ? 0.0 : kExposureOptimal;
++		LOG(IPASoftExposure, Debug) << "linear mean " << mean << " highlight " << highlight << " ratio " << ratio;
++	}
+ 	updateExposure(context, frameContext, exposureMSV);
+ }
+ 

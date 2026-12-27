@@ -1,0 +1,204 @@
+@use "../../scss/device-ui" as ui;
+
+.navigationSlot {
+  --content-navigation-button-height: 8rem;
+  --content-navigation-padding: #{ui.$space-2};
+  --content-navigation-height: calc(
+    var(--content-navigation-button-height) +
+      2 * var(--content-navigation-padding)
+  );
+
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: var(--content-navigation-height);
+  flex: 0 0 auto;
+}
+
+.navigation {
+  container-type: inline-size;
+  position: fixed;
+  z-index: 30;
+  inset-inline: 0;
+  bottom: 0;
+  width: 100%;
+  min-height: var(--content-navigation-height);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: ui.$space-2;
+  padding: var(--content-navigation-padding);
+  border: 0;
+  background: #10141c;
+  color: #fff;
+  box-shadow: 0 -0.6rem 1.6rem rgba(0, 0, 0, 0.32);
+}
+
+.navigation > .button {
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--content-navigation-button-height);
+  padding: ui.$space-2 clamp(0.5rem, 2.5cqw, 2rem);
+  border: ui.$control-border-width solid ui.$border;
+  background: #202733;
+  color: #fff;
+  font: inherit;
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.06;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    transform 90ms ease;
+}
+
+.navigation > .previousButton {
+  justify-self: start;
+  justify-content: flex-start;
+  text-align: left;
+  transform-origin: left bottom;
+}
+
+.navigation > .nextButton {
+  justify-self: end;
+  justify-content: flex-end;
+  border-color: ui.$primary-border;
+  background: ui.$primary-fill;
+  text-align: right;
+  transform-origin: right bottom;
+}
+
+.navigation > .button svg {
+  flex: 0 0 auto;
+  font-size: 1em;
+}
+
+.navigation > .button:disabled {
+  border-color: #303744;
+  background: #171b23;
+  color: ui.$text-muted;
+  opacity: 1;
+  cursor: default;
+}
+
+.navigation > .previousButton:not(:disabled):hover {
+  border-color: #7183a0;
+  background: #2b3547;
+}
+
+.navigation > .nextButton:not(:disabled):hover {
+  border-color: #a6c7ff;
+  background: ui.$primary-hover;
+}
+
+.navigation > .button:not(:disabled):active {
+  transform: scale(0.985);
+}
+
+.navigation > .button:not(:disabled):focus-visible {
+  border-color: #fff;
+  outline: 3px solid #fff;
+  outline-offset: -5px;
+}
+
+.status {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  padding-inline: ui.$space-2;
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  color: #a9b5c5;
+  font-size: clamp(1.25rem, 2.4cqw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.status strong,
+.status span {
+  display: block;
+}
+
+.status span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status strong {
+  color: #fff;
+  font-size: clamp(1.5rem, 3.2cqw, 3rem);
+  line-height: 1;
+}
+
+.status .statusTitle {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .navigationSlot {
+    --content-navigation-button-height: 5.5rem;
+    --content-navigation-height: calc(
+      var(--content-navigation-button-height) + 4.5rem +
+        3 * var(--content-navigation-padding)
+    );
+  }
+
+  .navigation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(4.5rem, auto) 1fr;
+  }
+
+  .status {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .navigation > .button {
+    padding-inline: ui.$space-4;
+    font-size: clamp(1.25rem, 5vw, 1.65rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navigation > .button {
+    transition: none;
+  }
+}
+
+@media (min-width: 721px) and (max-height: 650px) and (orientation: landscape) {
+  .navigationSlot {
+    --content-navigation-button-height: 6.6rem;
+  }
+}
+
+// A navigation bar can be narrower than the viewport in an embedded preview.
+@container (max-width: 44rem) {
+  .navigation > .button {
+    padding-inline: ui.$space-1;
+    font-size: 1.25rem;
+  }
+}
+
+@container (max-width: 23rem) {
+  .navigation > .button {
+    padding-inline: .25rem;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 1.15rem;
+    text-align: center;
+    gap: .25rem;
+  }
+}

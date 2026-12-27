@@ -1,0 +1,48 @@
+.layout.layout {
+  // Keep the face and optional date beside one another on the landscape kiosk.
+  flex-direction: row;
+  gap: clamp(1.5rem, 4vw, 5rem);
+
+  > time {
+    max-width: 44%;
+    font-size: min(4.5vw, 8vh);
+  }
+
+  &[data-size="large"] > time {
+    font-size: min(3.8vw, 7vh);
+  }
+}
+
+.face {
+  flex: 0 1 auto;
+  width: min(48vw, calc(100dvh - 12rem));
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 1;
+  color: #fff;
+}
+
+.rim {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+
+.tick,
+.hand {
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+.number {
+  fill: currentColor;
+  font-family: inherit;
+  font-size: 29px;
+  font-weight: 700;
+}
+
+.secondHand {
+  stroke: #7faaff;
+  stroke-width: 2;
+  stroke-linecap: round;
+}

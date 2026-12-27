@@ -1,0 +1,30 @@
+# Dependencies
+node_modules
+**/node_modules/*
+node_modules/*
+
+# Compiled application output
+/dist/
+
+# yarn error logs
+yarn-error.log
+
+# Environment varibales
+.env*
+!.env*.example
+
+# Code coverage
+coverage
+.npmrc
+
+# ABDA files
+*.GES
+*.pdf
+# Elastic Beanstalk Files
+.elasticbeanstalk/*å
+!.elasticbeanstalk/*.cfg.yml
+!.elasticbeanstalk/*.global.yml
+token.txt
+# Pharmacies
+src/pharmacies/downloads/*
+plz.json

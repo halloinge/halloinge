@@ -1,0 +1,9 @@
+{
+  "memoryMb": 4096,
+  "cpus": 2,
+  "diskGb": 64,
+  "network": "user",
+  "bindAddress": "127.0.0.1",
+  "guestPort": 80,
+  "usbDevices": []
+}

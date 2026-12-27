@@ -1,0 +1,186 @@
+.radioApp {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: clamp(9.5rem, 17vh, 11rem) clamp(1rem, 3vw, 2.25rem) 1.5rem;
+  background:
+    radial-gradient(circle at 15% 5%, rgba(255, 179, 71, 0.2), transparent 32rem),
+    linear-gradient(145deg, #17130f 0%, #0c0d11 56%, #080a0f 100%);
+  color: #f8f7f4;
+}
+
+.errorMessage,
+.playerErrorMessage {
+  margin: 0;
+}
+
+
+.errorMessage,
+.playerErrorMessage {
+  margin-top: 0.75rem;
+  color: #ffb2b2;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 800;
+}
+
+.playerErrorMessage {
+  width: min(100%, 1240px);
+  margin: 1rem auto 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e66a62;
+  border-radius: 14px;
+  background: rgba(137, 38, 34, 0.3);
+  color: #ffd7d4;
+}
+
+.radioApp > .visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.playerControls button:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 3px;
+}
+
+.playerControls button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.stationLogo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 100%;
+  min-height: 100%;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+.stationLogoFallback {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  background: linear-gradient(145deg, #f2bd73, #c56c28);
+  color: #20150c;
+}
+
+.stationLogoFallback svg {
+  width: 45%;
+  height: 45%;
+}
+
+.playerView {
+  height: 100%;
+  min-height: 0;
+}
+
+.currentStationLogo {
+  width: min(100%, 38rem);
+  height: auto;
+  max-height: 100%;
+  justify-self: center;
+  aspect-ratio: 1;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+.playerDetails {
+  --radio-control-gap: clamp(0.75rem, 1.5vw, 1.25rem);
+
+  max-width: 52rem;
+  gap: clamp(2.5rem, 5vh, 3.75rem);
+}
+
+.stationCopy p,
+.stationCopy h1,
+.stationCopy span {
+  display: block;
+  margin: 0;
+}
+
+.stationCopy p {
+  color: #f2bd73;
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+  font-weight: 850;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.stationCopy h1 {
+  margin-top: 0.35rem;
+  overflow-wrap: anywhere;
+  font-size: clamp(3.75rem, 5.75vw, 5.75rem);
+  line-height: 1.05;
+}
+
+.stationCopy span {
+  margin-top: 0.75rem;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: clamp(1.9rem, 3vw, 2.75rem);
+}
+
+.playerControls {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--radio-control-gap);
+}
+
+.playerControls > * {
+  width: 100%;
+  min-height: 9rem;
+  flex-basis: 100%;
+  flex-direction: column;
+  font-size: clamp(1.5rem, 2vw, 1.9rem);
+}
+
+.playerControls svg {
+  font-size: 3rem;
+}
+
+.playerControls .volumeButton {
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: #30343e;
+}
+
+.playerControls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 680px) {
+  .playerView {
+    height: auto;
+  }
+
+  .currentStationLogo {
+    width: min(100%, 22rem);
+  }
+
+  .playerControls > * {
+    min-height: 7rem;
+    padding-inline: 0.35rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .radioApp {
+    padding-inline: 0.75rem;
+  }
+
+  .playerControls > * {
+    border-radius: 18px;
+  }
+}
+
+.radioApp:has(> [data-slot="choice-panel"]) {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}

@@ -1,0 +1,26 @@
+services:
+  companion-web:
+    image: halloinge-companion-web:20261227-2
+    pull_policy: never
+    restart: unless-stopped
+    networks: [dokploy-network]
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    expose: ["8080"]
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: dokploy-network
+      traefik.http.services.inge-companion-web.loadbalancer.server.port: "8080"
+      traefik.http.routers.inge-companion-http.rule: 'Host(`web.halloinge.com`)'
+      traefik.http.routers.inge-companion-http.entrypoints: web
+      traefik.http.routers.inge-companion-http.middlewares: redirect-to-https@file
+      traefik.http.routers.inge-companion-https.rule: 'Host(`web.halloinge.com`)'
+      traefik.http.routers.inge-companion-https.entrypoints: websecure
+      traefik.http.routers.inge-companion-https.tls.certresolver: letsencrypt
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+networks:
+  dokploy-network:
+    external: true

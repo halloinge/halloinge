@@ -1,0 +1,194 @@
+{
+  "name": "avatarmediki-electron-shell",
+  "version": "0.1.3",
+  "private": true,
+  "description": "Hallo Inge desktop application with native device controls and WhatsApp integration",
+  "desktopName": "de.avatarmediki.desktop",
+  "homepage": "https://omat.wirewire.de",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/halloinge/halloinge.git"
+  },
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test *.test.cjs",
+    "pack": "cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --dir --publish never",
+    "dist": "electron-builder --mac --win --linux --publish always",
+    "dist:mac": "electron-builder --mac --universal --publish always",
+    "dist:win": "electron-builder --win --x64 --publish always",
+    "dist:linux": "electron-builder --linux AppImage deb --x64 --arm64 --publish always"
+  },
+  "devDependencies": {
+    "cross-env": "10.1.0",
+    "electron": "43.5.0",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "de.avatarmediki.desktop",
+    "productName": "Hallo Inge",
+    "asar": true,
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
+    "publish": {
+      "provider": "generic",
+      "url": "https://omat.wirewire.de/downloads/desktop/updates"
+    },
+    "files": [
+      "automaticUpdates.cjs",
+      "balenaSupervisor.cjs",
+      "debugAudio.cjs",
+      "debugCamera.cjs",
+      "debugOverlay.cjs",
+      "debugPreload.cjs",
+      "debug/**/*",
+      "nativeWifi.cjs",
+      "nativeSms.cjs",
+      "captivePortal.cjs",
+      "portalPreload.cjs",
+      "balena/wifi-certificate.py",
+      "shellConfig.cjs",
+      "kioskRecovery.cjs",
+      "recovery/**/*",
+      "main.cjs",
+      "deviceControl.cjs",
+      "controlCommands.json",
+      "systemKeyboard.cjs",
+      "keyboardViewport.cjs",
+      "keyboardPreload.cjs",
+      "remoteDebug.cjs",
+      "localHomeAssistant.cjs",
+      "newsReader.cjs",
+      "homeAssistantClient.cjs",
+      "preload.cjs",
+      "nativeBrightness.cjs",
+      "nativePower.cjs",
+      "nativeTv.cjs",
+      "nativeAudioOutput.cjs",
+      "nativeBluetooth.cjs",
+      "puckProgram.cjs",
+      "nativeAudioInput.cjs",
+      "nativeDiagnostics.cjs",
+      "memoryMonitor.cjs",
+      "nativeCards.cjs",
+      "d100hBridge.cjs",
+      "windowsDeviceHelper.cjs",
+      "kioskPolicy.cjs",
+      "youtubeAdBlocking.cjs",
+      "youtubeAdBlockPreload.cjs",
+      "whatsapp.css",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "public.app-category.medical",
+      "hardenedRuntime": true,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "NSCameraUsageDescription": "Hallo Inge benötigt die Kamera für Videoanrufe und WhatsApp.",
+        "NSMicrophoneUsageDescription": "Hallo Inge benötigt das Mikrofon für Sprachfunktionen, Videoanrufe und WhatsApp."
+      },
+      "artifactName": "AvatarMediKi-mac-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "Hallo Inge ${version}"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "requestedExecutionLevel": "asInvoker",
+      "artifactName": "AvatarMediKi-windows-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Hallo Inge",
+      "runAfterFinish": true
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "Utility",
+      "syncDesktopName": true,
+      "artifactName": "AvatarMediKi-linux-${arch}.${ext}"
+    },
+    "deb": {
+      "priority": "optional"
+    },
+    "extraResources": [
+      {
+        "from": "balena/sms.py",
+        "to": "helpers/sms.py"
+      },
+      {
+        "from": "balena/puck-bluetooth.py",
+        "to": "helpers/puck-bluetooth.py"
+      },
+      {
+        "from": "balena/mobile-hardware.py",
+        "to": "helpers/mobile-hardware.py"
+      },
+      {
+        "from": "../windows-kiosk/OMAT-Wifi-Helper.ps1",
+        "to": "helpers/OMAT-Wifi-Helper.ps1"
+      }
+    ]
+  },
+  "dependencies": {
+    "@ghostery/adblocker": "2.18.2",
+    "electron-log": "5.4.4",
+    "electron-updater": "6.8.9",
+    "jsqr": "1.4.0",
+    "simple-keyboard": "3.8.183",
+    "simple-keyboard-layouts": "3.4.202"
+  },
+  "license": "MIT",
+  "author": "Hallo Inge contributors"
+}

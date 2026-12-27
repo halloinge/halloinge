@@ -1,0 +1,56 @@
+.overlay {
+  position: fixed;
+  top: clamp(1.25rem, 4vh, 3rem);
+  left: 50%;
+  z-index: 1700;
+  min-width: clamp(16rem, 32vw, 27rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: clamp(1rem, 2.5vw, 1.75rem) clamp(1.5rem, 4vw, 3rem);
+  transform: translateX(-50%);
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 28px;
+  background: rgba(15, 20, 29, 0.96);
+  color: #fff;
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(14px);
+  animation: volume-feedback-in 160ms ease-out;
+}
+
+.overlay span {
+  color: #c7d6e9;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-weight: 850;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.overlay strong {
+  font-size: clamp(4.5rem, 10vw, 8rem);
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes volume-feedback-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -0.75rem) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .overlay {
+    width: calc(100% - 2rem);
+    min-width: 0;
+    border-radius: 22px;
+  }
+}

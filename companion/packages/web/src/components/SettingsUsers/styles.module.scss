@@ -1,0 +1,18 @@
+.thisYou {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.pending {
+  color: var(--warning);
+  background: var(--warning-bg);
+}
+
+.deviceIcon {
+  font-size: 4em;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+}

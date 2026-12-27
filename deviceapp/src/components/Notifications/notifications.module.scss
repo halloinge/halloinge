@@ -1,0 +1,604 @@
+@use "../../scss/device-ui" as ui;
+
+.container {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  width: 100vw;
+  height: 100dvh;
+  pointer-events: none;
+}
+
+@keyframes cameraActiveBadgeFade {
+  0%,
+  100% {
+    opacity: 0.48;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes cameraActiveDotPulse {
+  0%,
+  100% {
+    transform: scale(0.82);
+    box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.42);
+  }
+  50% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgba(255, 59, 48, 0);
+  }
+}
+
+.cameraActiveBadge {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 1003;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 4.25rem;
+  padding: 0.95rem 1.5rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.cameraActiveBadgeVisible {
+  animation: cameraActiveBadgeFade 1.8s ease-in-out infinite;
+}
+
+.cameraActiveDot {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #ff3b30;
+  animation: cameraActiveDotPulse 1.8s ease-in-out infinite;
+}
+
+.recordingAnimation {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: absolute;
+  background: #000;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  transition: all 0.6s;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.notificationHidden {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.accessibleAnnouncement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes analyzingIconBreathing {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.055);
+    opacity: 1;
+  }
+}
+
+.empty {
+  opacity: 0;
+}
+
+.not-listening {
+  opacity: 0;
+}
+
+.listening {
+  background: #000;
+  .loader {
+    opacity: 1;
+  }
+}
+
+.activeIntakeTime {
+  opacity: 1;
+}
+
+.analyzingIcon,
+.sceneIcon,
+.questionChatIcon,
+.smilieIcon,
+.idleIcon {
+  opacity: 0;
+  font-size: 20em;
+  color: #00da3c;
+  position: absolute;
+  top: -19%;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+}
+
+.smilieIcon {
+  top: -20%;
+}
+
+.notificationSmilie {
+  display: block;
+  width: 20rem;
+  height: 20rem;
+}
+
+.idle {
+  opacity: 1;
+  background: #000;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  .loader {
+    opacity: 0;
+  }
+  .idleIcon {
+    opacity: 1;
+    transition: all 0.3s;
+  }
+}
+
+.idleIcon {
+  color: #404040;
+}
+
+.success {
+  background: #000;
+  opacity: 1;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  .loader {
+    opacity: 0;
+  }
+
+  .smilieIcon {
+    opacity: 1;
+    transition: opacity 0.3s;
+  }
+}
+
+.error {
+  opacity: 1;
+  background: #000;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  .loader {
+    opacity: 0;
+  }
+
+  .smilieIcon {
+    opacity: 1;
+    transition: opacity 0.3s;
+  }
+}
+
+.warning {
+  opacity: 1;
+  //background: #160000;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  .loader {
+    opacity: 0;
+  }
+
+  .smilieIcon {
+    opacity: 1;
+    transition: opacity 0.3s;
+  }
+  .text {
+    color: #ff3b30;
+  }
+}
+
+.analyzingIcon {
+  color: #67d5ff;
+}
+
+.analyzing {
+  opacity: 1;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  .loader {
+    opacity: 0;
+  }
+  .analyzingIcon {
+    opacity: 1;
+    animation: analyzingIconBreathing 2.6s ease-in-out infinite;
+    will-change: transform;
+  }
+  .text {
+    color: #d5f5ff;
+  }
+}
+
+.reminder {
+  opacity: 1;
+  // background: #151100;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  .loader {
+    opacity: 0;
+  }
+
+  .smilieIcon {
+    opacity: 1;
+    transition: opacity 0.3s;
+  }
+  .text {
+    color: #f5e8a9;
+  }
+}
+
+.info {
+  opacity: 1;
+  background: #000;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  .loader {
+    opacity: 0;
+  }
+
+  .smilieIcon {
+    opacity: 1;
+    transition: opacity 0.3s;
+  }
+}
+
+.sceneIcon {
+  color: #0e0aff;
+}
+
+.scene {
+  opacity: 0;
+  background: #000;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  .loader {
+    opacity: 0;
+  }
+  .sceneIcon {
+    opacity: 1;
+    transition: all 0.3s;
+  }
+}
+
+.questionChatIcon {
+  color: #ffffff;
+  font-size: 1rem;
+  top: -18%;
+}
+
+.question {
+  opacity: 1;
+  background: #000;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  .loader {
+    opacity: 0;
+  }
+  .smilieIcon {
+    opacity: 1;
+    transition: opacity 0.3s;
+  }
+}
+
+.questionChat {
+  .questionChatIcon {
+    opacity: 1;
+    transition: all 0.3s;
+  }
+
+  .smilieIcon {
+    opacity: 0;
+  }
+}
+
+.text {
+  position: absolute;
+  left: 0%;
+  top: 48%;
+  width: 100%;
+  font-size: 7em;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  text-wrap: balance;
+  .textInside {
+    padding: 0 1em;
+    width: 95%;
+    line-height: 1.2;
+  }
+
+  .details {
+    margin: 1rem auto 0;
+    width: 80%;
+    padding: 1rem 1.2rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.48em;
+    line-height: 1.45;
+    text-align: left;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+}
+
+.buttonRow {
+  display: flex;
+  gap: 0.9rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.actionButton {
+  padding: 0.95rem 1.5rem;
+  border: 0;
+  border-radius: 99px !important;
+  background: #fff5c4;
+  color: #000000;
+  font-size: 6.4rem !important;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0.92;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.actionButton:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.actionButtonSecondary {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.reasonOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.reasonCard {
+  width: 52rem;
+  padding: 1.6rem 1.8rem;
+  border-radius: 20px;
+  //border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #131313;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  text-align: center;
+
+  .actionButton {
+    background-color: #fff;
+  }
+}
+
+.reasonHeader {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  opacity: 0.8;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.reasonProbability {
+  margin-top: 1.8rem;
+  font-size: 3.1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.reasonSentence {
+  margin-top: 0.9rem;
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: pre-wrap;
+}
+
+.chatRetryButton {
+  margin-top: 1.5rem;
+  font-size: clamp(1.4rem, 2vw, 2rem);
+}
+
+.alarmNotification {
+  .text {
+    font-size: clamp(2rem, min(5.83vw, 10.37dvh), 7rem);
+  }
+
+  .notificationSmilie {
+    width: min(20rem, 32dvh);
+    height: min(20rem, 32dvh);
+  }
+}
+
+.questionChat .text {
+  font-size: clamp(1.5rem, 3.3vw, 4rem);
+}
+
+// Keep the icon, message and action centered as one group.
+.notificationContent { display: contents; }
+
+.intakeNotification {
+  --intake-caution-color: #ffa94d;
+  box-sizing: border-box;
+  padding: calc(clamp(6rem, 14dvh, 8rem) + 12dvh) 2rem clamp(6rem, 14dvh, 8rem);
+
+  .notificationContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(2.5rem, 7dvh, 4.5rem);
+    width: 100%;
+  }
+  .smilieIcon, .analyzingIcon, .sceneIcon, .idleIcon, .questionChatIcon {
+    position: relative;
+    inset: auto;
+    flex: 0 0 auto;
+    width: auto;
+    height: auto;
+    &[aria-hidden="true"] { display: none; }
+  }
+  .notificationSmilie { width: min(15rem, 26dvh); height: min(15rem, 26dvh); }
+  .analyzingIcon { font-size: min(11.5rem, 23dvh); }
+  .questionChatIcon { width: 13rem; height: min(13rem, 24dvh); }
+  .text {
+    position: static;
+    font-size: clamp(2.5rem, min(5.2vw, 7.25dvh), 5rem);
+  }
+  .textInside { width: min(100%, 70rem); padding: 0; }
+  .actionButton {
+    padding: 1.4rem 2.8rem;
+    min-height: 4.5rem;
+    font-size: clamp(1.5rem, 2.5vw, 2.25rem) !important;
+    line-height: 1.25;
+  }
+  &.warning .text, &.error .text { color: var(--intake-caution-color); }
+  &.questionChat {
+    padding-top: clamp(6rem, 14dvh, 8rem);
+    padding-bottom: clamp(9rem, 20dvh, 12rem);
+    .notificationContent { gap: clamp(2rem, 5dvh, 4rem); }
+  }
+}
+
+.chatAiNotice {
+  position: absolute;
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(64rem, calc(100% - 3rem));
+  box-sizing: border-box;
+  padding: 1rem 1.5rem;
+  border: 0.125rem solid ui.$info;
+  border-radius: ui.$radius-control;
+  background: ui.$surface;
+  color: ui.$text;
+  font-size: clamp(1.25rem, 2.2vw, 2rem);
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+}

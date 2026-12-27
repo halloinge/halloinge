@@ -1,0 +1,140 @@
+@use "../../../../scss/meta" as *;
+
+.page {
+  position: relative;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: rgba(7, 7, 9, 0.7);
+}
+
+.header {
+  min-height: 8.5rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-04;
+  padding: $spacing-03 $spacing-05;
+  border-bottom: 0;
+  background: transparent;
+  flex: 0 0 auto;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 2em;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.content {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.list {
+  display: grid;
+  gap: 0.75rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.item[aria-current="true"] { outline: 4px solid #fff; outline-offset: -5px; }
+
+.item {
+  min-height: 5rem;
+  width: 100%;
+  border: 0.25rem solid rgba(255, 255, 255, 0.24);
+  font-size: 1.3em !important;
+  border-radius: 0.875rem;
+  background: rgba(30, 30, 34, 0.94);
+  color: $text-body-default;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) 1.5rem;
+  align-items: center;
+  gap: $spacing-05;
+  padding: $spacing-06;
+  text-align: left;
+}
+
+.item strong,
+.item small {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0.3em 0;
+}
+
+.item strong {
+  font-weight: 700;
+  padding-bottom: 0;
+}
+
+.item small {
+  color: rgba(235, 235, 245, 0.62);
+  font-size: 0.85em;
+}
+
+.itemText {
+  min-width: 0;
+}
+
+.menuChevron {
+  justify-self: end;
+  color: $text-body-secondary;
+}
+
+.navigationIcon {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 8px;
+  background: rgba(10, 132, 255, 0.92);
+  display: flex;
+  font-size: 1.5em;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+@media (max-width: 1199px) {
+  .content {
+    width: 100%;
+    padding: 0;
+  }
+
+  .list {
+    border-right: none;
+    border-left: none;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .header {
+    min-height: 5.5rem;
+    padding: $spacing-04;
+  }
+
+  .item {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+  }
+
+  .menuChevron {
+    display: none;
+  }
+}

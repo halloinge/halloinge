@@ -1,0 +1,51 @@
+@use "../../scss/device-ui" as ui;
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: ui.$space-2;
+  max-width: 100%;
+  padding: ui.$space-2 ui.$space-3;
+  border: 0.125rem solid ui.$border;
+  border-radius: ui.$radius-control;
+  background: ui.$surface-raised;
+  color: ui.$text-secondary;
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  line-height: 1.35;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  font-weight: 750;
+}
+
+.status > svg {
+  flex-shrink: 0;
+}
+
+.status > span {
+  min-width: 0;
+}
+
+.info {
+  border-color: rgba(79, 150, 255, 0.62);
+  color: #a9ccff;
+}
+
+.success {
+  border-color: rgba(54, 185, 120, 0.62);
+  color: ui.$success-text;
+}
+
+.warning {
+  border-color: rgba(242, 184, 75, 0.65);
+  color: #ffd783;
+}
+
+.error {
+  border-color: rgba(220, 90, 98, 0.68);
+  color: ui.$danger-text;
+}
+
+.loading {
+  border-color: rgba(79, 150, 255, 0.62);
+  color: #a9ccff;
+}

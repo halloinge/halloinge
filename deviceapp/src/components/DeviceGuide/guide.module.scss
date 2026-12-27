@@ -1,0 +1,23 @@
+@use "../../scss/device-ui" as ui;
+
+.guide {
+  // Match the dark backdrop sampled from each guide illustration.
+  background-color: #26272a;
+  &[data-illustration="touch-v2"] { background-color: #1e252a; }
+  &[data-illustration="navigation-v2"] { background-color: #1c1f25; }
+  &[data-illustration="back-v2"] { background-color: #1c1f24; }
+}
+.content { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: ui.$space-5; padding: ui.$space-3 ui.$space-5; }
+.content img { width: 100%; height: 100%; min-height: 0; max-height: 62vh; object-fit: contain; border-radius: 1.5rem; }
+.copy { min-width: 0; display: flex; flex-direction: column; gap: clamp(1rem, 2vw, 2rem); }
+.content p { font-size: clamp(1.75rem, 3.2vw, 3rem); line-height: 1.4; margin: 0; }
+.content small { display: block; font-size: 1rem; line-height: 1.4; margin-top: 1rem; color: #c9d1de; }
+@media (orientation: portrait) {
+  .content { grid-template-columns: 1fr; gap: 1rem; text-align: center; }
+  .content img { max-height: 25vh; }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .content { gap: 1.5rem; padding-block: 0.5rem; }
+  .content p { font-size: clamp(1.75rem, 3vw, 2rem); line-height: 1.3; }
+  .copy { gap: 0.75rem; }
+}

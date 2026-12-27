@@ -1,0 +1,15 @@
+# Opt-in addition to the normal Balena stack and, when used, the HA VM overlay.
+version: "2.1"
+services:
+  home-assistant-remote:
+    build: ./deviceapp/electron/balena/home-assistant/remote
+    restart: always
+    network_mode: host
+    environment:
+      HA_REMOTE_DOMAIN: ha.omat.wirewire.de
+      HA_REMOTE_SERVER: ha-tunnel.omat.wirewire.de
+      HA_REMOTE_LOCAL_HOST: 127.0.0.1
+      HA_REMOTE_LOCAL_PORT: "8123"
+      HA_REMOTE_SERVER_PORT: "7000"
+      # Required device-specific Balena service variables:
+      # HA_REMOTE_DEVICE_ID and HA_REMOTE_TUNNEL_KEY.

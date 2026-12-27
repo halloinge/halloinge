@@ -1,0 +1,6 @@
+https://HOME_HOST {
+  tls internal
+  @outside not remote_ip private_ranges
+  respond @outside 403
+  reverse_proxy unix//run/omat/companion.sock
+}

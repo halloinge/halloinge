@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <g id="slice" stroke-width="14">
+      <circle r="77" fill="#bce487" stroke="#3b813f"/>
+      <path d="M0-40v24m-33 34 21-12m46 12L12 6" stroke="#fff9ed" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <ellipse cx="256" cy="244" rx="208" ry="84" stroke="#24333e" stroke-width="13" fill="#fff9ed"/>
+  <use href="#slice" x="154" y="185"/><use href="#slice" x="269" y="142"/><use href="#slice" x="370" y="213"/>
+  <use href="#slice" x="128" y="258"/><use href="#slice" x="280" y="253"/><use href="#slice" x="199" y="265"/>
+  <path d="M46 241Q68 441 256 441T466 241q-203 106-420 0Z" fill="#ed7950" stroke="#24333e" stroke-width="14"/>
+  <path d="M94 331q160 70 324 0" fill="none" stroke="#ffd45b" stroke-width="22"/>
+</svg>

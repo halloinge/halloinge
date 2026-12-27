@@ -1,0 +1,391 @@
+.idleScreen {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(25rem, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 6rem);
+  min-width: 100vw;
+  min-height: 100dvh;
+  padding: clamp(2.5rem, 6vw, 7rem);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 72% 31%, rgba(54, 98, 166, 0.2), transparent 34%),
+    radial-gradient(circle at 24% 82%, rgba(22, 110, 98, 0.1), transparent 38%),
+    #05070b;
+  color: #f7f9fc;
+}
+
+.featuredPhoto {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: grid;
+  margin: 0;
+  place-items: center;
+  overflow: hidden;
+  background: #020306;
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(1, 4, 8, 0.48), transparent 55%),
+      linear-gradient(0deg, rgba(1, 4, 8, 0.62), transparent 35%);
+    content: "";
+    pointer-events: none;
+  }
+
+  img,
+  video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  figcaption {
+    position: absolute;
+    z-index: 1;
+    right: clamp(1.5rem, 4vw, 4rem);
+    bottom: clamp(1.5rem, 4vw, 3.5rem);
+    left: clamp(1.5rem, 4vw, 4rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: clamp(1rem, 1.6vw, 1.5rem);
+    font-weight: 650;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+  }
+}
+
+.featuredText {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(6rem, 12vw, 12rem);
+  overflow: hidden;
+
+  p {
+    max-width: 26ch;
+    margin: 0;
+    font-size: clamp(3rem, 7vw, 7.5rem);
+    font-weight: 720;
+    line-height: 1.15;
+    text-align: center;
+    text-wrap: balance;
+    white-space: pre-wrap;
+  }
+}
+
+.featuredTextPosition {
+  position: absolute;
+  right: clamp(1.5rem, 4vw, 4rem);
+  bottom: clamp(1.5rem, 4vw, 3.5rem);
+  font-size: clamp(1rem, 1.6vw, 1.5rem);
+  font-weight: 650;
+  opacity: 0.72;
+}
+
+.idleScreen > .clockPanel,
+.idleScreen > .notificationArea {
+  position: relative;
+  z-index: 2;
+}
+
+.notificationArea {
+  display: grid;
+  grid-column: 2;
+  gap: clamp(1rem, 2vh, 2rem);
+  min-width: 0;
+}
+
+.withFeaturedPhoto .clockPanel {
+  padding: clamp(1.5rem, 3vw, 3rem);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 2rem;
+  background: rgba(5, 8, 13, 0.68);
+  box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(16px);
+}
+
+.withFeaturedText .clockPanel {
+  position: absolute;
+  top: clamp(1rem, 2vw, 2rem);
+  left: clamp(1rem, 2vw, 2rem);
+  width: min(24rem, calc(100vw - 2rem));
+  padding: 1rem;
+  border-color: rgba(255, 255, 255, 0.24);
+  border-radius: 1.35rem;
+
+  .time {
+    font-size: clamp(3rem, 5vw, 5rem);
+  }
+
+  .date {
+    margin-top: 0.75rem;
+    font-size: clamp(1rem, 1.5vw, 1.35rem);
+  }
+
+  .weather {
+    font-size: 1rem;
+  }
+
+  .menuButton {
+    min-height: 3.5rem;
+    padding: 0.75rem 1rem;
+    font-size: 1.1rem;
+  }
+}
+
+.withoutFocus {
+  grid-template-columns: minmax(0, 1fr);
+
+  .clockPanel {
+    width: min(100%, 72rem);
+    justify-self: center;
+  }
+}
+
+.clockPanel {
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.5rem, 3.25vh, 2.5rem);
+  min-width: 0;
+  text-align: center;
+}
+
+.clockButton {
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  padding: 1rem;
+  border: 0;
+  border-radius: 2rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.clockButton:focus-visible,
+.menuButton:focus-visible,
+.focusAction:focus-visible {
+  outline: 4px solid #70a5ff;
+  outline-offset: 6px;
+}
+
+.time,
+.date {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+.time {
+  font-size: clamp(7.5rem, 17vw, 15rem);
+  font-weight: 750;
+  line-height: 0.82;
+  letter-spacing: -0.065em;
+}
+
+.date {
+  margin-top: clamp(1.75rem, 4vh, 3rem);
+  color: rgba(247, 249, 252, 0.72);
+  font-size: clamp(1.6rem, 3.2vw, 3rem);
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: capitalize;
+}
+
+.weather {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  color: rgba(247, 249, 252, 0.66);
+  font-size: clamp(1.25rem, 2vw, 2rem);
+  text-transform: capitalize;
+}
+
+.menuButton,
+.focusAction {
+  min-height: 5.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  border: 0;
+  border-radius: 1.4rem;
+  font-size: clamp(1.5rem, 2.3vw, 2.2rem);
+  font-weight: 750;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.menuButton {
+  padding: 1.1rem 2rem;
+  border: 0.25rem solid rgba(255, 255, 255, 0.28);
+  border-radius: 0.875rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f7f9fc;
+}
+
+.focusCard {
+  width: 100%;
+  min-height: min(62dvh, 38rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(2.25rem, 4vw, 4.5rem);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 2rem;
+  background: rgba(18, 24, 34, 0.88);
+  box-shadow: 0 2rem 6rem rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(18px);
+}
+
+.focusIcon {
+  width: clamp(4.5rem, 6vw, 6rem);
+  height: clamp(4.5rem, 6vw, 6rem);
+  display: grid;
+  place-items: center;
+  margin-bottom: clamp(1.5rem, 3vh, 2.5rem);
+  border-radius: 1.35rem;
+  background: #3478e5;
+  color: #ffffff;
+  font-size: clamp(2rem, 3vw, 3rem);
+}
+
+.announcement .focusIcon {
+  background: #8a5bd4;
+}
+
+.calendar .focusIcon {
+  background: #1b8b68;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  color: #8fb8ff;
+  font-size: clamp(1.1rem, 1.65vw, 1.6rem);
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.focusCard h1 {
+  max-width: 16ch;
+  margin: 0;
+  color: #f7f9fc;
+  font-size: clamp(2.6rem, 5vw, 5rem);
+  font-weight: 750;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.focusBody {
+  margin: 1.5rem 0 0;
+  color: rgba(247, 249, 252, 0.74);
+  font-size: clamp(1.5rem, 2.4vw, 2.4rem);
+  line-height: 1.35;
+  white-space: pre-wrap;
+  text-wrap: pretty;
+}
+
+.focusAction {
+  width: 100%;
+  margin-top: clamp(2rem, 4vh, 3.5rem);
+  padding: 1.2rem 2rem;
+  background: #3478e5;
+  color: #ffffff;
+  box-shadow: 0 1rem 2.5rem rgba(52, 120, 229, 0.28);
+}
+
+@media (max-width: 900px) {
+  .idleScreen {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 2rem;
+    padding: 2rem;
+    overflow-y: auto;
+  }
+
+  .clockPanel {
+    gap: 1.25rem;
+  }
+
+  .notificationArea { grid-column: 1; }
+
+  .time {
+    font-size: clamp(6rem, 25vw, 10rem);
+  }
+
+  .date {
+    margin-top: 1.5rem;
+  }
+
+  .focusCard {
+    min-height: 0;
+    padding: 2rem;
+  }
+
+  .focusIcon {
+    margin-bottom: 1.25rem;
+  }
+
+  .focusCard h1 {
+    max-width: none;
+  }
+}
+
+.albumCard {
+  padding: clamp(1rem, 2vw, 2rem);
+  > button { width: 100%; }
+}
+
+.albumContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  img, video {
+    display: block;
+    width: 100%;
+    height: clamp(10rem, 30dvh, 25rem);
+    object-fit: contain;
+  }
+}
+
+.albumText, .albumDescription {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.albumDescription { -webkit-line-clamp: 2; }
+
+.withIntakeStatus {
+  .time { font-size: clamp(6rem, 13vw, 12rem); }
+
+  .notificationArea:has(> :nth-child(2)) {
+    .focusCard {
+      min-height: 0;
+      padding: clamp(1.5rem, 2vw, 2rem);
+    }
+    .focusIcon { display: none; }
+    .eyebrow { margin-bottom: 0.5rem; }
+    .focusCard h1 { font-size: clamp(2rem, 3vw, 3rem); }
+    .focusBody { margin-top: 0.75rem; font-size: clamp(1.5rem, 2vw, 2rem); }
+    .focusAction { margin-top: 1rem; }
+  }
+}

@@ -1,0 +1,126 @@
+@use "../../scss/meta" as *;
+
+:global(html[data-menu-transition]::view-transition-group(root)),
+:global(html[data-menu-transition]::view-transition-old(root)),
+:global(html[data-menu-transition]::view-transition-new(root)) {
+  animation-duration: 180ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:global(html[data-menu-transition]::view-transition-old(root)),
+:global(html[data-menu-transition]::view-transition-new(root)) {
+  mix-blend-mode: normal;
+}
+
+:global(html[data-menu-transition="open"]::view-transition-old(root)) {
+  animation-name: home-fade-out;
+}
+
+:global(html[data-menu-transition="open"]::view-transition-new(root)) {
+  animation-name: menu-fade-in;
+}
+
+:global(html[data-menu-transition="close"]::view-transition-old(root)) {
+  animation-name: menu-fade-out;
+}
+
+:global(html[data-menu-transition="close"]::view-transition-new(root)) {
+  animation-name: home-fade-in;
+}
+
+@keyframes home-fade-out {
+  to {
+    opacity: 0;
+    transform: scale(1.005);
+  }
+}
+
+@keyframes menu-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.995);
+  }
+}
+
+@keyframes menu-fade-out {
+  to {
+    opacity: 0;
+    transform: scale(0.995);
+  }
+}
+
+@keyframes home-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(1.005);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html[data-menu-transition]::view-transition-group(root)),
+  :global(html[data-menu-transition]::view-transition-old(root)),
+  :global(html[data-menu-transition]::view-transition-new(root)) {
+    animation-duration: 0s;
+  }
+}
+
+.mainMenuButton {
+  position: fixed;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 1000;
+  width: 84px;
+  height: 84px;
+  border: 0.25rem solid rgba(255, 255, 255, 0.32);
+  border-radius: 0.875rem;
+  background: rgba(15, 20, 29, 0.86);
+  color: $text-body-default;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 2.35rem;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.mainMenuButtonActive {
+  background: rgba(58, 132, 255, 0.22);
+  border-color: rgba(93, 158, 255, 0.95);
+}
+
+.deviceAssistantButton {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 1210;
+  width: 84px;
+  height: 84px;
+  border: 0.25rem solid rgba(120, 173, 255, 0.9);
+  border-radius: 0.875rem;
+  background: #2867d8;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 2.35rem;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.deviceAssistantButton:hover:not(:disabled) {
+  border-color: #b8d4ff;
+  background: #3478ed;
+}
+
+.deviceAssistantButton:active:not(:disabled) {
+  transform: translateY(0.125rem);
+}
+
+.deviceAssistantButton:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 3px;
+}

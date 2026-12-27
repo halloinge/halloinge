@@ -1,0 +1,198 @@
+# Git deployment from the repository root. See docs/dokploy.md.
+# Dokploy domains: companion -> 80 and, for the hosted device app, web -> 3000.
+services:
+  mongo:
+    image: mongo:8.0
+    restart: unless-stopped
+    networks: [database]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?Set MONGO_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: companion
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD:?Set MONGO_APP_PASSWORD to a random hex string}
+    configs:
+      - source: create-companion-user
+        target: /docker-entrypoint-initdb.d/10-companion.js
+    volumes:
+      - mongo-data:/data/db
+      - mongo-config:/data/configdb
+    healthcheck:
+      # Use the service hostname. The temporary server during initialization
+      # only listens on loopback and cannot accept application connections.
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --host
+        - mongo
+        - companion
+        - --eval
+        - 'db.auth("companion", process.env.MONGO_APP_PASSWORD); db.getCollection("authUsers").find().limit(1).hasNext();'
+      start_period: 45s
+      interval: 20s
+      timeout: 10s
+      retries: 5
+
+  companion-api:
+    build:
+      context: ./companion
+      dockerfile: packages/api/Dockerfile
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [default, database]
+    expose: ["3000"]
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      TRUST_PROXY_HOPS: "2"
+      YOLO_URL: http://yolo:8000
+      MONGODB_URL: mongodb://companion:${MONGO_APP_PASSWORD:?Set MONGO_APP_PASSWORD}@mongo:27017/companion?authSource=companion
+      COMPANION_APP_URL: https://${COMPANION_HOST:?Set COMPANION_HOST}
+      FRONTEND_URL: https://${COMPANION_HOST}/
+      CORS_WHITELIST: https://${COMPANION_HOST},${LOCAL_DEVICE_ORIGIN:-https://${DEVICE_HOST:?Set DEVICE_HOST or LOCAL_DEVICE_ORIGIN}}
+      BETTER_AUTH_URL: https://${COMPANION_HOST}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET}
+      BETTER_AUTH_SETUP_TOKEN: ${BETTER_AUTH_SETUP_TOKEN:-}
+      FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:-}
+      FIREBASE_CLIENT_EMAIL: ${FIREBASE_CLIENT_EMAIL:-}
+      FIREBASE_PRIVATE_KEY_BASE64: ${FIREBASE_PRIVATE_KEY_BASE64:-}
+      SELF_HOST_DEVICE_URL: ${LOCAL_DEVICE_ORIGIN:-https://${DEVICE_HOST:?Set DEVICE_HOST or LOCAL_DEVICE_ORIGIN}}
+      WEBRTC_ICE_SERVERS: ${WEBRTC_ICE_SERVERS:-}
+      OMAT_RUNNER_URL: ${OMAT_RUNNER_URL:-}
+      OMAT_RUNNER_TOKEN: ${OMAT_RUNNER_TOKEN:-}
+      OMAT_RUNNER_ADMIN_TOKEN: ${OMAT_RUNNER_ADMIN_TOKEN:-}
+      OMAT_RUNNER_BOOTSTRAP_ADMIN: ${OMAT_RUNNER_BOOTSTRAP_ADMIN:-false}
+      OIDC_ISSUER: ${OIDC_ISSUER:-}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-}
+      COMPANION_GOOGLE_CLIENT_ID: ${COMPANION_GOOGLE_CLIENT_ID:-}
+      COMPANION_GOOGLE_CLIENT_SECRET: ${COMPANION_GOOGLE_CLIENT_SECRET:-}
+      COMPANION_APPLE_CLIENT_ID: ${COMPANION_APPLE_CLIENT_ID:-}
+      COMPANION_APPLE_CLIENT_SECRET: ${COMPANION_APPLE_CLIENT_SECRET:-}
+      FHIR_PUBLIC_BASE_URL: https://${COMPANION_HOST}/v1/fhir/R4
+      OPENHEALTH_FHIR_BASE_URL: ${OPENHEALTH_FHIR_BASE_URL:-}
+      IOT_API_URL: ${IOT_API_URL:-}
+      IOT_API_TOKEN: ${IOT_API_TOKEN:-}
+      PUBLIC_CALENDAR_ENCRYPTION_KEY: ${PUBLIC_CALENDAR_ENCRYPTION_KEY:?Set PUBLIC_CALENDAR_ENCRYPTION_KEY}
+      ANABOX_CONNECTION_ENCRYPTION_KEY: ${ANABOX_CONNECTION_ENCRYPTION_KEY:-}
+      ANABOX_MEMO_API_URL: ${ANABOX_MEMO_API_URL:-https://api.memo.wirewire.de/v1/}
+      SPOTIFY_CLIENT_ID: ${SPOTIFY_CLIENT_ID:-}
+      SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET:-}
+      SPOTIFY_REDIRECT_URI: https://${COMPANION_HOST}/v1/apps/spotify/callback
+      SPOTIFY_CONNECTION_ENCRYPTION_KEY: ${SPOTIFY_CONNECTION_ENCRYPTION_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_ANALYSIS_MODEL: ${COMPANION_ANALYSIS_MODEL:-gpt-4o}
+      OPENAI_DOCUMENT_MODEL: ${OPENAI_DOCUMENT_MODEL:-gpt-4o}
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+      YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1))"]
+      start_period: 90s
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+  companion:
+    build:
+      context: ./companion
+      dockerfile: packages/web/Dockerfile
+      args:
+        NGINX_CONFIG: nginx.dokploy.conf
+        COMPANION_SELF_HOST_ORIGIN: https://${COMPANION_HOST:?Set COMPANION_HOST}
+        REACT_APP_WEBRTC_ICE_SERVERS: ${WEBRTC_ICE_SERVERS:-}
+    depends_on:
+      companion-api:
+        condition: service_healthy
+    expose: ["80"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:80/v1/session/config"]
+      start_period: 15s
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+  web:
+    # Keep the existing five-service installation by default. Local devices
+    # run their own Express server and only need the companion domain here.
+    deploy:
+      replicas: ${HOSTED_DEVICE_REPLICAS:-1}
+    build:
+      context: .
+      dockerfile: deviceapp/Dockerfile.dokploy
+    depends_on:
+      companion-api:
+        condition: service_healthy
+      yolo:
+        condition: service_healthy
+    expose: ["3000"]
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOST: 0.0.0.0
+      TRUST_PROXY_HOPS: "1"
+      ENABLE_WIFI_CONTROL: "false"
+      AUTH_MODE: memo-api-key
+      APP_BASE_URL: ${LOCAL_DEVICE_ORIGIN:-https://${DEVICE_HOST:?Set DEVICE_HOST or LOCAL_DEVICE_ORIGIN}}
+      # Internal server transport and external browser endpoints are distinct.
+      MEMO_API_URL: http://companion-api:3000/v1
+      COMPANION_API_URL: https://${COMPANION_HOST}/v1
+      COMPANION_DEVICE_SOCKET_URL: wss://${COMPANION_HOST}/v1/companion/ws/sync
+      NEXT_PUBLIC_MEMO_WSS_URL: wss://${COMPANION_HOST}/v1
+      NEXT_PUBLIC_WEBRTC_ICE_SERVERS: ${WEBRTC_ICE_SERVERS:-}
+      NEXT_PUBLIC_WEATHER_LOCATION: ${WEATHER_LOCATION:-}
+      YOLO_URL: http://yolo:8000
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_ANALYSIS_MODEL: ${OPENAI_ANALYSIS_MODEL:-gpt-5.4}
+      OPENAI_PACKAGE_MODEL: ${OPENAI_PACKAGE_MODEL:-gpt-5.4}
+      OPENAI_REALTIME_MODEL: ${OPENAI_REALTIME_MODEL:-}
+      OPENAI_REALTIME_URL: ${OPENAI_REALTIME_URL:-}
+      OPENWEATHERMAP_API_KEY: ${OPENWEATHERMAP_API_KEY:-}
+      PAPERLESSPAPER_API_URL: ${PAPERLESSPAPER_API_URL:-}
+      PAPERLESSPAPER_PAPER_ID: ${PAPERLESSPAPER_PAPER_ID:-}
+      HOME_ASSISTANT_URL: ${HOME_ASSISTANT_URL:-}
+      HOME_ASSISTANT_TOKEN: ${HOME_ASSISTANT_TOKEN:-}
+      HOME_ASSISTANT_ENTITIES: ${HOME_ASSISTANT_ENTITIES:-}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1))"]
+      start_period: 30s
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+  yolo:
+    build:
+      context: .
+      dockerfile: yolo/Dockerfile.dokploy
+    expose: ["8000"]
+    restart: unless-stopped
+    environment:
+      PORT: "8000"
+      YOLO_MODEL: yolo26n-pose.pt
+      YOLO_IMGSZ: ${YOLO_IMGSZ:-320}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      start_period: 180s
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+configs:
+  create-companion-user:
+    content: |
+      db.getSiblingDB('companion').createUser({
+        user: 'companion',
+        pwd: process.env.MONGO_APP_PASSWORD,
+        roles: [{role: 'readWrite', db: 'companion'}]
+      });
+
+networks:
+  database:
+    internal: true
+
+volumes:
+  mongo-data:
+  mongo-config:

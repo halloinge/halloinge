@@ -1,0 +1,106 @@
+/* Shared, fully local Wi-Fi flow for recovery and the device menu. */
+body:not([data-mode]), body[data-mode=wifi] #surface { color-scheme: dark; font-family: system-ui, sans-serif; color: #f4f7fa; background: #141b24; }
+body:not([data-mode]) { margin: 0; }
+body[data-mode=wifi] #toolbar, body[data-mode=wifi] #version { display: none; }
+body[data-mode=wifi] main { padding: 0; }
+.wifi-screen { --wifi-muted: #b5c4d6; --wifi-line: #53657b; box-sizing: border-box; width: 100%; max-width: 1320px; height: 100dvh; margin: 0 auto; padding: clamp(20px, 3vh, 40px) clamp(24px, 4vw, 72px); overflow-y: auto; font-size: clamp(18px, 1.4vw, 24px); }
+.wifi-screen *, #keyboard-panel * { box-sizing: border-box; }
+.wifi-screen [hidden], #keyboard-panel[hidden] { display: none !important; }
+.wifi-screen h1 { font-size: clamp(28px, 2.4vw, 42px); margin: 0; letter-spacing: -.025em; }
+.wifi-screen h2 { font-size: clamp(22px, 1.7vw, 30px); margin: 0; }
+.wifi-screen p { line-height: 1.4; margin: 0; }
+.wifi-heading { display: flex; align-items: center; gap: 20px; }
+.wifi-heading h1 { flex: 1; }
+.wifi-screen:has(#wifi-form:not([hidden])) .wifi-exit { display: none; }
+.wifi-screen button, .wifi-screen input, .wifi-screen select, #keyboard-panel button { font: inherit; min-height: 60px; border: 2px solid var(--wifi-line, #53657b); border-radius: 12px; padding: 12px 20px; background: #253243; color: #f4f7fa; box-shadow: none; }
+.wifi-screen button, #keyboard-panel button { cursor: pointer; font-weight: 600; }
+.wifi-screen button:hover:not(:disabled), #keyboard-panel button:hover { background: #344961; color: #fff; }
+.wifi-screen button.primary { background: #2361ad; border-color: #75b3fc; }
+.wifi-screen button.primary:hover:not(:disabled) { background: #3077ce; }
+.wifi-screen button:disabled { opacity: .5; cursor: wait; }
+.wifi-screen :focus-visible, #keyboard-panel :focus-visible { outline: 4px solid #8dc3ff; outline-offset: 4px; }
+.connection-status { display: flex; align-items: center; gap: 12px; color: var(--wifi-muted); margin: 18px 0 8px; }
+.status-dot { width: 12px; height: 12px; border-radius: 50%; flex: 0 0 12px; background: #efb965; }
+.connection-status[data-connected=true] .status-dot { background: #71dbac; }
+.wifi-screen #status { min-height: 1.5em; margin-bottom: 20px; color: #cae1fc; overflow-wrap: anywhere; }
+.wifi-screen #status.error { color: #ffd2bf; }
+.network-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 16px; }
+.network-list { display: grid; gap: 12px; }
+.wifi-screen .network { display: grid; grid-template-columns: minmax(0, 1fr) 24px; text-align: left; gap: 6px 20px; width: 100%; min-height: clamp(84px, 10vh, 116px); padding: 16px 24px; background: #202b39; }
+.wifi-screen .network.active { border-color: #78c5a4; }
+.network-name { font-size: 1.15em; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: pre; }
+.network-detail { color: var(--wifi-muted); font-size: max(18px, .85em); font-weight: 400; }
+.network-arrow { grid-row: 1 / 3; grid-column: 2; align-self: center; font-size: 36px; }
+.network-footer { display: flex; gap: 12px; align-items: center; margin-top: 20px; }
+#manual { margin-left: auto; }
+.wifi-screen label { display: grid; font-weight: 500; gap: 8px; margin: 0; }
+.wifi-screen #selected-network { margin: 12px 0 20px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.credentials { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.wifi-screen input:not([type=checkbox]), .wifi-screen select { display: block; width: 100%; min-width: 0; margin: 0; font-size: 1.2em; background: #101822; border-color: #7b91ac; }
+.password-input { display: flex; gap: 10px; margin-top: 8px; }
+.password-input input { flex: 1; }
+.password-input button { flex-shrink: 0; }
+.wifi-screen details { margin: 20px 0; }
+.wifi-screen summary { padding: 14px 0; color: #c7daf1; cursor: pointer; font-size: 1em; }
+.advanced-fields { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+.advanced-fields > label:first-child { flex: 1; }
+.wifi-screen .checkbox-label { display: flex; align-items: center; }
+.wifi-screen input[type=checkbox] { width: 28px; height: 28px; min-height: 28px; accent-color: #438ee6; }
+.wifi-screen .hint { color: var(--wifi-muted); font-size: 18px; max-width: 900px; }
+.form-actions { display: flex; gap: 16px; margin-top: 20px; }
+.form-actions .primary { min-width: 240px; }
+#keyboard-panel { position: fixed; bottom: 0; left: 0; right: 0; z-index: 5; padding: 12px max(18px, calc((100vw - 1400px) / 2)); background: #202b39; color: #f4f7fa; border-top: 2px solid #53657b; font: 20px system-ui, sans-serif; }
+.keyboard-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 16px; }
+#keyboard-panel #hide-keyboard { float: none; margin: 0; min-height: 48px; padding: 8px 24px; }
+#keyboard-panel .simple-keyboard { background: transparent; padding: 0; clear: both; }
+#keyboard-panel .hg-row { gap: 6px; margin-bottom: 6px; }
+#keyboard-panel .hg-button { height: clamp(46px, 5.8vh, 70px); min-height: 46px; min-width: 0; margin: 0; border: 1px solid #60758e; border-radius: 9px; background: #34465c; color: #fff; font-size: clamp(22px, 1.8vw, 30px); box-shadow: 0 2px 0 #101822; padding: 4px; }
+#keyboard-panel .hg-button:active { background: #2361ad; }
+#keyboard-panel .hg-button-space { min-width: 30%; }
+#keyboard-panel .hg-functionBtn { background: #26374c; font-size: clamp(18px, 1.4vw, 24px); }
+.keyboard-target { outline: 3px solid #8dc3ff; outline-offset: 3px; }
+.keyboard-open .wifi-screen { height: calc(100dvh - var(--keyboard-height, 390px)); }
+body[data-mode=wifi].keyboard-open #surface { height: calc(100dvh - var(--keyboard-height, 390px)); scroll-padding-top: 0; }
+.keyboard-open .wifi-screen #advanced { margin: 8px 0; }
+@media (max-height: 800px) { .wifi-screen { padding-top: 16px; padding-bottom: 16px; } .wifi-screen #status { margin-bottom: 10px; } .connection-status { margin: 10px 0 4px; } .wifi-screen #selected-network { margin: 4px 0 12px; } .keyboard-open .wifi-screen .connection-status { display: none; } .keyboard-open .wifi-screen #advanced:not([open]) { display: none; } .keyboard-open .wifi-heading { margin-bottom: 10px; } .keyboard-open .wifi-screen #status { font-size: 18px; } }
+@media (max-width: 720px) { .wifi-screen { padding: 18px; } .wifi-heading { gap: 12px; flex-wrap: wrap; } .wifi-screen button { padding: 10px 14px; } .network-footer { flex-wrap: wrap; } #manual { width: 100%; } .credentials { grid-template-columns: 1fr; } }
+@media (max-height: 800px) { .wifi-screen .network { padding: 12px 20px; gap: 4px 20px; } }
+.network-tools { display: flex; gap: 12px; flex-wrap: wrap; }
+.wifi-screen[data-step=phone] #retry, .wifi-screen[data-step=phone] .wifi-exit { display: none; }
+#phone-step { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+#phone-step > div { flex: 1 1 310px; }
+#phone-step h2, #phone-step p, #phone-step button { margin: 0 0 16px; }
+#phone-name { font-size: 1.3em; font-weight: bold; overflow-wrap: anywhere; white-space: pre-wrap; }
+#phone-qr { width: min(320px, 100%); image-rendering: pixelated; margin: auto; }
+.wifi-screen[data-step=qr] .wifi-exit, .wifi-screen[data-step=success] .wifi-heading, .wifi-screen[data-step=success] > #status { display: none; }
+.qr-step { display: grid; gap: 16px; }
+.qr-step #qr-message { min-height: 1.4em; color: #cae1fc; }
+.qr-preview { position: relative; background: #0c1119; border: 2px solid var(--wifi-line); border-radius: 16px; overflow: hidden; height: clamp(200px, 42vh, 520px); }
+#qr-video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.qr-guide { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(32vh, 60%); aspect-ratio: 1; border: 3px solid #c8e1ff; border-radius: 16px; pointer-events: none; }
+.qr-controls { display: flex; gap: 16px; align-items: end; }
+.qr-controls label { flex: 1; min-width: 0; }
+.qr-controls select { font-size: 1em; }
+.wifi-success { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; min-height: calc(100dvh - 180px); text-align: center; }
+.success-check { display: grid; place-items: center; width: clamp(90px, 12vh, 150px); aspect-ratio: 1; border-radius: 50%; border: 3px solid #71dbac; background: #193f37; color: #a0f5cc; font-size: clamp(52px, 7vh, 86px); }
+.wifi-screen .wifi-success h2 { font-size: clamp(36px, 3.4vw, 60px); }
+.wifi-screen #success-open { width: min(100%, 680px); min-height: 110px; margin: 10px 0 0; border-width: 4px; font-size: clamp(28px, 2.4vw, 42px); }
+#success-message { color: #cae1fc; max-width: 850px; min-height: 1.5em; }
+#success-message:empty { display: none; }
+#success-message.error { color: #ffd2bf; }
+.wifi-screen #success-other { background: transparent; border-color: transparent; color: #c7daf1; }
+@media (max-height: 800px) { .qr-step { gap: 10px; } .qr-preview { height: 30vh; min-height: 180px; } .qr-guide { width: 23vh; } .wifi-success { gap: 16px; min-height: calc(100dvh - 100px); } .wifi-screen #success-open { min-height: 90px; } }
+@media (max-width: 850px) { .network-tools, .qr-controls { flex-wrap: wrap; } .network-heading { align-items: start; } .qr-controls label { flex-basis: 100%; } }
+#enterprise-fields { margin: 18px 0; padding: 18px; border: 2px solid var(--wifi-line); border-radius: 12px; }
+#enterprise-fields .advanced-fields { margin: 16px 0; }
+.wifi-screen #portal-open { min-height: 90px; width: min(100%, 680px); font-size: clamp(26px, 2.4vw, 40px); }
+#network-portal { margin: 0 0 14px; }
+#enterprise-fields .advanced-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
+#enterprise-fields { margin: 14px 0; padding: 16px; }
+@media (min-width: 1100px) { #enterprise-fields .advanced-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sms-step { display: grid; gap: 18px; }
+#sms-message { padding: 20px; border: 2px solid var(--wifi-line); border-radius: 12px; }
+#sms-sender { margin: 0 0 8px; overflow-wrap: anywhere; }
+#sms-date { color: var(--wifi-muted); margin-bottom: 16px; }
+#sms-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: clamp(22px, 1.8vw, 30px); }
+.wifi-screen[data-step=sms] #retry { display: none; }

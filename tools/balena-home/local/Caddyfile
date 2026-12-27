@@ -1,0 +1,84 @@
+{
+  admin off
+  auto_https disable_redirects
+  skip_install_trust
+  servers {
+    protocols h1 h2
+  }
+}
+
+(wizard) {
+  header Cache-Control no-store
+  header X-Frame-Options DENY
+  header Referrer-Policy no-referrer
+  header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+  root * /srv
+  file_server
+}
+
+(rootcert) {
+  header Cache-Control no-store
+  header Content-Type application/x-x509-ca-cert
+  header Content-Disposition "attachment; filename=Omat-Lokal.crt"
+  root * /data/caddy/pki/authorities/local
+  rewrite * /root.crt
+  file_server
+}
+
+# Only the public root, never the setup page or account traffic, is available
+# over HTTP. The kiosk displays its SHA-256 fingerprint for comparison.
+http://HOME_HOST {
+  @cert {
+    remote_ip private_ranges
+    path /omat.crt
+  }
+  handle @cert {
+    import rootcert
+  }
+  handle {
+    respond 404
+  }
+}
+
+https://HOME_HOST {
+  tls internal
+  @outside not remote_ip private_ranges
+  respond @outside 403
+  handle /local-setup/* {
+    reverse_proxy unix//run/enrol/phone.sock
+  }
+  handle /einrichten {
+    rewrite * /index.html
+    import wizard
+  }
+  @assets path /omat-setup.js /omat-setup.css
+  handle @assets {
+    import wizard
+  }
+  handle {
+    forward_auth unix//run/enrol/phone.sock {
+      uri /local-setup/access
+    }
+    reverse_proxy unix//run/omat/companion.sock
+  }
+}
+
+http://127.0.0.1:3000 {
+  bind 127.0.0.1
+  handle /local-setup/* {
+    reverse_proxy unix//run/enrol/kiosk.sock
+  }
+  handle /home-start {
+    header X-Frame-Options DENY
+    header Referrer-Policy no-referrer
+    header Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+    rewrite * /
+    reverse_proxy unix//run/omat/device.sock
+  }
+  handle /omat.crt {
+    import rootcert
+  }
+  handle {
+    reverse_proxy unix//run/omat/device.sock
+  }
+}

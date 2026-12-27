@@ -1,0 +1,61 @@
+@use "../../scss/device-ui" as ui;
+
+.frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0;
+  background: #000;
+  box-shadow: none;
+
+  iframe,
+  video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: 0;
+    pointer-events: none;
+    object-fit: contain;
+  }
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  button {
+    pointer-events: auto;
+  }
+}
+
+.controls {
+  position: absolute;
+  bottom: ui.$space-4;
+  left: ui.$space-4;
+  right: ui.$space-4;
+  display: grid;
+  gap: ui.$space-3;
+  padding: ui.$space-4;
+  background: ui.$canvas;
+  border-radius: ui.$radius-surface;
+  color: ui.$text;
+  pointer-events: auto;
+
+  > [role="group"] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.hint {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+}

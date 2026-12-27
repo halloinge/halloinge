@@ -1,0 +1,129 @@
+<?xml version='1.0' encoding='utf-8'?>
+<keyboard id="Omat" format="3.2" section="system" summary="Große deutsche Touch-Tastatur">
+  <include file="key_defs.xml" />
+  <box border="1" orientation="vertical">
+    <panel>
+      <panel layer="alpha" filename="Omat.svg">
+        <key id="AD01" svg_id="AD01-alpha" group="letters" label_margin="2,2" />
+        <key id="AD02" svg_id="AD02-alpha" group="letters" label_margin="2,2" />
+        <key id="AD03" svg_id="AD03-alpha" group="letters" label_margin="2,2" />
+        <key id="AD04" svg_id="AD04-alpha" group="letters" label_margin="2,2" />
+        <key id="AD05" svg_id="AD05-alpha" group="letters" label_margin="2,2" />
+        <key id="AD06" svg_id="AD06-alpha" group="letters" label_margin="2,2" />
+        <key id="AD07" svg_id="AD07-alpha" group="letters" label_margin="2,2" />
+        <key id="AD08" svg_id="AD08-alpha" group="letters" label_margin="2,2" />
+        <key id="AD09" svg_id="AD09-alpha" group="letters" label_margin="2,2" />
+        <key id="AD10" svg_id="AD10-alpha" group="letters" label_margin="2,2" />
+        <key id="AD11" svg_id="AD11-alpha" group="letters" label_margin="2,2" />
+        <key id="BKSP" svg_id="BKSP-alpha" group="functions" label_margin="2,2" />
+        <key id="AC01" svg_id="AC01-alpha" group="letters" label_margin="2,2" />
+        <key id="AC02" svg_id="AC02-alpha" group="letters" label_margin="2,2" />
+        <key id="AC03" svg_id="AC03-alpha" group="letters" label_margin="2,2" />
+        <key id="AC04" svg_id="AC04-alpha" group="letters" label_margin="2,2" />
+        <key id="AC05" svg_id="AC05-alpha" group="letters" label_margin="2,2" />
+        <key id="AC06" svg_id="AC06-alpha" group="letters" label_margin="2,2" />
+        <key id="AC07" svg_id="AC07-alpha" group="letters" label_margin="2,2" />
+        <key id="AC08" svg_id="AC08-alpha" group="letters" label_margin="2,2" />
+        <key id="AC09" svg_id="AC09-alpha" group="letters" label_margin="2,2" />
+        <key id="AC10" svg_id="AC10-alpha" group="letters" label_margin="2,2" />
+        <key id="AC11" svg_id="AC11-alpha" group="letters" label_margin="2,2" />
+        <key id="omat-action" svg_id="omat-action-alpha" group="actions" label_margin="2,2" button="true" label="↵" image="" />
+        <key id="LFSH" svg_id="LFSH-alpha" group="functions" label_margin="2,2" sticky_behavior="dblclick" label_x_align="0.5" />
+        <key id="AB01" svg_id="AB01-alpha" group="letters" label_margin="2,2" />
+        <key id="AB02" svg_id="AB02-alpha" group="letters" label_margin="2,2" />
+        <key id="AB03" svg_id="AB03-alpha" group="letters" label_margin="2,2" />
+        <key id="AB04" svg_id="AB04-alpha" group="letters" label_margin="2,2" />
+        <key id="AB05" svg_id="AB05-alpha" group="letters" label_margin="2,2" />
+        <key id="AB06" svg_id="AB06-alpha" group="letters" label_margin="2,2" />
+        <key id="AB07" svg_id="AB07-alpha" group="letters" label_margin="2,2" />
+        <key id="AB08" svg_id="AB08-alpha" group="letters" label_margin="2,2" />
+        <key id="AB09" svg_id="AB09-alpha" group="letters" label_margin="2,2" />
+        <key id="RTSH" svg_id="RTSH-alpha" group="functions" label_margin="2,2" sticky_behavior="dblclick" label_x_align="0.5" />
+        <key id="layer1" svg_id="layer1-alpha" group="actions" label_margin="2,2" label=".?123" sticky_behavior="lock" />
+        <key id="LEFT" svg_id="LEFT-alpha" group="functions" label_margin="2,2" />
+        <key id="RGHT" svg_id="RGHT-alpha" group="functions" label_margin="2,2" />
+        <key id="SPCE" svg_id="SPCE-alpha" group="functions" label_margin="2,2" label=" " />
+        <key id="layer1.right" svg_id="layer1.right-alpha" group="actions" label_margin="2,2" label=".?123" sticky_behavior="lock" />
+        <key id="hide" svg_id="hide-alpha" group="functions" label_margin="2,2" image="keyboard-hide.svg" />
+      </panel>
+      <panel layer="symbols" filename="Omat.svg">
+        <key id="symbol-0-0" svg_id="symbol-0-0-symbols" group="controls" char="1" label="1" unlatch_layer="false" />
+        <key id="symbol-0-1" svg_id="symbol-0-1-symbols" group="controls" char="2" label="2" unlatch_layer="false" />
+        <key id="symbol-0-2" svg_id="symbol-0-2-symbols" group="controls" char="3" label="3" unlatch_layer="false" />
+        <key id="symbol-0-3" svg_id="symbol-0-3-symbols" group="controls" char="4" label="4" unlatch_layer="false" />
+        <key id="symbol-0-4" svg_id="symbol-0-4-symbols" group="controls" char="5" label="5" unlatch_layer="false" />
+        <key id="symbol-0-5" svg_id="symbol-0-5-symbols" group="controls" char="6" label="6" unlatch_layer="false" />
+        <key id="symbol-0-6" svg_id="symbol-0-6-symbols" group="controls" char="7" label="7" unlatch_layer="false" />
+        <key id="symbol-0-7" svg_id="symbol-0-7-symbols" group="controls" char="8" label="8" unlatch_layer="false" />
+        <key id="symbol-0-8" svg_id="symbol-0-8-symbols" group="controls" char="9" label="9" unlatch_layer="false" />
+        <key id="symbol-0-9" svg_id="symbol-0-9-symbols" group="controls" char="0" label="0" unlatch_layer="false" />
+        <key id="symbol-0-10" svg_id="symbol-0-10-symbols" group="controls" char="ß" label="ß" unlatch_layer="false" />
+        <key id="BKSP" svg_id="BKSP-symbols" group="letters" />
+        <key id="symbol-1-0" svg_id="symbol-1-0-symbols" group="controls" char="@" label="@" unlatch_layer="false" />
+        <key id="symbol-1-1" svg_id="symbol-1-1-symbols" group="controls" char="€" label="€" unlatch_layer="false" />
+        <key id="symbol-1-2" svg_id="symbol-1-2-symbols" group="controls" char="$" label="$" unlatch_layer="false" />
+        <key id="symbol-1-3" svg_id="symbol-1-3-symbols" group="controls" char="%" label="%" unlatch_layer="false" />
+        <key id="symbol-1-4" svg_id="symbol-1-4-symbols" group="controls" char="&amp;" label="&amp;" unlatch_layer="false" />
+        <key id="symbol-1-5" svg_id="symbol-1-5-symbols" group="controls" char="*" label="*" unlatch_layer="false" />
+        <key id="symbol-1-6" svg_id="symbol-1-6-symbols" group="controls" char="+" label="+" unlatch_layer="false" />
+        <key id="symbol-1-7" svg_id="symbol-1-7-symbols" group="controls" char="-" label="-" unlatch_layer="false" />
+        <key id="symbol-1-8" svg_id="symbol-1-8-symbols" group="controls" char="=" label="=" unlatch_layer="false" />
+        <key id="symbol-1-9" svg_id="symbol-1-9-symbols" group="controls" char="(" label="(" unlatch_layer="false" />
+        <key id="symbol-1-10" svg_id="symbol-1-10-symbols" group="controls" char=")" label=")" unlatch_layer="false" />
+        <key id="omat-action" svg_id="RTRN-symbols" group="action" button="true" label="↵" image="" />
+        <key id="symbol-2-0" svg_id="symbol-2-0-symbols" group="controls" char="[" label="[" unlatch_layer="false" />
+        <key id="symbol-2-1" svg_id="symbol-2-1-symbols" group="controls" char="]" label="]" unlatch_layer="false" />
+        <key id="symbol-2-2" svg_id="symbol-2-2-symbols" group="controls" char="{" label="{" unlatch_layer="false" />
+        <key id="symbol-2-3" svg_id="symbol-2-3-symbols" group="controls" char="}" label="}" unlatch_layer="false" />
+        <key id="symbol-2-4" svg_id="symbol-2-4-symbols" group="controls" char="&lt;" label="&lt;" unlatch_layer="false" />
+        <key id="symbol-2-5" svg_id="symbol-2-5-symbols" group="controls" char="&gt;" label="&gt;" unlatch_layer="false" />
+        <key id="symbol-2-6" svg_id="symbol-2-6-symbols" group="controls" char="/" label="/" unlatch_layer="false" />
+        <key id="symbol-2-7" svg_id="symbol-2-7-symbols" group="controls" char="\" label="\" unlatch_layer="false" />
+        <key id="symbol-2-8" svg_id="symbol-2-8-symbols" group="controls" char="|" label="|" unlatch_layer="false" />
+        <key id="symbol-2-9" svg_id="symbol-2-9-symbols" group="controls" char="~" label="~" unlatch_layer="false" />
+        <key id="symbol-2-10" svg_id="symbol-2-10-symbols" group="controls" char="^" label="^" unlatch_layer="false" />
+        <key id="UP" svg_id="UP-symbols" group="letters" />
+        <key id="symbol-3-0" svg_id="symbol-3-0-symbols" group="controls" char="!" label="!" unlatch_layer="false" />
+        <key id="symbol-3-1" svg_id="symbol-3-1-symbols" group="controls" char="?" label="?" unlatch_layer="false" />
+        <key id="symbol-3-2" svg_id="symbol-3-2-symbols" group="controls" char="." label="." unlatch_layer="false" />
+        <key id="symbol-3-3" svg_id="symbol-3-3-symbols" group="controls" char="," label="," unlatch_layer="false" />
+        <key id="symbol-3-4" svg_id="symbol-3-4-symbols" group="controls" char=":" label=":" unlatch_layer="false" />
+        <key id="symbol-3-5" svg_id="symbol-3-5-symbols" group="controls" char=";" label=";" unlatch_layer="false" />
+        <key id="symbol-3-6" svg_id="symbol-3-6-symbols" group="controls" char="'" label="'" unlatch_layer="false" />
+        <key id="symbol-3-7" svg_id="symbol-3-7-symbols" group="controls" char="&quot;" label="&quot;" unlatch_layer="false" />
+        <key id="symbol-3-8" svg_id="symbol-3-8-symbols" group="controls" char="_" label="_" unlatch_layer="false" />
+        <key id="symbol-3-9" svg_id="symbol-3-9-symbols" group="controls" char="`" label="`" unlatch_layer="false" />
+        <key id="symbol-3-10" svg_id="symbol-3-10-symbols" group="controls" char="#" label="#" unlatch_layer="false" />
+        <key id="hide" svg_id="hide-symbols" group="letters" />
+        <key id="layer0" svg_id="layer0-symbols" group="controls" label="ABC" sticky_behavior="lock" />
+        <key id="TAB" svg_id="TAB-symbols" group="letters" />
+        <key id="SPCE" svg_id="SPCE-symbols" group="controls" label="Leerzeichen" />
+        <key id="LEFT" svg_id="LEFT-symbols" group="letters" />
+        <key id="RGHT" svg_id="RGHT-symbols" group="letters" />
+        <key id="DOWN" svg_id="DOWN-symbols" group="letters" />
+      </panel>
+      <panel layer="numeric" filename="Omat.svg">
+        <key id="num-0-0" svg_id="numeric-num-0-0" group="numeric" char="1" label="1" unlatch_layer="false" />
+        <key id="num-0-1" svg_id="numeric-num-0-1" group="numeric" char="2" label="2" unlatch_layer="false" />
+        <key id="num-0-2" svg_id="numeric-num-0-2" group="numeric" char="3" label="3" unlatch_layer="false" />
+        <key id="BKSP" svg_id="numeric-BKSP" group="numeric" />
+        <key id="num-1-0" svg_id="numeric-num-1-0" group="numeric" char="4" label="4" unlatch_layer="false" />
+        <key id="num-1-1" svg_id="numeric-num-1-1" group="numeric" char="5" label="5" unlatch_layer="false" />
+        <key id="num-1-2" svg_id="numeric-num-1-2" group="numeric" char="6" label="6" unlatch_layer="false" />
+        <key id="omat-action" svg_id="numeric-omat-action" group="numeric" button="true" label="↵" />
+        <key id="num-2-0" svg_id="numeric-num-2-0" group="numeric" char="7" label="7" unlatch_layer="false" />
+        <key id="num-2-1" svg_id="numeric-num-2-1" group="numeric" char="8" label="8" unlatch_layer="false" />
+        <key id="num-2-2" svg_id="numeric-num-2-2" group="numeric" char="9" label="9" unlatch_layer="false" />
+        <key id="num-2-3" svg_id="numeric-num-2-3" group="numeric" char="+" label="+" unlatch_layer="false" />
+        <key id="num-3-0" svg_id="numeric-num-3-0" group="numeric" char="-" label="-" unlatch_layer="false" />
+        <key id="num-3-1" svg_id="numeric-num-3-1" group="numeric" char="0" label="0" unlatch_layer="false" />
+        <key id="num-3-2" svg_id="numeric-num-3-2" group="numeric" char="," label="," unlatch_layer="false" />
+        <key id="hide" svg_id="numeric-hide" group="numeric" />
+        <key id="layer0" svg_id="numeric-layer0" group="numeric" label="ABC" sticky_behavior="lock" />
+        <key id="decimal-dot" svg_id="numeric-decimal-dot" group="numeric" char="." label="." unlatch_layer="false" />
+        <key id="star" svg_id="numeric-star" group="numeric" char="*" label="*" unlatch_layer="false" />
+        <key id="hash" svg_id="numeric-hash" group="numeric" char="#" label="#" unlatch_layer="false" />
+      </panel>
+    </panel>
+  </box>
+</keyboard>

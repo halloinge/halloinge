@@ -1,0 +1,7 @@
+# Linux with a dedicated rootless user daemon. See tools/omat-runner/README.md.
+# This variant never includes the privileged Docker-in-Docker service.
+include:
+  - path:
+      - ./docker-compose.dokploy.full.yml
+      - ./tools/omat-runner/compose.managed.yml
+      - ./tools/omat-runner/compose.rootless.yml

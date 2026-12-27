@@ -1,0 +1,30 @@
+services:
+  relay:
+    build:
+      context: .
+      dockerfile: Dockerfile.relay
+    restart: unless-stopped
+    ports:
+      - "443:443/tcp"
+    environment:
+      OMAT_CONNECT_DOMAIN: ${OMAT_CONNECT_DOMAIN:?Set the relay DNS domain}
+    volumes:
+      - enrollments:/var/lib/omat-relay
+      - ${OMAT_CONNECT_REGISTRATIONS:?Set the directory of approved device digests}:/registrations:ro
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: 443
+    pids_limit: 128
+  issuer:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    environment:
+      OMAT_CONNECT_DOMAIN: ${OMAT_CONNECT_DOMAIN:?Set the relay DNS domain}
+    volumes:
+      - ./Issuer.Caddyfile:/etc/caddy/Caddyfile:ro
+      - issuer-certs:/data
+volumes:
+  issuer-certs:
+  enrollments:

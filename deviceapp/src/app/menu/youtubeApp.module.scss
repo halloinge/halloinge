@@ -1,0 +1,248 @@
+.youtubeApp {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: clamp(8.5rem, 15vh, 10rem) clamp(1rem, 3vw, 2.25rem) 2rem;
+  background:
+    radial-gradient(circle at 88% 5%, rgba(255, 30, 25, 0.2), transparent 31rem),
+    #080a0f;
+  color: #fff;
+}
+
+.youtubeAppWithKeyboard {
+  padding-bottom: clamp(20rem, 39vh, 29rem);
+}
+
+.youtubePlayerApp {
+  overflow: hidden;
+  padding: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.selectionView {
+  width: 100%;
+  margin: 0;
+}
+
+.sectionHeading,
+.searchHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: clamp(1rem, 2.5vw, 1.75rem);
+
+  p,
+  h2 {
+    margin: 0;
+  }
+
+  p {
+    color: #ff7770;
+    font-size: 0.9rem;
+    font-weight: 850;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin-top: 0.25rem;
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    line-height: 1.05;
+  }
+}
+
+.sectionHeading {
+  justify-content: flex-start;
+}
+
+.playlistHint {
+  max-width: 48rem;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  line-height: 1.45;
+  text-align: center;
+}
+
+.videoGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.85rem, 2vw, 1.35rem);
+}
+
+.loadMoreButton {
+  min-height: 4.5rem;
+  margin: 2rem auto 0;
+  display: flex;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  background: #252932;
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.searchHeading {
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.searchForm {
+  width: min(100%, 60rem);
+  margin-inline: auto;
+
+  > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.75rem;
+  }
+
+  input {
+    min-width: 0;
+    min-height: 5.5rem;
+    padding: 0 1.25rem;
+    border: 3px solid #697180;
+    border-radius: 16px;
+    background: #fff;
+    color: #111318;
+    font: inherit;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+
+    &:focus {
+      border-color: #5d91ff;
+      outline: 3px solid rgba(93, 145, 255, 0.45);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.searchButton {
+  min-height: 4.5rem;
+  padding-inline: 1.4rem;
+  background: #d92620;
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.errorMessage {
+  width: min(100%, 70rem);
+  margin: 1.25rem auto 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e66a62;
+  border-radius: 14px;
+  background: rgba(137, 38, 34, 0.42);
+  color: #ffd7d4;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.playerView {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  display: block;
+}
+
+.playerHost {
+  width: 100%;
+  height: 100%;
+}
+
+.loadMoreButton:focus-visible,
+.searchButton:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 1200px) {
+  .videoGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .videoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .searchHeading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .searchForm {
+    width: 100%;
+  }
+}
+
+@media (max-width: 680px) {
+  .videoGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .searchForm > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Bound media independently of caption length; retain the shared card appearance.
+.videoGrid > .mediaCard {
+  min-height: 0;
+  grid-template-rows: auto 1fr;
+
+  > span:first-child {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+
+    > img {
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  > span:nth-child(2) {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  img.fallbackThumbnail {
+    object-fit: contain;
+    padding: 1rem;
+    box-sizing: border-box;
+  }
+}
+
+.cardTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+  height: 2.4em;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.cardDescription {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.searchIcon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: #8dbbff;
+  font-size: clamp(3rem, 6vw, 5rem);
+}

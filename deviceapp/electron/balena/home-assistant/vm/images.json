@@ -1,0 +1,11 @@
+{
+  "version": "18.2",
+  "amd64": {
+    "asset": "haos_ova-18.2.qcow2.xz",
+    "sha256": "254e53f354df0739e3afc09be5431a07df53f0df6b703885404f665c454f254e"
+  },
+  "arm64": {
+    "asset": "haos_generic-aarch64-18.2.qcow2.xz",
+    "sha256": "2c3e1822a4d83498980708d45573da1b74bc25c0643510bf29937a1bf70b1134"
+  }
+}

@@ -1,0 +1,54 @@
+/*
+ * AvatarMediKi's WhatsApp user stylesheet.
+ *
+ * This file is injected by Electron with the `user` cascade origin after each
+ * WhatsApp document load. Prefer semantic attributes and ARIA roles here:
+ * WhatsApp's generated class names change frequently.
+ */
+
+:root {
+  --avatarmediki-whatsapp-font-size: 18px;
+  --avatarmediki-whatsapp-touch-target: 48px;
+}
+
+body {
+  background: #0b141a !important;
+}
+
+[contenteditable="true"][role="textbox"],
+textarea,
+input {
+  font-size: var(--avatarmediki-whatsapp-font-size) !important;
+  line-height: 1.45 !important;
+}
+
+[data-testid="conversation-panel-messages"] [data-testid="msg-container"],
+[data-testid="msg-container"] {
+  font-size: var(--avatarmediki-whatsapp-font-size) !important;
+  line-height: 1.5 !important;
+}
+
+button,
+[role="button"] {
+  min-width: var(--avatarmediki-whatsapp-touch-target);
+  min-height: var(--avatarmediki-whatsapp-touch-target);
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+[role="button"]:focus-visible,
+[role="textbox"]:focus-visible {
+  outline: 3px solid #53bdeb !important;
+  outline-offset: 2px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

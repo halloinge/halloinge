@@ -1,0 +1,9 @@
+FROM python:3.13-slim-bookworm
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir --only-binary=:all: -r requirements.txt
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+COPY session.py relay.py enrollment.py ./
+RUN install -d -o 65534 -g 65534 -m 700 /var/lib/omat-relay
+USER 65534:65534
+CMD ["python", "relay.py"]

@@ -1,0 +1,9 @@
+@use "../../scss/device-ui" as ui;
+
+// Shape and border weight are invariant parts of the patient-facing button
+// language. Feature classes may still choose size, color, and layout.
+.button {
+  border-width: ui.$control-border-width !important;
+  border-style: solid !important;
+  border-radius: ui.$radius-control !important;
+}

@@ -1,0 +1,32 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: clamp(16px,4vw,70px);
+  font: clamp(18px,2.1vw,32px)/1.42 system-ui,sans-serif; color: #173c38; background: #f3f6ed }
+main { width: min(100%,42em); min-width: 0 }
+header,.brand,.row,.inline { display: flex; align-items: center; gap: .6em }
+header { justify-content: space-between; margin-bottom: 1.8em; color: #34635a }
+.brand { font-weight: 720; font-size: 1.12em; color: #15574f }
+.mark { width: 1.5em; aspect-ratio: 1; border-radius: 50%; background: #e2ee96; border: .38em solid #15574f }
+h1 { margin: 0 0 .45em; font-size: 1.78em; line-height: 1.12; letter-spacing: -.035em; overflow-wrap: anywhere }
+p { max-width: 36em; margin: .72em 0 1.2em; text-wrap: pretty }
+progress { accent-color: #14584f; width: 100% }
+.row { margin-top: 1em; flex-wrap: wrap }
+button,input { font: inherit; border-radius: .65em; min-height: 2.85em; padding: .6em .95em; border: 2px solid #15574f }
+button { font-weight: 640; background: #15574f; color: #fff; cursor: pointer; touch-action: manipulation }
+button:disabled { opacity: .6; cursor: progress }
+button:hover { filter: brightness(.91) }
+.secondary { background: white; color: #15574f }
+.link { background: transparent; color: #15574f; padding-inline: .1em; margin-top: .5em; border-color: transparent; text-decoration: underline }
+:focus-visible { outline: 4px solid #9a6100; outline-offset: 4px }
+label { display: block; font-weight: 590; margin: .6em 0 }
+input { display: block; font-weight: 400; background: white; color: #132d29; width: 100%; margin-top: .2em; border-color: #71948b }
+input[type=checkbox] { margin: 0; width: 1.3em; height: 1.3em; min-height: 0; accent-color: #14584f }
+form { max-width: 30em }
+output { display: block; font: bold 3em ui-monospace,monospace; letter-spacing: .08em; color: #15574f }
+#notice { background: #ffeee1; color: #7b2c0f; border-left: .24em solid #ad4621; padding: .75em }
+@media (max-width: 650px) {
+  header { margin-bottom: 1.1em }
+  .row button { width: 100% }
+  h1 { font-size: 1.55em }
+  #step { font-size: .9em }
+}

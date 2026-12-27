@@ -1,0 +1,51 @@
+.git
+.DS_Store
+
+# Never send local environment files to Docker/Coolify builds
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local editor/build artifacts
+**/.vscode
+**/coverage
+**/dist
+**/node_modules
+**/yarn-error.log
+
+# Python virtualenv/cache artifacts (large and not needed for Node API image)
+**/yolo-env
+**/*.pt
+**/__pycache__
+**/*.pyc
+
+# Local secrets and tokens
+**/.npmrc
+**/token.txt
+**/token.management.txt
+**/.yalc
+
+# Large mobile/frontend artifacts not needed for Docker builds
+packages/web/android
+packages/web/ios
+packages/web/.ionic
+packages/web/build
+packages/web/dist-ts
+# Private local tooling, browser state and generated files
+**/.auth
+**/.local
+**/.sentryclirc
+**/.playwright-cli
+**/.settings-preview
+**/playwright-report
+**/test-results
+**/output
+**/cert.pem
+**/*.key
+**/*firebase-adminsdk*.json
+**/.git
+packages/helpers/build
+packages/web/releasemanager.json
+**/.yarn
+**/results.json
+**/*.log

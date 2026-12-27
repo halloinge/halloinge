@@ -1,0 +1,12 @@
+bindPort = 7000
+proxyBindAddr = "0.0.0.0"
+vhostHTTPPort = 8080
+transport.tls.force = true
+transport.tls.certFile = "/tmp/fullchain.pem"
+transport.tls.keyFile = "/tmp/privkey.pem"
+# Authentication is per installation through the mandatory plugin, not a fleet token.
+[[httpPlugins]]
+name = "companion-device-access"
+addr = "gateway:8091"
+path = "/frp"
+ops = ["Login", "NewProxy", "Ping", "NewWorkConn"]

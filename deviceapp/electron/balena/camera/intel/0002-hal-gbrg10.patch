@@ -1,0 +1,34 @@
+--- a/src/iutils/Utils.cpp
++++ b/src/iutils/Utils.cpp
+@@ -392,6 +392,7 @@
+         case GET_FOURCC_FMT('b', 'V', '0', 'K'):  // BV0K
+         case GET_FOURCC_FMT('B', 'A', '1', '0'):  // BA10
+         case GET_FOURCC_FMT('G', 'R', '1', '0'):  // GR10
++        case GET_FOURCC_FMT('G', 'B', '1', '0'):  // GB10: unpacked GBRG10, two bytes per pixel
+         case GET_FOURCC_FMT('B', 'A', '1', '2'):  // BA12
+         case GET_FOURCC_FMT('P', '0', '1', '0'):  // P010
+         case GET_FOURCC_FMT('P', '0', '1', 'L'):  // P010_LSB
+--- a/src/core/psysprocessor/PGUtils.cpp
++++ b/src/core/psysprocessor/PGUtils.cpp
+@@ -232,6 +232,7 @@
+     int stride = width;
+     switch (cssFmt) {
+         case IA_CSS_DATA_FORMAT_BAYER_GRBG:  // GR10
++        case IA_CSS_DATA_FORMAT_BAYER_GBRG:  // GB10: same unpacked 16-bit storage
+         case IA_CSS_DATA_FORMAT_RAW:         // BA10
+             stride = ALIGN_64(width * 2);
+             break;
+--- a/src/platformdata/PlatformData.cpp
++++ b/src/platformdata/PlatformData.cpp
+@@ -145,7 +145,10 @@
+                  "%s, AIQB error data %p size %d (max %d), ret %d", __func__, cpfData.data,
+                  cpfData.size, cca::MAX_CPF_LEN, ret);
+ 
+-    cca::cca_cmc cmc;
++    // Older tuning profiles do not populate every optional CMC field.
++    cca::cca_cmc cmc{};
++    // Use an explicit HDTV limited-range default when the field is absent.
++    cmc.media_format = media_format_bt709_8b_narrow;
+     cca::cca_cpf* cpf = new cca::cca_cpf;
+     cpf->size = cpfData.size;
+     MEMCPY_S(cpf->buf, cca::MAX_CPF_LEN, cpfData.data, cpfData.size);

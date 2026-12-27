@@ -1,0 +1,112 @@
+@use "scss/meta" as *;
+
+.toolbar {
+  justify-content: space-between;
+}
+
+.toolbar {
+  margin-bottom: $spacing-05;
+
+  h3,
+  p {
+    margin: 0;
+  }
+
+  p {
+    margin-top: $spacing-02;
+    color: var(--muted);
+  }
+}
+
+.cardList {
+  display: grid;
+  gap: $spacing-05;
+}
+
+.card {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+
+  > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-04;
+    padding: $spacing-04;
+    border-bottom: 1px solid var(--line);
+
+    > div {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      gap: $spacing-03;
+    }
+
+    span {
+      width: 2rem;
+      height: 2rem;
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 50%;
+      background: #f2e8ff;
+      color: #6545c5;
+      font-weight: 700;
+    }
+
+    strong {
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+  }
+}
+
+.cardBody {
+  display: grid;
+  grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr);
+  gap: $spacing-05;
+  padding: $spacing-05;
+}
+
+.preview {
+  min-height: 12rem;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 0.65rem;
+  background: var(--canvas);
+
+  img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $spacing-04;
+
+  span {
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+}
+
+@media (max-width: 52rem) {
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .cardBody {
+    grid-template-columns: 1fr;
+  }
+
+  .preview {
+    max-height: 22rem;
+  }
+}

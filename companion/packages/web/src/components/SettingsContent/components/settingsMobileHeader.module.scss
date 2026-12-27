@@ -1,0 +1,23 @@
+.mobileName {
+  flex: 1;
+  min-width: 0;
+  font-weight: 680;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.backButton {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  max-width: 36%;
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+
+button.backButton {
+  background: transparent;
+  padding: 0;
+  border: 0;
+}

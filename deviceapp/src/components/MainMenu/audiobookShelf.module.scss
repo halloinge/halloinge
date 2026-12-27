@@ -1,0 +1,25 @@
+@use "../../scss/device-ui" as ui;
+
+.viewport {
+  overflow-y: auto;
+  > div { height: auto; min-height: 100%; }
+}
+
+.cover {
+  width: 100%;
+  max-height: 48vh;
+  object-fit: contain;
+}
+
+.controls {
+  display: grid;
+  gap: ui.$space-2;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+
+  p, h2 { margin: 0; }
+}
+
+@media (max-width: 680px) {
+  .cover { max-height: 20vh; }
+}

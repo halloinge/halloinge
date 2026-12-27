@@ -1,0 +1,130 @@
+.name {
+  max-width: 30em;
+}
+
+.aiUsage,
+.storageUsage {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.sectionHeading,
+.budgetCardHeader,
+.providerCard header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sectionHeading h3,
+.sectionHeading p,
+.storageCard p,
+.budgetCard h4,
+.budgetCard p,
+.providerCard h4,
+.providerCard p,
+.limitEditor h4,
+.limitEditor p {
+  margin: 0;
+}
+
+.sectionHeading p,
+.storageCard p,
+.budgetCard p,
+.limitEditor p,
+.models,
+.limitEditor small {
+  color: var(--muted);
+}
+
+.budgetGrid,
+.providerGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.providerCard dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0;
+}
+
+.providerCard dl div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.providerCard dt {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.providerCard dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.models {
+  overflow-wrap: anywhere;
+  font-size: 0.78rem;
+}
+
+.limitFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 0.8rem;
+}
+
+.storageCard {
+  gap: 0.35rem;
+}
+
+.storageValues {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.storageValues div {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.storageValues span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.storageValues strong {
+  font-size: 1.2rem;
+}
+
+.storageLimitEditor {
+  align-items: flex-end;
+}
+
+@media (max-width: 720px) {
+  .budgetGrid,
+  .providerGrid,
+  .limitFields,
+  .storageValues {
+    grid-template-columns: 1fr;
+  }
+
+  .sectionHeading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .storageLimitEditor {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

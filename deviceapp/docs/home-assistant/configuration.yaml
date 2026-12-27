@@ -1,0 +1,144 @@
+# Merge into configuration.yaml; change IP, station ID and motion entity.
+# secrets.yaml: omat_authorization: "Bearer <64-character token>"
+rest_command:
+  omat_command:
+    url: "http://192.168.1.50:3210/api/v1/commands"
+    method: POST
+    headers:
+      authorization: !secret omat_authorization
+    content_type: "application/json"
+    payload: >-
+      {% set body = {"name": name, "arguments": arguments} %}
+      {{ (dict(body, expectedAppId=expected_app_id) if expected_app_id is defined else body) | to_json }}
+    timeout: 10
+
+rest:
+  - resource: "http://192.168.1.50:3210/api/v1/state"
+    headers:
+      authorization: !secret omat_authorization
+    scan_interval: 5
+    timeout: 10
+    sensor:
+      - name: Omat Radio
+        unique_id: omat_radio_status
+        value_template: "{{ value_json.audio.radio.playbackState }}"
+        json_attributes_path: "$.audio.radio"
+        json_attributes:
+          - stationId
+          - stationName
+      - name: Omat App
+        unique_id: omat_current_app
+        value_template: "{{ value_json.app.id }}"
+        json_attributes_path: "$.app"
+        json_attributes: [label, path]
+      - name: Omat Aktiver Bildschirm
+        unique_id: omat_active_screen
+        value_template: "{{ value_json.activeApplication.id if value_json.activeApplication else 'none' }}"
+      - name: Omat Spotify
+        unique_id: omat_spotify
+        value_template: "{{ value_json.media.spotify.playbackState }}"
+        json_attributes_path: "$.media.spotify"
+        json_attributes: [title, artist, available]
+      - name: Omat YouTube
+        unique_id: omat_youtube
+        value_template: "{{ value_json.media.youtube.playbackState }}"
+        json_attributes_path: "$.media.youtube"
+        json_attributes: [title]
+      - name: Omat Lautstaerke
+        unique_id: omat_volume
+        unit_of_measurement: "%"
+        value_template: "{{ value_json.audio.volumePercent }}"
+        json_attributes_path: "$.audio"
+        json_attributes: [muted]
+      - name: Omat Helligkeit
+        unique_id: omat_brightness
+        unit_of_measurement: "%"
+        value_template: "{{ value_json.brightness.percent if value_json.brightness.available else none }}"
+      - name: Omat Anrufstatus
+        unique_id: omat_call_phase
+        value_template: "{{ value_json.activity.callPhase }}"
+    binary_sensor:
+      - name: Omat Kamera aktiv
+        unique_id: omat_camera_active
+        value_template: "{{ value_json.activity.cameraActive }}"
+      - name: Omat Sprachassistent aktiv
+        unique_id: omat_assistant_active
+        value_template: "{{ value_json.activity.assistantActive }}"
+
+script:
+  omat_radio_start:
+    alias: Omat Radio starten
+    sequence:
+      - action: rest_command.omat_command
+        data:
+          name: start_radio
+          arguments:
+            station_id: REPLACE_WITH_STATION_ID
+        response_variable: result
+      - if: "{{ result.status != 200 }}"
+        then:
+          - stop: "Omat konnte das Radio nicht starten."
+            error: true
+      - action: homeassistant.update_entity
+        target:
+          entity_id: sensor.omat_radio
+  omat_radio_stop:
+    alias: Omat Radio ausschalten
+    sequence:
+      - action: rest_command.omat_command
+        data:
+          name: stop_radio
+          arguments: {}
+        response_variable: result
+      - if: "{{ result.status != 200 }}"
+        then:
+          - stop: "Omat konnte das Radio nicht ausschalten."
+            error: true
+      - action: homeassistant.update_entity
+        target:
+          entity_id: sensor.omat_radio
+
+template:
+  - switch:
+      - name: Omat Radio
+        unique_id: omat_radio_switch
+        availability: "{{ states('sensor.omat_radio') not in ['unknown', 'unavailable'] }}"
+        state: "{{ is_state('sensor.omat_radio', 'playing') }}"
+        turn_on:
+          - action: script.omat_radio_start
+        turn_off:
+          - action: script.omat_radio_stop
+
+automation:
+  - alias: Omat Radio bei Bewegung
+    id: omat_radio_motion
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.wohnzimmer_bewegung
+        from: "off"
+        to: "on"
+    conditions:
+      - condition: time
+        after: "09:00:00"
+        before: "20:00:00"
+      - condition: state
+        entity_id: switch.omat_radio
+        state: "off"
+    actions:
+      - action: script.omat_radio_start
+    mode: single
+
+  # Reverse direction: a view opened on Omat triggers an HA automation.
+  - alias: Omat Fotos mit hellerem Bildschirm
+    id: omat_photos_brightness
+    triggers:
+      - trigger: state
+        entity_id: sensor.omat_app
+        to: "photos"
+    actions:
+      - action: rest_command.omat_command
+        data:
+          name: set_screen_brightness
+          arguments:
+            percent: 70
+    mode: single

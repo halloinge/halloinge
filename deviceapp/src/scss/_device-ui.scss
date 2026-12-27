@@ -1,0 +1,72 @@
+$canvas: #080a0f;
+$surface: #141922;
+$surface-raised: #1b2330;
+$surface-interactive: #253044;
+$surface-interactive-hover: #303d55;
+
+$surface-light: #fffaf4;
+$surface-light-raised: #ffffff;
+$surface-light-muted: #f0e8df;
+
+$text: #ffffff;
+$text-secondary: #cbd4df;
+$text-muted: #a9b5c5;
+$text-on-light: #202936;
+$text-secondary-on-light: #556170;
+
+$border: #43516a;
+$border-strong: #7183a0;
+$focus: #ffffff;
+$border-on-light: #baa995;
+$border-strong-on-light: #766858;
+$focus-on-light: #2867d8;
+$info: #4f96ff;
+$success: #36b978;
+$warning: #f2b84b;
+$danger: #dc5a62;
+
+$primary-fill: #2867d8;
+$primary-border: #78adff;
+$primary-hover: #2961bd;
+$confirm-fill: #18764d;
+$danger-fill: #a9303a;
+$success-text: #91e7ba;
+$danger-text: #ffabb0;
+$success-surface: #143427;
+$danger-surface: #331c23;
+
+// Patient-facing copy scales with the device's large-text preference.
+$patient-text-min: 1.25rem;
+$patient-text-reading: 1.5rem;
+
+$control-border-width: 0.25rem;
+$radius-control: 0.875rem;
+$radius-surface: 1.5rem;
+$touch-target-settings: 3rem;
+$touch-target: 5.5rem;
+$touch-target-prominent: 7rem;
+
+$space-1: 0.5rem;
+$space-2: 0.75rem;
+$space-3: 1rem;
+$space-4: 1.5rem;
+$space-5: 2rem;
+$space-6: 3rem;
+
+@mixin focus-ring($offset: 0.2rem) {
+  outline: 0.25rem solid $focus;
+  outline-offset: $offset;
+}
+
+@mixin surface {
+  border: 0.125rem solid $border;
+  border-radius: $radius-surface;
+  background: $surface;
+  color: $text;
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

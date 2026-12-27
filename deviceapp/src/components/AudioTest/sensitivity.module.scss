@@ -1,0 +1,66 @@
+@use "../../scss/device-ui" as ui;
+
+.root {
+  display: grid;
+  gap: ui.$space-3;
+  margin: 0;
+  min-width: 0;
+  padding: ui.$space-4;
+  border: 0.125rem solid ui.$border;
+  border-radius: ui.$radius-control;
+  color: ui.$text;
+  font-size: 1.1rem;
+
+  legend {
+    padding: 0 ui.$space-1;
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+  p,
+  h4 {
+    margin: 0;
+  }
+  p {
+    color: ui.$text-secondary;
+  }
+  h4 {
+    font-size: 1.2rem;
+  }
+}
+.field {
+  display: grid;
+  min-width: 0;
+  gap: ui.$space-2;
+  span {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: ui.$space-2;
+  }
+  input {
+    width: 100%;
+    min-height: 3rem;
+    accent-color: ui.$info;
+  }
+  select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 3.75rem;
+    padding: ui.$space-2;
+    font: inherit;
+    color: ui.$text;
+    background: ui.$surface-raised;
+    border: 0.125rem solid ui.$border-strong;
+    border-radius: ui.$radius-control;
+  }
+  input:focus-visible,
+  select:focus-visible {
+    @include ui.focus-ring;
+  }
+}
+.hardware {
+  display: grid;
+  gap: ui.$space-3;
+  border-top: 1px solid ui.$border;
+  padding-top: ui.$space-4;
+}

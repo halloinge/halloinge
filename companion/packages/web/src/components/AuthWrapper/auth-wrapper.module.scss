@@ -1,0 +1,124 @@
+@use "scss/meta" as *;
+
+.login {
+  display: flex;
+  flex-direction: column-reverse;
+  min-height: 100%;
+  color: var(--ink);
+  background: var(--surface);
+}
+.loginContent {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(160deg, #96ceff, #356cc2);
+  flex: 0 0 calc(clamp(10rem, 27dvh, 17rem) + var(--safe-area-inset-top));
+  > img {
+    position: absolute;
+    inset: 5% 0 auto;
+    margin: auto;
+    width: 85%;
+    height: 90%;
+    object-fit: contain;
+    transform: none;
+  }
+}
+.loginForm {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+  background: var(--surface);
+  z-index: 1;
+  padding: 1.25rem max(1.375rem, var(--safe-area-inset-right))
+    calc(2rem + var(--safe-area-inset-bottom))
+    max(1.375rem, var(--safe-area-inset-left));
+  .backLink {
+    margin: 0 0 1.125rem -0.75rem;
+  }
+}
+.loginLogo {
+  margin-bottom: 1.5rem;
+}
+.loginFormContent {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  form {
+    width: 100%;
+  }
+  > form {
+    display: grid;
+    gap: 1.25rem;
+  }
+}
+.loginWrapperTitle {
+  font-size: clamp(1.75rem, 5vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  margin-bottom: 0.85em;
+  hyphens: auto;
+}
+.loginWrapperTitleSmall {
+  font-size: clamp(1.625rem, 4vw, 2.125rem);
+}
+
+@include breakpoint-down(lg) {
+  .loginForm,
+  .loginContent {
+    width: 100% !important;
+  }
+  .loginFormContent,
+  .loginForm > .backLink {
+    max-width: 32rem;
+  }
+  .loginFormContent {
+    margin-inline: auto;
+  }
+  .loginForm > .backLink {
+    margin-left: max(-0.75rem, calc(50% - 16.75rem));
+  }
+  .rightSide:not(.hideImageMobile, .loginHideContentMobile) .loginForm {
+    margin-top: -1.375rem;
+    border-radius: 1.375rem 1.375rem 0 0;
+  }
+  .hideImageMobile,
+  .loginHideContentMobile,
+  .notRightSide {
+    .loginContent {
+      display: none;
+    }
+    .loginForm {
+      padding-top: calc(1.5rem + var(--safe-area-inset-top));
+    }
+  }
+}
+
+@include breakpoint-up(lg) {
+  .login {
+    flex-direction: row-reverse;
+  }
+  .loginForm {
+    width: 46%;
+    flex: none;
+    padding: 3rem clamp(2.5rem, 6vw, 8rem);
+  }
+  .loginContent {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    flex: 1;
+  }
+  .loginFormContent {
+    margin: auto;
+    max-width: 29rem;
+    padding-block: 2rem;
+  }
+  .notRightSide .loginForm {
+    margin-inline: auto;
+    width: min(100%, 48rem);
+  }
+}

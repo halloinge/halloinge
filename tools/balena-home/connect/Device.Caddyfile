@@ -1,0 +1,83 @@
+{
+  admin off
+  https_port 8443
+  auto_https disable_redirects
+  on_demand_tls {
+    ask http://127.0.0.1:3000/connect-allow
+  }
+  servers {
+    protocols h1 h2
+    strict_sni_host
+  }
+}
+
+(wizard) {
+  header Cache-Control no-store
+  header X-Frame-Options DENY
+  header Referrer-Policy no-referrer
+  header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+  root * /srv
+  file_server
+}
+
+# The relay forwards the unmodified browser TLS stream only to this listener.
+https://HOME_HOST {
+  bind 127.0.0.1
+  tls {
+    on_demand
+    issuer acme {
+      dir https://acme-v02.api.letsencrypt.org/directory
+      disable_http_challenge
+    }
+  }
+  handle /.well-known/omat-connect {
+    reverse_proxy unix//run/enrol/phone.sock
+  }
+  handle /local-setup/* {
+    reverse_proxy unix//run/enrol/phone.sock
+  }
+  handle /einrichten {
+    rewrite * /index.html
+    import wizard
+  }
+  @assets path /omat-setup.js /omat-setup.css
+  handle @assets {
+    import wizard
+  }
+  @private path /omat.crt /home-start /healthz
+  handle @private {
+    respond 404
+  }
+  handle {
+    # Never expose the companion's registration pages before physical approval.
+    forward_auth unix//run/enrol/phone.sock {
+      uri /local-setup/access
+    }
+    reverse_proxy unix//run/omat/companion.sock {
+      header_up -X-Registration-Code
+      header_up -X-Device-Key
+    }
+  }
+}
+
+http://127.0.0.1:3000 {
+  bind 127.0.0.1
+  handle /connect-allow {
+    @allowed query domain=HOME_HOST
+    respond @allowed 204
+    respond 403
+  }
+  handle /local-setup/* {
+    reverse_proxy unix//run/enrol/kiosk.sock
+  }
+  handle /home-start {
+    header X-Frame-Options DENY
+    header Referrer-Policy no-referrer
+    header Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+    rewrite * /
+    reverse_proxy unix//run/omat/device.sock
+  }
+  handle {
+    reverse_proxy unix//run/omat/device.sock
+  }
+}

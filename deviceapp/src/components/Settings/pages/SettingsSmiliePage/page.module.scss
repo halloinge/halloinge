@@ -1,0 +1,131 @@
+@use "../../../../scss/meta" as *;
+
+.content {
+  display: grid;
+  gap: $spacing-04;
+  min-width: 0;
+}
+
+.previewStage {
+  min-height: 23rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: #000000;
+  padding: $spacing-05;
+}
+
+.previewSmilie {
+  width: min(100%, 19rem);
+  aspect-ratio: 1;
+  height: auto;
+  display: block;
+}
+
+.previewControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-04;
+  min-width: 0;
+}
+
+.currentExpression {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: $spacing-03;
+  color: $text-body-default;
+}
+
+.currentExpression svg {
+  width: 1.5rem;
+  color: #0a84ff;
+  flex: 0 0 auto;
+}
+
+.currentExpression span {
+  display: grid;
+  gap: $spacing-01;
+  min-width: 0;
+}
+
+.currentExpression strong {
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.currentExpression small {
+  color: rgba(235, 235, 245, 0.62);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.stepControls {
+  display: flex;
+  gap: $spacing-03;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.expressionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: $spacing-03;
+}
+
+.expressionButton {
+  min-height: 8.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: $spacing-03;
+  background: rgba(30, 30, 34, 0.94);
+  color: $text-body-default;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  grid-template-rows: 5.25rem auto;
+  align-items: center;
+  justify-items: center;
+  gap: $spacing-02;
+  text-align: center;
+}
+
+.expressionButton span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+
+.expressionSmilie {
+  width: 5.25rem;
+  height: 5.25rem;
+  display: block;
+}
+
+.expressionButtonActive {
+  border-color: rgba(10, 132, 255, 0.9);
+  background: rgba(10, 132, 255, 0.18);
+}
+
+@media (max-width: 720px) {
+  .previewStage {
+    min-height: 18rem;
+  }
+
+  .previewControls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .stepControls {
+    justify-content: stretch;
+  }
+
+  .stepControls > * {
+    flex: 1 1 10rem;
+  }
+}

@@ -1,0 +1,238 @@
+.ui-form-item,
+.ui-input-group {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--ink);
+  text-align: start;
+}
+
+.ui-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ui-field-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ui-field-hint,
+.ui-field-error {
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 0.35rem;
+  overflow-wrap: anywhere;
+
+  small {
+    font-size: inherit;
+  }
+}
+
+.ui-field-error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.ui-input-group {
+  border: 0;
+  padding: 0;
+  margin: 0;
+
+  legend {
+    padding: 0;
+  }
+  .ui-field-hint {
+    margin: 0 0 0.6rem;
+  }
+}
+
+.ui-input-group-inside {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ui-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  > :first-child {
+    min-width: 0;
+    flex: 1;
+  }
+}
+
+.ui-input-addon-after {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.ui-search,
+.ui-form-item .ui-react-select__control {
+  box-sizing: border-box;
+  min-height: var(--target);
+  min-width: 0;
+  width: 100%;
+  border-radius: var(--control-radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+
+  &::placeholder {
+    color: var(--muted);
+  }
+  &:disabled {
+    background: var(--canvas);
+    color: var(--muted);
+    cursor: not-allowed;
+  }
+
+  &:focus-within,
+  &.ui-react-select__control--is-focused {
+    border-color: var(--accent);
+    outline: 3px solid var(--tint);
+    outline-offset: 0;
+    box-shadow: none;
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+}
+
+.ui-form-item {
+  .ui-react-select__menu {
+    z-index: 3;
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: var(--control-radius);
+    border: 1px solid var(--line);
+  }
+  .ui-react-select__input-container,
+  .ui-react-select__single-value {
+    color: var(--ink);
+  }
+  .ui-react-select__placeholder {
+    color: var(--muted);
+  }
+  .ui-react-select__option {
+    min-height: var(--target);
+    cursor: pointer;
+  }
+  .ui-react-select__option--is-focused {
+    background: var(--tint);
+  }
+  .ui-react-select__option--is-selected {
+    background: var(--accent);
+    color: white;
+  }
+}
+
+.ui-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: var(--target);
+  min-width: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+
+  &:has(:disabled) {
+    color: var(--muted);
+    cursor: not-allowed;
+  }
+
+  input {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: inherit;
+  }
+}
+
+.ui-slider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+
+  &[data-full-width="true"] {
+    width: 100%;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    min-height: var(--target);
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+}
+
+.ui-search {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  padding-inline-start: 0.875rem;
+  color: var(--muted);
+  background: var(--canvas);
+
+  input {
+    margin: 0;
+    padding: 0;
+    border: none;
+    min-width: 0;
+    min-height: var(--target);
+    flex: 1;
+    background: transparent;
+    font: inherit;
+    color: var(--ink);
+    &::placeholder {
+      color: var(--muted);
+    }
+    &:focus {
+      outline: none;
+    }
+  }
+}
+
+.ui-search-close {
+  border: 0;
+  padding: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--muted);
+  font-size: 1rem;
+  cursor: pointer;
+  min-width: var(--target);
+  min-height: var(--target);
+
+  &:hover {
+    color: var(--accent);
+    background: var(--tint);
+  }
+}

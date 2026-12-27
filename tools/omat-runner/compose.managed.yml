@@ -1,0 +1,47 @@
+# Shared runner and UI approvals for both self-hosted worker variants.
+services:
+  companion-api:
+    networks: [default, database, omat-backends]
+    environment:
+      OMAT_RUNNER_URL: http://omat-runner:8787
+      OMAT_RUNNER_TOKEN: ${OMAT_RUNNER_TOKEN:?Generate the runner credentials with tools/dokploy-env.sh --runner-only}
+      OMAT_RUNNER_ADMIN_TOKEN: ${OMAT_RUNNER_ADMIN_TOKEN:?Generate both runner credentials}
+      OMAT_RUNNER_BOOTSTRAP_ADMIN: ${OMAT_RUNNER_BOOTSTRAP_ADMIN:-true}
+
+  omat-runner:
+    build: ./tools/omat-runner
+    restart: unless-stopped
+    init: true
+    networks: [omat-backends]
+    labels:
+      traefik.enable: "false"
+    environment:
+      OMAT_RUNNER_HOST: 0.0.0.0
+      OMAT_RUNNER_PORT: "8787"
+      OMAT_RUNNER_TOKEN: ${OMAT_RUNNER_TOKEN:?Set the private runner token}
+      OMAT_RUNNER_ADMIN_TOKEN: ${OMAT_RUNNER_ADMIN_TOKEN:?Set a separate private runner administration token}
+      OMAT_RUNNER_APPROVALS_DIR: /var/lib/omat-runner
+      OMAT_RUNNER_IMAGES: ${OMAT_RUNNER_IMAGES:-}
+      OMAT_DOCKER_SOCKET: /run/omat/docker.sock
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 256m
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777
+    volumes:
+      - omat-approvals:/var/lib/omat-runner
+    healthcheck:
+      test: ["CMD", "node", "health.mjs"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 10s
+
+networks:
+  omat-backends:
+    internal: true
+
+volumes:
+  omat-approvals:

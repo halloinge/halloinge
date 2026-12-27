@@ -1,0 +1,13 @@
+.deleteValidation {
+  margin-top: 1.5em;
+}
+
+.deleteModal {
+  :global(.ui-modal) {
+    // max-width: 11em !important;
+  }
+  :global(.ui-modal-content) {
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+}

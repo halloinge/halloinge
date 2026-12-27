@@ -1,0 +1,10 @@
+.pageWithKeyboard {
+  padding-bottom: clamp(17rem, 34vh, 22rem);
+}
+
+.textArea {
+  min-height: clamp(22rem, 62vh, 44rem);
+  resize: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  white-space: pre-wrap;
+}

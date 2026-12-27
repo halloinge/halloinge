@@ -1,0 +1,75 @@
+@use "../../scss/device-ui" as ui;
+
+.state {
+  @include ui.surface;
+  width: min(100%, 48rem);
+  min-height: 20rem;
+  margin: auto;
+  padding: ui.$space-6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: ui.$space-3;
+  text-align: center;
+}
+
+.state h1,
+.state h2,
+.state p {
+  margin: 0;
+}
+
+.icon {
+  width: 5.5rem;
+  height: 5.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(79, 150, 255, 0.14);
+  color: #8dbbff;
+  font-size: 3rem;
+}
+
+.description {
+  max-width: 42rem;
+  color: ui.$text-secondary;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  line-height: 1.45;
+}
+
+.action {
+  min-width: min(100%, 20rem);
+  margin-top: ui.$space-2;
+}
+
+.action > * {
+  width: 100%;
+}
+
+.success .icon {
+  background: rgba(54, 185, 120, 0.16);
+  color: #7ce0ad;
+}
+
+.error .icon,
+.offline .icon {
+  background: rgba(220, 90, 98, 0.16);
+  color: #f39aa0;
+}
+
+.compact {
+  width: 100%;
+  min-height: 10rem;
+  padding: ui.$space-3;
+  gap: ui.$space-1;
+  overflow-wrap: anywhere;
+
+  .icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1.5rem;
+  }
+
+  .description { font-size: 1rem; }
+}

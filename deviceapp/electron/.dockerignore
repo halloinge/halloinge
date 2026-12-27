@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+.npmrc
+node_modules
+npm-debug.log
+release
+*.test.cjs
+**/*.test.py
+**/__pycache__
+test-results

@@ -1,0 +1,194 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: color 0.35s ease;
+}
+
+.orb {
+  position: relative;
+  width: 13rem;
+  height: 13rem;
+  display: grid;
+  place-items: center;
+}
+
+.orb::before {
+  content: "";
+  position: absolute;
+  inset: 2.55rem;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  transform: scale(0.72);
+}
+
+.centerDot {
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  transform: scale(1);
+}
+
+.dots {
+  position: absolute;
+  display: flex;
+  gap: 0.74rem;
+  opacity: 0;
+}
+
+.dots span {
+  width: 0.86rem;
+  height: 0.86rem;
+  border-radius: 50%;
+  background: currentColor;
+  animation: chatWaitingDot 1.35s ease-in-out infinite;
+}
+
+.dots span:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.dots span:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+.checkMark {
+  position: absolute;
+  width: 3.95rem;
+  height: 2rem;
+  border-left: 0.48rem solid currentColor;
+  border-bottom: 0.48rem solid currentColor;
+  opacity: 0;
+  transform: rotate(-45deg) translate(0.12rem, -0.25rem) scale(0.9);
+}
+
+.ready {
+  .orb {
+    opacity: 0.74;
+  }
+
+  .centerDot {
+    opacity: 0.86;
+  }
+}
+
+.talking {
+  color: #67d5ff;
+
+  .orb {
+    animation: chatSpeakingFrame 2.2s ease-in-out infinite;
+  }
+
+  .orb::before {
+    opacity: 0.92;
+    animation: chatSpeakingOrb 1.55s ease-in-out infinite;
+  }
+}
+
+.listening,
+.waiting {
+  .orb {
+    opacity: 0.9;
+  }
+
+  .centerDot {
+    opacity: 0.92;
+    width: 4.8rem;
+    height: 4.8rem;
+    animation: chatListenDot 1.65s ease-in-out infinite;
+  }
+}
+
+.userSpeaking {
+  .centerDot {
+    animation: chatUserSpeechDot 1.05s ease-in-out infinite;
+  }
+}
+
+.done {
+  .orb {
+    opacity: 0.9;
+  }
+
+  .checkMark {
+    opacity: 1;
+    transform: rotate(-45deg) translate(0.12rem, -0.25rem) scale(1);
+  }
+}
+
+@keyframes chatSpeakingFrame {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.035);
+    opacity: 1;
+  }
+}
+
+@keyframes chatSpeakingOrb {
+  0%,
+  100% {
+    border-radius: 50%;
+    transform: scale(0.78);
+  }
+  45% {
+    border-radius: 42% 58% 50% 50%;
+    transform: scale(1.08);
+  }
+  72% {
+    border-radius: 56% 44% 48% 52%;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes chatListenDot {
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: scale(0.8);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes chatUserSpeechDot {
+  0%,
+  100% {
+    transform: scale(0.86);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+@keyframes chatWaitingDot {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.84);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb,
+  .orb::before,
+  .centerDot,
+  .dots span {
+    animation: none;
+  }
+}

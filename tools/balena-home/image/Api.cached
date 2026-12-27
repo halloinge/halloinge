@@ -1,0 +1,18 @@
+# Optional for machines with limited Docker storage. Reuse an existing local
+# amd64 production dependency layer only after checking both workspace manifests.
+ARG RUNTIME
+FROM ${RUNTIME}
+WORKDIR /app
+COPY packages/api/package.json /tmp/expected-api.json
+COPY packages/helpers/package.json /tmp/expected-helpers.json
+RUN node -e "const fs=require('node:fs'); for (const p of ['api','helpers']) if (!fs.readFileSync('packages/'+p+'/package.json').equals(fs.readFileSync('/tmp/expected-'+p+'.json'))) throw Error('Dependency mismatch')"
+COPY packages/api/tsconfig.json ./packages/api/
+COPY packages/api/src ./packages/api/src
+COPY packages/api/scripts/*.mjs ./packages/api/scripts/
+COPY packages/helpers/src ./packages/helpers/src
+COPY packages/helpers/rollup.config.mjs packages/helpers/tsconfig.json ./packages/helpers/
+RUN npm --prefix packages/helpers run build
+WORKDIR /app/packages/api
+COPY home-start.mjs local-setup.mjs ./
+ENV TS_NODE_SKIP_IGNORE=true TS_NODE_TRANSPILE_ONLY=1
+CMD ["node", "--loader", "ts-node/esm", "--experimental-specifier-resolution=node", "home-start.mjs"]

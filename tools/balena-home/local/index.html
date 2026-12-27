@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Omat Lokal einrichten</title>
+  <link rel="stylesheet" href="/omat-setup.css">
+  <script defer src="/omat-setup.js"></script>
+</head>
+<body>
+<main>
+  <header><span class="brand"><span class="mark" aria-hidden="true"></span> Omat Lokal</span><span id="step"></span></header>
+  <section id="boot">
+    <h1>Willkommen bei Omat</h1>
+    <p>Wir bereiten dein Gerät vor. Das kann beim ersten Start etwas dauern.</p>
+    <progress aria-label="Omat startet"></progress>
+  </section>
+  <section id="compare" hidden>
+    <h1>Ist die Zahl gleich?</h1>
+    <output id="number"></output>
+    <p>Vergleiche die Zahl auf beiden Bildschirmen. Bestätige nur, wenn beide übereinstimmen.</p>
+    <p id="phoneWait">Tippe auf dem Omat auf „Ja, Handy verbinden“.</p>
+  </section>
+  <section id="account" hidden>
+    <h1>Dein Konto</h1>
+    <p id="accountHint">Mit diesen Angaben kannst du dich später wieder anmelden.</p>
+    <form id="owner">
+      <label>Dein Name<input name="name" autocomplete="name" maxlength="80" required></label>
+      <label>Deine E-Mail-Adresse<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <label>Passwort mit mindestens 12 Zeichen<input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+      <div class="row"><button type="button" class="secondary cancel">Abbrechen</button><button id="next">Weiter</button></div>
+    </form>
+  </section>
+  <section id="person" hidden>
+    <h1>Wer nutzt Omat?</h1>
+    <p>Die Person bekommt ihr eigenes Profil auf diesem Gerät.</p>
+    <form id="profile">
+      <label>Vorname<input name="firstName" required maxlength="60" autocomplete="off"></label>
+      <label>Nachname<input name="lastName" required maxlength="60" autocomplete="off"></label>
+      <div class="row"><button type="button" class="secondary" id="edit">Zurück</button><button>Einrichtung abschließen</button></div>
+    </form>
+  </section>
+  <section id="saving" hidden>
+    <h1>Omat verbindet das Profil …</h1><p>Bitte lasse dieses Fenster geöffnet.</p>
+  </section>
+  <section id="success" hidden>
+    <h1>Alles ist bereit</h1><p>Das Profil ist mit diesem Gerät verbunden.</p><button id="open">Omat öffnen</button>
+  </section>
+  <section id="expired" hidden>
+    <h1>Verbindung beendet</h1><p>Bitte zeige am Gerät einen neuen QR-Code an. Wenn du bereits ein Konto hast, kannst du dich anmelden.</p>
+    <button id="login">Zur Anmeldung</button>
+  </section>
+  <p id="notice" role="alert" hidden></p>
+</main>
+</body>
+</html>

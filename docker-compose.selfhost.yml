@@ -1,0 +1,7 @@
+# Explicit opt-in for dedicated hosts. The nested Docker daemon is privileged.
+# See docs/dokploy.md. Use the existing full stack unchanged for hosted runners.
+include:
+  - path:
+      - ./docker-compose.dokploy.full.yml
+      - ./tools/omat-runner/compose.managed.yml
+      - ./tools/omat-runner/compose.selfhost.yml

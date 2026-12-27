@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<color_scheme name="Omat Tablet" format="2.1">
+  <window type="key-popup"><color element="border" rgb="#55565c" opacity="1.0"/></window>
+  <layer><color element="background" rgb="#202124" opacity="1.0"/></layer>
+  <layer><color element="background" rgb="#202124" opacity="1.0"/></layer>
+  <layer><color element="background" rgb="#202124" opacity="1.0"/></layer>
+  <key_group>
+    <color element="fill" rgb="#48494f"/>
+    <color element="stroke" rgb="#505158"/>
+    <color element="label" rgb="#f5f5f7"/>
+    <color element="fill" pressed="true" rgb="#73747c"/>
+    <key_group>
+      <color element="fill" rgb="#34353b"/>
+      <color element="fill" active="true" rgb="#62636a"/>
+      <color element="fill" locked="true" rgb="#62636a"/>
+      <color element="fill" pressed="true" rgb="#5a5b64"/>
+      LFSH, RTSH, BKSP, omat-action, LEFT, RGHT, UP, DOWN, TAB, hide, layer
+    </key_group>
+  </key_group>
+</color_scheme>

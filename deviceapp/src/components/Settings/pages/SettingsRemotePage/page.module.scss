@@ -1,0 +1,14 @@
+@use "../../../../scss/meta" as *;
+
+.description {
+  max-width: 46rem;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  line-height: 1.45;
+  p { margin: $spacing-04 0; }
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-04;
+}

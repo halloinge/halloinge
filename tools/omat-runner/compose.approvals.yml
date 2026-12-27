@@ -1,0 +1,15 @@
+# Optional third file after docker-compose.dokploy.full.yml and compose.yml.
+services:
+  companion-api:
+    environment:
+      OMAT_RUNNER_ADMIN_TOKEN: ${OMAT_RUNNER_ADMIN_TOKEN:?Set a separate private runner administration token}
+  omat-runner:
+    environment:
+      OMAT_RUNNER_ADMIN_TOKEN: ${OMAT_RUNNER_ADMIN_TOKEN:?Set a separate private runner administration token}
+      OMAT_RUNNER_APPROVALS_DIR: /var/lib/omat-runner
+    volumes:
+      - type: bind
+        source: ${OMAT_RUNNER_APPROVALS_DIR:?Set the absolute path of a private runner-owned directory}
+        target: /var/lib/omat-runner
+        bind:
+          create_host_path: false

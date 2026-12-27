@@ -1,0 +1,60 @@
+.whatsappApp {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #0b141a;
+  color: #f7f9fa;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex: 0 0 auto;
+  padding: 0.75rem clamp(1rem, 2.5vw, 2rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: #111b21;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 1rem;
+}
+
+.brandIcon {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #31df73, #128c4a);
+  color: #06150b;
+}
+
+.brandIcon {
+  width: 4.25rem;
+  height: 4.25rem;
+  flex: 0 0 auto;
+  font-size: 2rem;
+}
+
+.brandTitle {
+  min-width: 0;
+  overflow: hidden;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.webContentsHost {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at center, rgba(37, 211, 102, 0.08), transparent 30rem),
+    #0b141a;
+}

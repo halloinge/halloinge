@@ -1,0 +1,76 @@
+@use "sass:meta";
+
+.picker {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-3);
+  grid-template-columns: minmax(0, 1fr);
+
+  :global {
+    @include meta.load-css("react-datepicker/dist/react-datepicker.css");
+
+    .react-datepicker {
+      width: 100%;
+      background: var(--surface);
+      color: var(--ink);
+      border: none;
+      font: inherit;
+    }
+
+    .react-datepicker__month-container,
+    .react-datepicker__time-container,
+    .react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box {
+      width: 100%;
+      float: none;
+      border: 0;
+    }
+
+    .react-datepicker__header,
+    .react-datepicker__time-container .react-datepicker__time {
+      background: var(--surface);
+      border: none;
+    }
+
+    .react-datepicker__header--time--only { display: none; }
+    .react-datepicker__month { margin: 0; }
+
+    .react-datepicker__week,
+    .react-datepicker__day-names {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+
+    .react-datepicker__day-name,
+    .react-datepicker__day {
+      width: 100%;
+      margin: 0;
+      line-height: var(--target);
+      color: var(--ink);
+    }
+
+    .react-datepicker__day-name,
+    .react-datepicker__day--outside-month { color: var(--muted); }
+
+    .react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box ul.react-datepicker__time-list {
+      height: 35vh;
+      li.react-datepicker__time-list-item {
+        min-height: var(--target);
+        align-content: center;
+        &:hover { background: var(--tint); }
+        &--selected, &--selected:hover { background: var(--action); color: white; }
+      }
+    }
+
+    .react-datepicker__day--keyboard-selected,
+    .react-datepicker__day:not([aria-disabled=true]):hover { background: var(--tint); }
+
+    .react-datepicker__day[aria-selected=true],
+    .react-datepicker__day[aria-selected=true]:hover { color: white; background: var(--action); }
+  }
+}
+
+.header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 5.75rem auto;
+  gap: var(--space-1);
+}

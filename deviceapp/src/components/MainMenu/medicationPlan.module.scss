@@ -1,0 +1,140 @@
+@use "../../scss/device-ui" as ui;
+
+.plan {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: ui.$canvas;
+  color: ui.$text;
+}
+
+.schedule {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 clamp(1.5rem, 3vw, 3rem) 1.5rem;
+}
+
+.scheduleHeading {
+  min-height: 9.5rem;
+  padding: 1.25rem 14rem;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  flex: 0 0 auto;
+}
+
+.scheduleHeading h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 3.5vw, 4rem);
+  line-height: 1.15;
+}
+
+.medicationList {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.medicationRow {
+  flex: 1 0 auto;
+  min-height: clamp(9rem, 17vh, 12rem);
+  display: grid;
+  grid-template-columns: 0.75rem max-content minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2.5rem);
+  padding: 1rem 0;
+  border-top: 2px solid ui.$border;
+}
+
+.medicationRowCurrent {
+  background: rgba(58, 132, 255, 0.12);
+}
+
+.colorBar {
+  width: 0.75rem;
+  height: 75%;
+  min-height: 5rem;
+  border-radius: 0.5rem;
+  background: var(--medication-color);
+}
+
+.intakeTime {
+  font-size: clamp(3rem, 4.5vw, 5rem);
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.medicationCopy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.medicationCopy strong {
+  display: block;
+  font-size: clamp(2.25rem, 3vw, 3.5rem);
+  line-height: 1.2;
+}
+
+.medicationCopy small {
+  display: block;
+  margin-top: 0.6rem;
+  color: ui.$text-secondary;
+  font-size: clamp(1.75rem, 2vw, 2.25rem);
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.intakeStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  border-radius: ui.$radius-control;
+  background: ui.$surface;
+  color: ui.$text-secondary;
+  font-size: clamp(1.75rem, 2vw, 2.25rem);
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.intakeStatusTaken {
+  background: rgba(0, 169, 110, 0.16);
+  color: #5de0ad;
+}
+
+.emptyPlan {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.emptyPlan > svg { font-size: 5rem; color: #8dbbff; }
+.emptyPlan h3 { margin: 0; font-size: clamp(2rem, 3vw, 3rem); }
+
+@media (max-width: 1050px) {
+  .scheduleHeading { padding-inline: 13rem; }
+  .medicationRow { grid-template-columns: 0.75rem max-content minmax(0, 1fr); }
+  .colorBar { grid-row: span 2; }
+  .intakeStatus { grid-column: 3; justify-self: start; }
+}
+
+@media (max-width: 700px) {
+  .scheduleHeading { padding: 9rem 0 1.5rem; }
+  .intakeTime { grid-column: 2; }
+  .medicationCopy { grid-column: 2 / -1; }
+  .intakeStatus { grid-column: 2 / -1; }
+  .colorBar { grid-row: span 3; }
+}

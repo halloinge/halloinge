@@ -1,0 +1,18 @@
+{
+  "name": "omat-apps-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lokaler MCP-Server für die Entwicklung von Omat-Apps",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  }
+}

@@ -1,0 +1,204 @@
+@use "../../scss/device-ui" as ui;
+
+.toolbar {
+  min-height: 8.75rem;
+  padding: 1.25rem 1rem 0 16rem;
+  flex: 0 0 auto;
+}
+.toolbar > div {
+  flex-wrap: nowrap;
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-height: 0;
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+.content > p {
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  line-height: 1.4;
+  padding-inline: 1.5rem;
+  margin: 0;
+  text-align: center;
+}
+.intro {
+  margin: auto;
+  width: min(100%, 72rem);
+  padding: 9rem 2rem 2rem;
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.5rem, 3vh, 2.5rem);
+  text-align: center;
+}
+.introInstruction {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.3;
+}
+.introNote {
+  margin: 0;
+  color: #c6cfde;
+  font-size: clamp(1.75rem, 2vw, 2.25rem);
+  line-height: 1.4;
+}
+.preview,
+.readingArea {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.preview[hidden] {
+  display: none;
+}
+.cameraFrame {
+  position: relative;
+  height: 100%;
+  max-width: 100%;
+}
+.cameraFrame video {
+  display: block;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+.guide {
+  position: absolute;
+  height: 90%;
+  aspect-ratio: 1 / 1.41421356;
+  max-width: 90%;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 0.25rem solid white;
+  box-shadow: 0 0 0 100vmax #0008;
+  pointer-events: none;
+}
+.readingArea {
+  position: relative;
+  padding: 0.5rem 1.5rem;
+}
+.text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.45rem, 3.7vh, 2.7rem);
+  line-height: 1.5;
+  width: 100%;
+  max-width: 58ch;
+  margin: auto;
+}
+.largeText {
+  font-size: clamp(1.75rem, 4.7vh, 3.2rem);
+}
+.imageViewport {
+  position: absolute;
+  inset: 0.5rem 1.5rem;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.imageViewport[data-enlarged] {
+  bottom: 6rem;
+}
+
+.panControls {
+  position: absolute;
+  inset: auto 1.5rem 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+
+  > button {
+    min-height: 5rem;
+    padding: 0.5rem;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+  }
+}
+
+.imageViewport img {
+  position: absolute;
+  inset: 0;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: center center;
+  pointer-events: none;
+  user-select: none;
+}
+@media (max-height: 700px) {
+  .content {
+    gap: 0.4rem;
+  }
+  .intro p {
+    margin: 0.6rem 0;
+  }
+}
+
+.largestText {
+  font-size: clamp(2rem, 5.7vh, 3.8rem);
+}
+
+.captureActions {
+  flex: 0 0 auto;
+  padding: 0.5rem 1.5rem 0;
+  box-sizing: border-box;
+}
+.captureActions > * {
+  flex: 1 1 14rem;
+}
+
+.imageViewport { touch-action: none; cursor: grab; }
+.imageViewport:active { cursor: grabbing; }
+.imageViewport:focus-visible { outline: 4px solid #8dbbff; outline-offset: -4px; }
+.toolbar > div > * { flex-grow: 1; }
+.noTextNotice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: 0 1.5rem;
+  padding: 1.25rem;
+  border: 4px solid #8dbbff;
+  border-radius: 1rem;
+  flex: 0 0 auto;
+}
+.noTextNotice strong { font-size: clamp(1.6rem, 3vw, 2.5rem); }
+.noTextNotice p { font-size: clamp(1.5rem, 2.5vw, 2.25rem); margin: 0.5rem 0 0; }
+
+.toolbar[data-letter] > div {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  font-size: clamp(.55rem, .85vw, .78rem);
+
+  > button {
+    padding-inline: .35rem;
+    overflow-wrap: anywhere;
+    line-height: 1.15;
+  }
+}
+.paragraph {
+  display: block;
+  width: 100%;
+  text-align: left;
+  white-space: pre-wrap;
+  line-height: inherit;
+  font-size: inherit;
+  color: inherit;
+  overflow-wrap: anywhere;
+
+  &:disabled {
+    opacity: 1;
+    cursor: text;
+  }
+
+  mark {
+    background: ui.$warning;
+    color: ui.$text-on-light;
+  }
+}

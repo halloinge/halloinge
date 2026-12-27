@@ -1,0 +1,20 @@
+.companion-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1.25rem;
+  overflow: auto;
+  padding: 1.5rem;
+  background: var(--canvas);
+  color: var(--muted);
+  text-align: center;
+
+  strong {
+    color: var(--ink);
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+}

@@ -1,0 +1,13 @@
+.returnButton {
+  position: absolute;
+  z-index: 4;
+  top: 1.25rem;
+  left: 1.25rem;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.inlineReturnButton {
+  position: static;
+  flex: 0 0 auto;
+}

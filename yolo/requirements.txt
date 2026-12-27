@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+ultralytics
+numpy
+opencv-python
+python-dotenv
+python-multipart
+mediapipe==0.10.18

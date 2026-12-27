@@ -1,0 +1,168 @@
+.slideStart {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  max-width: calc(100% - 15rem);
+  min-height: 4.5rem;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.page {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: clamp(7.5rem, 11vw, 9rem) clamp(1rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(56, 132, 210, 0.24), transparent 34%),
+    linear-gradient(145deg, #101722, #080a0f 62%);
+  color: #f6f8fc;
+}
+
+.pageWithNavigation {
+  padding-bottom: 0.75rem;
+}
+
+.overview,
+.detail {
+  width: min(100%, 100rem);
+  height: 100%;
+  min-height: 0;
+  margin: 0 auto;
+}
+
+.overview {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.warning { align-self: flex-start; font-size: 1.4rem; }
+
+.articleGrid {
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.articleCard {
+  height: 100%;
+  min-height: 0;
+  grid-template-rows: minmax(6rem, 1fr) auto;
+  > :first-child { min-height: 0; }
+  > :nth-child(2) {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: clamp(1rem, 1.7vw, 2rem);
+    > strong {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 4;
+      flex-shrink: 0;
+      font-size: clamp(1.75rem, 2.5vw, 3rem);
+      line-height: 1.2;
+    }
+    > span { font-size: clamp(1.25rem, 1.5vw, 1.65rem); }
+  }
+}
+
+.sourceBanner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--news-source-color);
+  color: #fff;
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  svg { font-size: 2em; }
+  strong { overflow-wrap: anywhere; }
+}
+
+.detail {
+  max-width: 82rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.detailHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.5rem;
+  color: #c8d5e6;
+  font-size: clamp(1.5rem, 2vw, 2rem);
+
+  p { margin: 0; font: inherit; font-weight: 800; }
+}
+
+.detailContent {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem 1.5rem 1rem 0.5rem;
+  scrollbar-width: auto;
+  scrollbar-color: #8dbbff #101722;
+
+  &:focus-visible { outline: 3px solid #8dbbff; outline-offset: 3px; }
+
+  h1 { margin: 0; font-size: clamp(2.5rem, 3.5vw, 4rem); line-height: 1.18; overflow-wrap: anywhere; }
+
+  > div > p {
+    max-width: 52ch;
+    margin: 1.5rem 0 0;
+    color: #f6f8fc;
+    font-size: clamp(2rem, 2.6vw, 3rem);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+}
+
+.detailImage {
+  margin: 2rem 0;
+  width: 100%;
+  img { display: block; width: 100%; max-height: 28rem; object-fit: contain; }
+}
+
+.detailFooter {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 2px solid rgba(166, 181, 203, 0.36);
+  color: #c8d5e6;
+  font-size: clamp(1.4rem, 1.8vw, 1.8rem);
+  line-height: 1.5;
+}
+
+@media (max-height: 800px) and (orientation: landscape) {
+  .page { padding-top: 8.5rem; padding-bottom: 0.75rem; }
+  .pageWithNavigation { padding-bottom: 0.75rem; }
+  .articleCard {
+    grid-template-rows: minmax(4rem, 1fr) auto;
+    > :nth-child(2) { gap: 0.4rem; padding: 0.75rem 1rem; }
+    > :nth-child(2) > strong { font-size: clamp(1.75rem, 2.35vw, 2.5rem); -webkit-line-clamp: 4; }
+  }
+}
+
+@media (orientation: portrait) {
+  .articleGrid { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)); }
+  .articleCard { grid-template-columns: 28% minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  .articleCard > :nth-child(2) > strong { font-size: clamp(1.5rem, 3.5vw, 2.4rem); -webkit-line-clamp: 3; }
+}
+
+.detailContainer { height: 100%; min-height: 0; }
+.originalAction { margin-top: 1.5rem; }
+.originalAction p { font-size: 1.4rem; }
+.website { display: flex; flex-direction: column; height: 100%; min-height: 0; gap: 0.75rem; }
+.websiteStatus { margin: 0; font-size: clamp(1.25rem, 1.8vw, 1.75rem); }
+.websiteHost { flex: 1; min-height: 0; }

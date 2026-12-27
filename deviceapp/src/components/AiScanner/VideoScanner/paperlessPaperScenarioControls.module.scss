@@ -1,0 +1,76 @@
+.section {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.buttonInner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.buttonNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  margin-left: -0.8em;
+  border-right: 1px solid rgba(255, 255, 255, 0.421);
+  font-weight: 700;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.buttonLabel {
+  display: inline-block;
+  font-weight: 600;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.buttonIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.9;
+  flex: 0 0 auto;
+}
+
+.isSpinning {
+  animation: rotate 1s linear infinite;
+}
+
+.statusList {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.statusMessage {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.isError {
+  color: #b42318;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}

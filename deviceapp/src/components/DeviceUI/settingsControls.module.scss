@@ -1,0 +1,95 @@
+@use "../../scss/device-ui" as ui;
+
+.field {
+  display: grid;
+  min-width: 0;
+  gap: ui.$space-1;
+
+  label {
+    font-weight: 700;
+  }
+  small {
+    font-size: 1rem;
+    color: ui.$text-secondary;
+  }
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  flex-direction: row;
+  gap: ui.$space-2;
+  min-height: ui.$touch-target-settings;
+  cursor: pointer;
+
+  &:has(:disabled) {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+}
+
+.loading,
+.callout {
+  display: inline-flex;
+  align-items: center;
+  gap: ui.$space-2;
+  line-height: 1.5;
+  svg {
+    flex: none;
+  }
+}
+
+.callout {
+  width: 100%;
+  padding: ui.$space-3;
+  background: ui.$surface-raised;
+  border-inline-start: 4px solid ui.$info;
+  border-radius: ui.$radius-control;
+  svg {
+    color: ui.$info;
+  }
+}
+
+.warning {
+  border-color: ui.$warning;
+  svg {
+    color: ui.$warning;
+  }
+}
+
+.modal {
+  @include ui.surface;
+  width: min(57.5rem, 95vw);
+  max-height: 92dvh;
+  padding: 0;
+
+  &[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  &::backdrop {
+    background: rgb(0 0 0 / 70%);
+  }
+  > * {
+    padding: ui.$space-4;
+  }
+  > div {
+    overflow: auto;
+  }
+  header,
+  footer {
+    display: flex;
+    align-items: center;
+    gap: ui.$space-3;
+    flex-wrap: wrap;
+  }
+  header {
+    justify-content: space-between;
+    border-bottom: 1px solid ui.$border;
+  }
+  footer {
+    justify-content: flex-end;
+    border-top: 1px solid ui.$border;
+  }
+}

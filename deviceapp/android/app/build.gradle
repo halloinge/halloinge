@@ -1,0 +1,89 @@
+plugins {
+    id "com.android.application"
+}
+
+def appUrl = providers.gradleProperty("appUrl").getOrElse("https://omat.wirewire.de/")
+if (!appUrl.startsWith("https://")) {
+    throw new GradleException("appUrl must use HTTPS")
+}
+
+def javaString = { String value ->
+    value.replace("\\", "\\\\").replace('"', '\\"')
+}
+
+def signingValues = [
+    file: System.getenv("ANDROID_KEYSTORE_FILE"),
+    storePassword: System.getenv("ANDROID_KEYSTORE_PASSWORD"),
+    keyAlias: System.getenv("ANDROID_KEY_ALIAS"),
+    keyPassword: System.getenv("ANDROID_KEY_PASSWORD"),
+]
+def configuredSigningValues = signingValues.values().count { it }
+if (configuredSigningValues > 0 && configuredSigningValues < signingValues.size()) {
+    throw new GradleException("Android release signing requires all four ANDROID_KEYSTORE_* / ANDROID_KEY_* values")
+}
+def releaseSigningConfigured = configuredSigningValues == signingValues.size()
+
+android {
+    namespace "de.avatarmediki.device"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "de.avatarmediki.device"
+        minSdk 26
+        targetSdk 35
+        versionCode providers.gradleProperty("avatarmedikiVersionCode").get().toInteger()
+        versionName providers.gradleProperty("avatarmedikiVersionName").get()
+        buildConfigField "String", "APP_URL", "\"${javaString(appUrl)}\""
+    }
+
+    signingConfigs {
+        if (releaseSigningConfigured) {
+            release {
+                storeFile file(signingValues.file)
+                storePassword signingValues.storePassword
+                keyAlias signingValues.keyAlias
+                keyPassword signingValues.keyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix ".debug"
+            versionNameSuffix "-debug"
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+            if (releaseSigningConfigured) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError true
+        checkReleaseBuilds true
+    }
+}
+
+def generatedIconDirectory = layout.buildDirectory.dir("generated/res/launcherIcon")
+def generateLauncherIcon = tasks.register("generateLauncherIcon", Copy) {
+    from("../../public/icon-512.png")
+    into(generatedIconDirectory.map { it.dir("mipmap-xxxhdpi") })
+    rename { "ic_launcher.png" }
+}
+
+android.sourceSets.main.res.srcDir(generatedIconDirectory)
+tasks.named("preBuild").configure {
+    dependsOn(generateLauncherIcon)
+}

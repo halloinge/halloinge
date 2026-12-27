@@ -1,0 +1,39 @@
+.editor, .editor fieldset, .preview {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+}
+.editor fieldset {
+  padding: 1rem;
+  border: 1px solid currentColor;
+  border-radius: .75rem;
+
+  img { max-width: 100%; max-height: 12rem; }
+}
+.preview article, .print article {
+  color: #172534;
+  background: white;
+  padding: 1.5rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  font-size: 1.4rem;
+
+  small { display: block; border-bottom: .15em solid; }
+  img { width: 100%; max-height: 20rem; object-fit: contain; }
+  h3 { font-size: 1.5em; margin: .5em 0; color: inherit; }
+}
+.print { display: none; }
+
+@media print {
+  :global(body):has(> .print) > :not(.print) { display: none !important; }
+  :global(body):has(> .print), :global(html):has(.print) { height: auto; overflow: visible; }
+  .print { display: block; }
+  .print article {
+    padding: 0;
+    font-size: 22pt;
+    color: black;
+
+    img { max-height: 95mm; }
+    & + article { break-before: page; }
+  }
+}

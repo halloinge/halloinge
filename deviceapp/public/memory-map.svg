@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" width="800" height="640">
+  <rect width="800" height="640" fill="#c6e1ec"/>
+  <path fill="#dfe6d8" d="M0 212L184 139L278 156L420 270L635 110L800 95V640H0Z"/>
+  <path fill="#fdf9dd" stroke="#647f6a" stroke-width="4" stroke-linejoin="round" d="M266 25L343 38L360 76L384 88L381 109L445 69L495 72L545 105L590 108L581 139L610 173L594 196L625 232L622 265L695 302L671 333L610 326L580 354L512 368L494 386L544 435L571 451L633 475L608 501L555 525L579 565L528 558L492 576L447 561L417 592L390 570L335 568L294 552L237 563L249 518L294 473L239 469L212 437L163 403L178 361L140 327L171 288L201 265L202 232L248 211L220 170L234 134L272 143L299 128L347 147L334 113L292 90Z"/>
+  <path fill="none" stroke="#7ab3cd" stroke-width="5" d="M325 552Q216 575 291 462T237 365L168 294M617 321L537 289L455 242L426 181L308 107M285 555Q311 495 403 516L502 480L580 497L631 481"/>
+  <g font-family="sans-serif" font-weight="600" font-size="21" fill="#1e3a45">
+    <circle cx="399" cy="129" r="5"/><text x="411" y="136" text-anchor="start">Hamburg</text>
+    <circle cx="328" cy="164" r="5"/><text x="316" y="171" text-anchor="end">Bremen</text>
+    <circle cx="528" cy="87" r="5"/><text x="540" y="94" text-anchor="start">Rostock</text>
+    <circle cx="384" cy="217" r="5"/><text x="372" y="224" text-anchor="end">Hannover</text>
+    <circle cx="604" cy="206" r="5"/><text x="616" y="213" text-anchor="start">Berlin</text>
+    <circle cx="542" cy="294" r="5"/><text x="530" y="301" text-anchor="end">Leipzig</text>
+    <circle cx="624" cy="316" r="5"/><text x="636" y="323" text-anchor="start">Dresden</text>
+    <circle cx="218" cy="325" r="5"/><text x="206" y="332" text-anchor="end">Köln</text>
+    <circle cx="248" cy="282" r="5"/><text x="260" y="289" text-anchor="start">Dortmund</text>
+    <circle cx="321" cy="387" r="5"/><text x="309" y="394" text-anchor="end">Frankfurt</text>
+    <circle cx="465" cy="436" r="5"/><text x="477" y="443" text-anchor="start">Nürnberg</text>
+    <circle cx="351" cy="486" r="5"/><text x="339" y="493" text-anchor="end">Stuttgart</text>
+    <circle cx="495" cy="534" r="5"/><text x="507" y="541" text-anchor="start">München</text>
+    <circle cx="271" cy="545" r="5"/><text x="259" y="552" text-anchor="end">Freiburg</text>
+  </g>
+  <text x="400" y="623" font-family="sans-serif" text-anchor="middle" fill="#1e3a45" font-size="20">Deutschland · vereinfachte Karte</text>
+</svg>

@@ -1,0 +1,39 @@
+# Optional overlay. Use with docker-compose.dokploy.full.yml from the repository root.
+services:
+  companion-api:
+    environment:
+      OMAT_RUNNER_URL: http://omat-runner:8787
+      OMAT_RUNNER_TOKEN: ${OMAT_RUNNER_TOKEN:?Set a dedicated private runner token}
+      # Only compose.approvals.yml enables management for this local runner.
+      OMAT_RUNNER_ADMIN_TOKEN: ""
+    networks: [default, database, omat-backends]
+  omat-runner:
+    build: ./tools/omat-runner
+    restart: unless-stopped
+    init: true
+    user: "${OMAT_RUNNER_UID:?Set dedicated socket owner UID}:${OMAT_RUNNER_GID:?Set dedicated socket owner GID}"
+    environment:
+      OMAT_RUNNER_HOST: 0.0.0.0
+      OMAT_RUNNER_PORT: "8787"
+      OMAT_RUNNER_TOKEN: ${OMAT_RUNNER_TOKEN:?Set a dedicated private runner token}
+      # Required by the runner unless compose.approvals.yml enables UI management.
+      OMAT_RUNNER_IMAGES: ${OMAT_RUNNER_IMAGES:-}
+      OMAT_DOCKER_SOCKET: /run/omat-docker.sock
+    networks: [omat-backends]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 256m
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777
+    volumes:
+      - type: bind
+        source: ${OMAT_DOCKER_SOCKET:?Set a separate dedicated worker Docker Unix socket}
+        target: /run/omat-docker.sock
+        read_only: true
+        bind:
+          create_host_path: false
+networks:
+  omat-backends:
+    internal: true
