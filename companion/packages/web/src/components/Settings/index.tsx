@@ -13,6 +13,7 @@ import Dashboard from "components/Dashboard";
 const SettingsApps = React.lazy(() => import("components/SettingsApps"));
 const SettingsDevices = React.lazy(() => import("components/SettingsDevices"));
 const SettingsUsers = React.lazy(() => import("components/SettingsUsers"));
+const ExternalServices = React.lazy(() => import("components/SettingsAdvanced/ExternalServices"));
 const SettingsAdvanced = React.lazy(
   () => import("components/SettingsAdvanced")
 );
@@ -76,6 +77,7 @@ export default function Settings() {
               path="/:organization/docs/:entry?"
               component={SettingsHelp}
             />
+            <Route path="/:organization/advanced/services" component={ExternalServices} />
             <Route
               path="/:organization/advanced"
               component={SettingsAdvanced}

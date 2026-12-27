@@ -68,11 +68,12 @@ async function run() {
     SELF_HOST_DEVICE_URL: kiosk, COMPANION_APP_URL: origin, FRONTEND_URL: origin + '/',
     BETTER_AUTH_URL: origin, CORS_WHITELIST: origin + ',' + kiosk,
     BETTER_AUTH_SECRET: randomBytes(32).toString('hex'), BETTER_AUTH_SETUP_TOKEN: setupToken,
+    SPOTIFY_CONNECTION_ENCRYPTION_KEY: randomBytes(32).toString('hex'),
     PUBLIC_CALENDAR_ENCRYPTION_KEY: randomBytes(32).toString('hex'),
     STRIPE_SECRET_KEY: 'sk_test_local_only', STRIPE_ENDPOINT_SECRET_KEY: 'whsec_local_only',
   });
   start(process.execPath, ['--import', resolveIn(device, 'tsx'), join(device, 'server/index.ts')], {
-    NODE_ENV: 'development', PORT: '3213', HOST: ip, ENABLE_WIFI_CONTROL: 'false',
+    OMAT_PROVIDER_SOCKET_DIR: temp, NODE_ENV: 'development', PORT: '3213', HOST: ip, ENABLE_WIFI_CONTROL: 'false',
     AUTH_MODE: 'memo-api-key', APP_BASE_URL: kiosk, MEMO_API_URL: backend + '/v1',
     COMPANION_API_URL: kiosk + '/v1', COMPANION_DEVICE_SOCKET_URL: 'ws://127.0.0.1:3210/v1/companion/ws/sync',
     NEXT_PUBLIC_MEMO_WSS_URL: 'ws://127.0.0.1:3210/v1',
@@ -120,6 +121,7 @@ async function run() {
       configureServer(viteServer) {
         viteServer.middlewares.use((req, res, next) => {
           if (req.headers.host !== ip + ':' + port) { res.writeHead(403); return res.end(); }
+          if (local && req.url.startsWith('/v1/provider-keys')) { res.writeHead(404); return res.end(); }
           if (req.url.startsWith('/local-setup/')) {
             const upstream = request({ socketPath, path: req.url, method: req.method, headers: req.headers }, reply => {
               res.writeHead(reply.statusCode, reply.headers);

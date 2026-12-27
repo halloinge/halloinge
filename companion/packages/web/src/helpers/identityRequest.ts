@@ -27,6 +27,7 @@ export async function identityRequest(
   }
   const response = await fetch(url, {
     method, headers, credentials: "include", cache: "no-store",
+    redirect: path === "provider-keys" ? "error" : "follow",
     body: body && JSON.stringify(body),
   });
   if (!response.ok) throw new Error("Identity request failed");

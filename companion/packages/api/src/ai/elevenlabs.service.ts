@@ -1,3 +1,4 @@
+import { providerKey } from '../providerKeys/store.js';
 import { logger } from '@internetderdinge/api';
 import type { Request, Response } from 'express';
 import { ElevenLabsClient, play } from 'elevenlabs';
@@ -7,9 +8,12 @@ export const generateAudio = async (
     res: Response
 ): Promise<void> => {
     try {
-        const eleven = new ElevenLabsClient({
-            apiKey: process.env.ELEVENLABS_API_KEY!,
-        });
+        const apiKey = await providerKey('elevenlabs');
+        if (!apiKey) {
+            res.status(503).json({ error: 'ElevenLabs ist noch nicht eingerichtet.' });
+            return;
+        }
+        const eleven = new ElevenLabsClient({ apiKey });
 
         const { voices } = await eleven.voices.getAll();
         let voiceId = 'cgSgspJ2msm6clMCkdW9'; // default

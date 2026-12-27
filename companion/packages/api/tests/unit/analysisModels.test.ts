@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { configuredAnalysisModel } from '../../src/ai/analysis-models.js';
 import { summarizeOpenAiUsage } from '../../src/ai/openai-usage.js';
 const mocks = vi.hoisted(() => ({ logError: vi.fn(), create: vi.fn(), reserve: vi.fn(), settle: vi.fn(), release: vi.fn() }));
@@ -17,6 +17,7 @@ vi.mock('../../src/aiUsage/aiUsage.service.js', () => ({
 }));
 vi.mock('@internetderdinge/api', () => ({ devicesService: {}, logger: { error: mocks.logError } }));
 import { analyseVideo } from '../../src/ai/ai.service.js';
+beforeEach(() => { vi.stubEnv('OPENAI_API_KEY', 'test-only'); });
 afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllEnvs();

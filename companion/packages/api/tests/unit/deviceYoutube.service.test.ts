@@ -41,7 +41,7 @@ describe('device YouTube service', () => {
   it('reports missing YouTube configuration without attempting an upstream request', async () => {
     vi.stubEnv('YOUTUBE_API_KEY', '');
 
-    expect(service.hasYouTubeConfiguration()).toBe(false);
+    expect(await service.hasYouTubeConfiguration()).toBe(false);
     await expect(service.searchVideos('Musik', undefined)).rejects.toMatchObject({ statusCode: 503 });
     expect(fetch).not.toHaveBeenCalled();
   });

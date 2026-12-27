@@ -6,7 +6,7 @@ import { DEFAULT_YOUTUBE_PLAYLISTS } from './deviceYoutube.defaults.js';
 
 export const youtubeStatus = catchAsync(async (_req: Request, res: Response) => {
   res.set('cache-control', 'no-store').send({
-    configured: deviceYoutubeService.hasYouTubeConfiguration(),
+    configured: await deviceYoutubeService.hasYouTubeConfiguration(),
     defaultPlaylists: DEFAULT_YOUTUBE_PLAYLISTS,
   });
 });

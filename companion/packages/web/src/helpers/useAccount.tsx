@@ -11,6 +11,7 @@ type Session = {
   expiresAt: string;
   openHealthPreview?: boolean;
   deviceOrigin?: string;
+  manageProviderKeys?: boolean;
   iceServers?: string;
   localAccount: boolean;
   user: {
@@ -78,6 +79,7 @@ function useSession() {
     localAccount: session?.localAccount,
     openHealthPreview: session?.openHealthPreview,
     deviceOrigin: session?.deviceOrigin,
+    manageProviderKeys: session?.manageProviderKeys,
     iceServers: session?.iceServers,
     isAuthenticated: Boolean(session),
     isLoading,

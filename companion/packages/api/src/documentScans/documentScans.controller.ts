@@ -1,3 +1,4 @@
+import { providerKey } from '../providerKeys/store.js';
 import { configuredAnalysisModel, analysisCompletionOptions } from '../ai/analysis-models.js';
 import { summarizeOpenAiUsage } from '../ai/openai-usage.js';
 import type { Request, Response } from 'express';
@@ -121,7 +122,8 @@ export const deleteScan = catchAsync(async (req: Request, res: Response) => {
 });
 export const recognizeDocument = catchAsync(async (req: Request, res: Response) => {
   const { organization } = deviceScope(res);
-  if (!process.env.OPENAI_API_KEY) throw new ApiError(503, 'Text recognition is not configured');
+  const apiKey = await providerKey('openai');
+  if (!apiKey) throw new ApiError(503, 'Text recognition is not configured');
   const image = await normalizeScanImage(req.body.image);
   const modelChoice = res.locals.deviceSettings?.analysisModels?.documents;
   const model = configuredAnalysisModel(modelChoice && modelChoice !== 'default' ? modelChoice : process.env.OPENAI_DOCUMENT_MODEL, 'gpt-4o');
@@ -136,7 +138,7 @@ export const recognizeDocument = catchAsync(async (req: Request, res: Response) 
   let completion;
   try {
     completion = await new OpenAI({
-      apiKey: process.env.OPENAI_API_KEY,
+      apiKey,
       timeout: 45_000,
       maxRetries: 0,
     }).chat.completions.create({

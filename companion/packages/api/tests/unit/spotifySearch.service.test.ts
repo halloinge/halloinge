@@ -33,6 +33,17 @@ describe('Spotify playlist search', () => {
     await expect(searchSpotifyPlaylists('Jazz')).rejects.toMatchObject({ status: 503 });
     expect(fetchMock).not.toHaveBeenCalled();
   });
+  it('drops cached tokens immediately after changing or removing the secret', async () => {
+    fetchMock.mockResolvedValueOnce(token()).mockResolvedValueOnce(page()).mockResolvedValueOnce(token()).mockResolvedValueOnce(page());
+    const { searchSpotifyPlaylists } = await import('../../src/apps/spotifySearch.service.js');
+    await searchSpotifyPlaylists('Jazz');
+    vi.stubEnv('SPOTIFY_CLIENT_SECRET', 'new-test-secret');
+    await searchSpotifyPlaylists('Jazz');
+    expect(fetchMock.mock.calls[2][1].headers.Authorization).toBe('Basic ' + Buffer.from('test-client:new-test-secret').toString('base64'));
+    vi.stubEnv('SPOTIFY_CLIENT_SECRET', '');
+    await expect(searchSpotifyPlaylists('Jazz')).rejects.toMatchObject({ status: 503 });
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+  });
   it('refreshes a rejected token once', async () => {
     fetchMock.mockResolvedValueOnce(token()).mockResolvedValueOnce(reply({}, 401)).mockResolvedValueOnce(token()).mockResolvedValueOnce(page());
     const { searchSpotifyPlaylists } = await import('../../src/apps/spotifySearch.service.js');

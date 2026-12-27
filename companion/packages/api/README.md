@@ -18,6 +18,21 @@ The development API listens on port `9002`. Copy `.env.example` to `.env` and
 provide MongoDB, [Better Auth settings](../../../docs/companion-auth.md), and any optional integrations required by the
 features you use.
 
+## Provider keys on a local device
+
+The [home stack](../../../tools/balena-home/README.md#externe-dienste)
+enables installation-wide OpenAI, OpenWeatherMap, YouTube, ElevenLabs, Spotify and Twilio credentials.
+Only the original owner's Companion App session can use `/v1/provider-keys`.
+GET returns sources, locked field names and public callback URLs only.
+POST accepts `test`, `save` or `remove`. Use `key` for a single key. For
+Spotify and Twilio send `credentials` with all fields that are not locked.
+Nonempty server environment values take precedence per field. Replacing a
+group writes just the supplied fields in one encrypted record.
+The local API defaults to the Companion App origin for callbacks and manages a
+separate Spotify token encryption key on its persistent identity volume.
+The private Unix sockets are separate from the public Express routes.
+Hosted multi-tenant deployments continue to use their environment exclusively.
+
 ## Reconnect an existing device
 
 `POST /devices/:deviceId/reconnect` accepts `pairingId` and `pairingSecret` from

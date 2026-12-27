@@ -53,3 +53,27 @@
   margin-top: 1.5rem;
   width: 100%;
 }
+
+.serviceTitle, .back {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.serviceTitle h2 {
+  font-size: 1.125rem;
+  margin-bottom: 0.2rem;
+}
+.back {
+  width: fit-content;
+  min-height: 2.75rem;
+  color: var(--accent);
+  font-weight: 580;
+  text-decoration: none;
+}
+.callback {
+  display: block;
+  user-select: all;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  margin: 0.35rem 0 0.75rem;
+}

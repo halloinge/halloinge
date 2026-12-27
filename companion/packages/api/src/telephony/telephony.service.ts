@@ -1,3 +1,4 @@
+import { providerCredentials, twilioWebhookBaseUrl } from '../providerKeys/store.js';
 import { randomUUID } from 'node:crypto';
 import type { Request } from 'express';
 import { logger, ApiError, devicesService } from '@internetderdinge/api';
@@ -37,20 +38,16 @@ function finitePositive(value: string | undefined, fallback: number): number {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
 }
 
-function configuration(): TwilioConfiguration | null {
+async function configuration(): Promise<TwilioConfiguration | null> {
   const configured = {
-    accountSid: process.env.TWILIO_ACCOUNT_SID?.trim() || '',
-    apiKeySid: process.env.TWILIO_API_KEY_SID?.trim() || '',
-    apiKeySecret: process.env.TWILIO_API_KEY_SECRET?.trim() || '',
-    authToken: process.env.TWILIO_AUTH_TOKEN?.trim() || '',
-    twimlAppSid: process.env.TWILIO_TWIML_APP_SID?.trim() || '',
-    webhookBaseUrl: process.env.TWILIO_WEBHOOK_BASE_URL?.trim().replace(/\/+$/, '') || '',
+    ...await providerCredentials('twilio'),
+    webhookBaseUrl: twilioWebhookBaseUrl(),
   };
   return Object.values(configured).every(Boolean) ? configured : null;
 }
 
-function requireConfiguration(): TwilioConfiguration {
-  const configured = configuration();
+async function requireConfiguration(): Promise<TwilioConfiguration> {
+  const configured = await configuration();
   if (!configured) {
     throw new ApiError(httpStatus.SERVICE_UNAVAILABLE, 'Twilio-Telefonie ist noch nicht vollständig konfiguriert.');
   }
@@ -58,15 +55,11 @@ function requireConfiguration(): TwilioConfiguration {
 }
 
 function webhookUrl(path: string, query?: Record<string, string>): string {
-  const configured = requireConfiguration();
-  const url = new URL(`${configured.webhookBaseUrl}/v1/telephony/twilio/${path}`);
+  const url = new URL(`${twilioWebhookBaseUrl()}/v1/telephony/twilio/${path}`);
   Object.entries(query || {}).forEach(([key, value]) => url.searchParams.set(key, value));
   return url.toString();
 }
 
-function requestWebhookUrl(req: Request): string {
-  return `${requireConfiguration().webhookBaseUrl}${req.originalUrl}`;
-}
 
 function deviceIdentity(deviceId: string): string {
   return `avmk_${deviceId.replace(/[^A-Za-z0-9_]/g, '_')}`.slice(0, 121);
@@ -88,8 +81,7 @@ function rateUsd(direction: 'incoming' | 'outgoing', phoneType?: 'landline' | 'm
   return browser + pstn;
 }
 
-function accessTokenFor(device: PairedDevice): string {
-  const configured = requireConfiguration();
+function accessTokenFor(device: PairedDevice, configured: TwilioConfiguration): string {
   const AccessToken = twilio.jwt.AccessToken;
   const token = new AccessToken(configured.accountSid, configured.apiKeySid, configured.apiKeySecret, {
     identity: deviceIdentity(device.id),
@@ -113,30 +105,31 @@ function deviceScope(device: PairedDevice): { organization: string; patient: str
   return { organization, patient };
 }
 
-export function validateTwilioWebhook(req: Request): boolean {
-  const configured = configuration();
+export async function validateTwilioWebhook(req: Request): Promise<boolean> {
+  const configured = await configuration();
   if (!configured) return false;
   if (process.env.TWILIO_VALIDATE_WEBHOOKS === 'false') return process.env.NODE_ENV !== 'production';
   const signature = req.get('x-twilio-signature') || '';
   return (
-    Boolean(signature) && twilio.validateRequest(configured.authToken, signature, requestWebhookUrl(req), req.body || {})
+    Boolean(signature) && twilio.validateRequest(configured.authToken, signature, configured.webhookBaseUrl + req.originalUrl, req.body || {})
   );
 }
 
 export async function getDeviceToken(device: PairedDevice) {
   const scope = deviceScope(device);
+  const configured = await requireConfiguration();
   const settings: any = await Apps.findOne({ patient: scope.patient, organization: scope.organization }).lean();
   return {
-    configured: Boolean(configuration() && settings?.call?.twilioPhoneNumber),
+    configured: Boolean(settings?.call?.twilioPhoneNumber),
     identity: deviceIdentity(device.id),
-    token: accessTokenFor(device),
+    token: accessTokenFor(device, configured),
     expiresInSeconds: 3600,
   };
 }
 
 export async function permitOutboundCall(device: PairedDevice, contactId: string) {
   const scope = deviceScope(device);
-  requireConfiguration();
+  const configured = await requireConfiguration();
   const settings: any = await Apps.findOne({ patient: scope.patient, organization: scope.organization });
   const callerId = String(settings?.call?.twilioPhoneNumber || '');
   if (!E164_PATTERN.test(callerId)) {
@@ -190,7 +183,7 @@ export async function permitOutboundCall(device: PairedDevice, contactId: string
 
   return {
     callId,
-    token: accessTokenFor(device),
+    token: accessTokenFor(device, configured),
     params: { Permit: permitId },
     maxCallMinutes,
     reservedCostEur: reservation.reservedCostEur,
@@ -346,7 +339,7 @@ async function actualTwilioCost(callSids: string[]): Promise<{
   actual: boolean;
   legs: Array<{ sid: string; price: number | null; currency: string | null }>;
 }> {
-  const configured = requireConfiguration();
+  const configured = await requireConfiguration();
   const client = twilio(configured.accountSid, configured.authToken);
   const legs = await Promise.all(
     Array.from(new Set(callSids.filter((sid) => CALL_SID_PATTERN.test(sid)))).map(async (sid) => {
@@ -447,7 +440,7 @@ export async function completeCall(callId: string, body: Record<string, any>) {
 }
 
 export async function reconcilePendingCallCosts(limit = 25): Promise<{ checked: number; reconciled: number }> {
-  if (!configuration()) return { checked: 0, reconciled: 0 };
+  if (!await configuration()) return { checked: 0, reconciled: 0 };
   const calls = await TelephonyCall.find({
     status: 'completed',
     costStatus: 'estimated',
@@ -490,7 +483,7 @@ export async function reconcilePendingCallCosts(limit = 25): Promise<{ checked: 
 }
 
 export function scheduleCostReconciliation(delayMs = COST_RECONCILE_DELAY_MS): void {
-  if (costReconcileTimer || !configuration()) return;
+  if (costReconcileTimer) return;
   costReconcileTimer = setTimeout(
     () => {
       costReconcileTimer = null;
@@ -504,12 +497,12 @@ export function scheduleCostReconciliation(delayMs = COST_RECONCILE_DELAY_MS): v
 }
 
 export function startCostReconciler(): void {
-  if (costReconcileInterval || !configuration()) return;
+  if (costReconcileInterval) return;
   scheduleCostReconciliation(1_000);
   costReconcileInterval = setInterval(() => scheduleCostReconciliation(1_000), COST_RECONCILE_INTERVAL_MS);
   costReconcileInterval.unref?.();
 }
 
-export function isConfigured(): boolean {
-  return Boolean(configuration());
+export async function isConfigured(): Promise<boolean> {
+  return Boolean(await configuration());
 }

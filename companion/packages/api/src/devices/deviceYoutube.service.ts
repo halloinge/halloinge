@@ -1,3 +1,4 @@
+import { providerKey } from '../providerKeys/store.js';
 import { normalizeWhitespace } from '../helpers/normalizeWhitespace.js';
 import httpStatus from 'http-status';
 import { logger, ApiError } from '@internetderdinge/api';
@@ -65,12 +66,10 @@ type DeviceSettings = {
 
 const cache = new Map<string, { expiresAt: number; value: YouTubeVideoPage }>();
 
-const apiKey = (): string => process.env.YOUTUBE_API_KEY?.trim() || '';
+export const hasYouTubeConfiguration = async () => Boolean(await providerKey('youtube'));
 
-export const hasYouTubeConfiguration = (): boolean => Boolean(apiKey());
-
-const youtubeConfigurationRequired = (): string => {
-  const key = apiKey();
+const youtubeConfigurationRequired = async () => {
+  const key = await providerKey('youtube');
   if (!key) {
     throw new ApiError(httpStatus.SERVICE_UNAVAILABLE, 'YouTube is not configured');
   }
@@ -153,15 +152,15 @@ const requireConfiguredPlaylist = (settings: DeviceSettings | undefined, playlis
   }
 };
 
-const youtubeRequest = async <T>(resource: string, parameters: Record<string, string>): Promise<T> => {
+const youtubeRequest = async <T>(apiKey: string, resource: string, parameters: Record<string, string>): Promise<T> => {
   const target = new URL(`https://www.googleapis.com/youtube/v3/${resource}`);
   Object.entries(parameters).forEach(([name, value]) => target.searchParams.set(name, value));
-  target.searchParams.set('key', youtubeConfigurationRequired());
 
   let upstream: Response;
   try {
     upstream = await fetch(target, {
-      headers: { accept: 'application/json' },
+      headers: { accept: 'application/json', 'X-Goog-Api-Key': apiKey },
+      redirect: 'error',
       signal: AbortSignal.timeout(15_000),
     });
   } catch {
@@ -198,9 +197,9 @@ const youtubeErrorMessage = (resource: string, status: number, reason: unknown):
     : 'YouTube ist gerade nicht erreichbar.';
 };
 
-const embeddableVideoIds = async (videoIds: string[]): Promise<Set<string>> => {
+const embeddableVideoIds = async (apiKey: string, videoIds: string[]): Promise<Set<string>> => {
   if (videoIds.length === 0) return new Set();
-  const response = await youtubeRequest<VideosResponse>('videos', {
+  const response = await youtubeRequest<VideosResponse>(apiKey, 'videos', {
     part: 'status',
     id: videoIds.join(','),
     maxResults: '50',
@@ -222,14 +221,14 @@ export const listPlaylistVideos = async (
   playlistId: string,
   pageToken: unknown
 ): Promise<YouTubeVideoPage> => {
-  youtubeConfigurationRequired();
+  const apiKey = await youtubeConfigurationRequired();
   requireConfiguredPlaylist(settings, playlistId);
   const token = requestedPageToken(pageToken);
   const key = `playlist:${playlistId}:${token || 'first'}`;
   const existing = cachedPage(key);
   if (existing) return existing;
 
-  const result = await youtubeRequest<PlaylistItemsResponse>('playlistItems', {
+  const result = await youtubeRequest<PlaylistItemsResponse>(apiKey, 'playlistItems', {
     part: 'snippet',
     playlistId,
     maxResults: '50',
@@ -247,7 +246,7 @@ export const listPlaylistVideos = async (
       },
     ];
   });
-  const allowedIds = await embeddableVideoIds(candidates.map(({ videoId }) => videoId));
+  const allowedIds = await embeddableVideoIds(apiKey, candidates.map(({ videoId }) => videoId));
   return storePage(
     key,
     {
@@ -259,7 +258,7 @@ export const listPlaylistVideos = async (
 };
 
 export const searchVideos = async (query: unknown, pageToken: unknown): Promise<YouTubeVideoPage> => {
-  youtubeConfigurationRequired();
+  const apiKey = await youtubeConfigurationRequired();
   const normalizedQuery = typeof query === 'string' ? normalizeWhitespace(query) : '';
   if (normalizedQuery.length < 2 || normalizedQuery.length > 100) {
     throw new ApiError(httpStatus.BAD_REQUEST, 'The search term must contain between 2 and 100 characters');
@@ -269,7 +268,7 @@ export const searchVideos = async (query: unknown, pageToken: unknown): Promise<
   const existing = cachedPage(key);
   if (existing) return existing;
 
-  const result = await youtubeRequest<SearchResponse>('search', {
+  const result = await youtubeRequest<SearchResponse>(apiKey, 'search', {
     part: 'snippet',
     q: normalizedQuery,
     type: 'video',
@@ -304,7 +303,8 @@ export type YouTubePlaylistPage = {
 const playlistSearchCache = new Map<string, { expiresAt: number; value: YouTubePlaylistPage }>();
 
 export const searchPlaylists = async (query: unknown, pageToken: unknown): Promise<YouTubePlaylistPage> => {
-  if (!hasYouTubeConfiguration()) {
+  const apiKey = await providerKey('youtube');
+  if (!apiKey) {
     throw new ApiError(httpStatus.SERVICE_UNAVAILABLE, 'Die Playlist-Suche ist noch nicht eingerichtet. Sie können weiterhin einen YouTube-Link hinzufügen.');
   }
   const q = typeof query === 'string' ? query.trim() : '';
@@ -315,7 +315,7 @@ export const searchPlaylists = async (query: unknown, pageToken: unknown): Promi
   const key = JSON.stringify([q, token]);
   const cached = playlistSearchCache.get(key);
   if (cached && cached.expiresAt > Date.now()) return cached.value;
-  const response = await youtubeRequest<SearchResponse>('search', {
+  const response = await youtubeRequest<SearchResponse>(apiKey, 'search', {
     part: 'snippet', q, type: 'playlist', maxResults: '12',
     relevanceLanguage: 'de', regionCode: 'DE',
     ...(token ? { pageToken: token } : {}),

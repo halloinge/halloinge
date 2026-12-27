@@ -6,6 +6,7 @@ volumes:
   enrol:
   tls:
   sockets:
+  provider-sockets:
 
 services:
   mongo:
@@ -27,6 +28,7 @@ services:
     volumes:
       - db-login:/run/db-login:ro
       - identity:/var/lib/omat
+      - provider-sockets:/run/omat-providers
       - enrol:/run/enrol
     environment:
       NODE_ENV: production
@@ -51,7 +53,10 @@ services:
       dockerfile: deviceapp/Dockerfile.dokploy
     restart: always
     depends_on: [companion-api]
+    volumes:
+      - provider-sockets:/run/omat-providers
     environment:
+      OMAT_PROVIDER_SOCKET_DIR: /run/omat-providers
       NODE_ENV: production
       PORT: "3000"
       HOST: 0.0.0.0

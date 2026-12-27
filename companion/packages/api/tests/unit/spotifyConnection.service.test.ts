@@ -59,14 +59,14 @@ describe('patient Spotify credential storage', () => {
     tampered[30] ^= 1;
     expect(() => decryptSpotifySecret(tampered.toString('base64url'), context)).toThrow();
   });
-  it('requires a stable key and secure, explicit callback configuration', () => {
-    expect(spotifyConfiguration()).not.toBeNull();
+  it('requires a stable key and secure, explicit callback configuration', async () => {
+    expect(await spotifyConfiguration()).not.toBeNull();
     vi.stubEnv('SPOTIFY_REDIRECT_URI', 'http://public.example/v1/apps/spotify/callback');
-    expect(spotifyConfiguration()).toBeNull();
+    expect(await spotifyConfiguration()).toBeNull();
     vi.stubEnv('SPOTIFY_REDIRECT_URI', 'http://127.0.0.1:9002/v1/apps/spotify/callback');
-    expect(spotifyConfiguration()).not.toBeNull();
+    expect(await spotifyConfiguration()).not.toBeNull();
     vi.stubEnv('SPOTIFY_CONNECTION_ENCRYPTION_KEY', 'short');
-    expect(spotifyConfiguration()).toBeNull();
+    expect(await spotifyConfiguration()).toBeNull();
     expect(() => encryptSpotifySecret('secret', context)).toThrow();
   });
   it('status never exposes stored credentials', async () => {

@@ -491,7 +491,7 @@ Der derzeitige `/calls`-Signalisierungskanal ist für das geschützte Demo- bezi
 
 ## Konfiguration
 
-Die Realtime-Verbindung benötigt serverseitig folgende Umgebungsvariablen:
+Die Realtime-Verbindung nutzt serverseitig folgende Einstellungen.
 
 ```dotenv
 OPENAI_API_KEY=...
@@ -511,7 +511,7 @@ Unterstützt werden `light`, `scene`, `cover`, `sensor` und `binary_sensor`.
 Sensoren sind schreibgeschützt; steuerbare Entitäten werden auf feste Aktionen
 abgebildet. Das Token gehört niemals in die Runtime-Konfiguration des Browsers.
 
-`OPENAI_API_KEY` ist erforderlich und darf niemals als `NEXT_PUBLIC_...`-Variable an den Browser ausgeliefert werden. Der Browser verbindet sich mit dem lokalen Realtime-Proxy; nur der Server stellt mit dem Schlüssel die Verbindung zur OpenAI Realtime API her.
+Ein OpenAI-Schlüssel ist erforderlich. Bei einer [lokalen Installation](../tools/balena-home/README.md#externe-dienste) kann ihn das Konto der Ersteinrichtung in der Companion App unter **Externe Dienste** speichern. Eine gesetzte Umgebungsvariable `OPENAI_API_KEY` hat Vorrang. Der Schlüssel darf niemals als `NEXT_PUBLIC_...`-Variable an den Browser ausgeliefert werden. Der Browser verbindet sich mit dem lokalen Realtime-Proxy. Der Server liest den Schlüssel bei jeder neuen Sprachsitzung und stellt damit die Verbindung zur OpenAI Realtime API her.
 
 `OPENAI_REALTIME_MODEL` legt nur den serverseitigen Standard fest. Erlaubt sind
 `gpt-realtime-2.1` und `gpt-realtime-2.1-mini`; ohne gültige Angabe wird

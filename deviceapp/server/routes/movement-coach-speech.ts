@@ -1,4 +1,5 @@
 import type { Application, Request } from "express";
+import { providerKey } from "../services/provider-keys.js";
 import { config } from "../config.js";
 import { asyncHandler, HttpError, readRequestText } from "../http-utils.js";
 
@@ -188,7 +189,8 @@ export function registerMovementCoachSpeechRoutes(app: Application): void {
   app.post(
     "/api/movement-coach/speech",
     asyncHandler(async (request, response) => {
-      if (!config.openAi.apiKey) {
+      const apiKey = await providerKey("openai");
+      if (!apiKey) {
         throw new HttpError("OpenAI speech is not configured", 503);
       }
       const [text, settings] = await Promise.all([
@@ -207,7 +209,7 @@ export function registerMovementCoachSpeechRoutes(app: Application): void {
         upstream = await fetch("https://api.openai.com/v1/audio/speech", {
           method: "POST",
           headers: {
-            authorization: `Bearer ${config.openAi.apiKey}`,
+            authorization: `Bearer ${apiKey}`,
             "content-type": "application/json",
           },
           body: JSON.stringify({

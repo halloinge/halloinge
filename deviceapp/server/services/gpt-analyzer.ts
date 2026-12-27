@@ -1,4 +1,5 @@
 import { analysisCompletionOptions } from "../analysis-models.js";
+import { providerKey } from "./provider-keys.js";
 import { OpenAI } from "openai";
 import { config } from "../config.js";
 import { summarizeOpenAiUsage } from "./openai-usage.js";
@@ -124,11 +125,12 @@ export async function analyzeVideo(input: {
   frameMetadata?: VideoFrameMetadata[];
   verificationFocus?: VerificationFocus;
 }): Promise<Record<string, unknown> | undefined> {
-  if (!config.openAi.apiKey) {
+  const apiKey = await providerKey("openai");
+  if (!apiKey) {
     throw new Error("OPENAI_API_KEY is not configured");
   }
   const model = input.model || VERIFICATION_MODEL;
-  const openAi = new OpenAI({ apiKey: config.openAi.apiKey });
+  const openAi = new OpenAI({ apiKey });
   const verificationFocus = input.verificationFocus || "standard";
   const focusInstruction =
     input.detect === "intake" && verificationFocus === "contradiction"
@@ -176,7 +178,7 @@ export async function analyzeVideo(input: {
       },
     ],
     ...analysisCompletionOptions(model, 1024),
-  });
+  }).catch(() => { throw new Error("OpenAI analysis unavailable"); });
   const timing = { providerMs: performance.now() - providerStartedAt };
   const output = response.choices[0]?.message?.content ?? "";
   const aiUsage = summarizeOpenAiUsage({

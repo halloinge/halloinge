@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { providerCredentials } from '../providerKeys/store.js';
 import { z } from 'zod';
 
 export class SpotifySearchError extends Error {
@@ -9,20 +11,29 @@ const playlistSchema = z.object({
   name: z.string().trim().min(1),
   owner: z.object({ display_name: z.string().nullish() }).nullish(),
 });
-let cachedToken: { value: string; expiresAt: number } | undefined;
-let pendingToken: Promise<string> | undefined;
+type SearchToken = { value: string; expiresAt: number };
+type TokenCache = {
+  fingerprint: string;
+  token?: SearchToken;
+  pending?: Promise<SearchToken>;
+};
+let cache: TokenCache | undefined;
 
-async function accessToken(): Promise<string> {
-  if (cachedToken && cachedToken.expiresAt > Date.now()) return cachedToken.value;
-  if (pendingToken) return pendingToken;
-  pendingToken = (async () => {
-    const clientId = process.env.SPOTIFY_CLIENT_ID?.trim();
-    const clientSecret = process.env.SPOTIFY_CLIENT_SECRET?.trim();
-    if (!clientId || !clientSecret) {
-      throw new SpotifySearchError(503, 'Die Playlist-Suche ist noch nicht eingerichtet. Sie können weiterhin einen Spotify-Link hinzufügen.');
-    }
+async function accessToken(): Promise<SearchToken> {
+  const { clientId, clientSecret } = await providerCredentials('spotify');
+  if (!clientId || !clientSecret) {
+    cache = undefined;
+    throw new SpotifySearchError(503, 'Die Playlist-Suche ist noch nicht eingerichtet. Sie können weiterhin einen Spotify-Link hinzufügen.');
+  }
+  // An in-flight request may finish after the owner has replaced the credentials.
+  const fingerprint = createHash('sha256').update(JSON.stringify([clientId, clientSecret])).digest('hex');
+  if (cache?.fingerprint !== fingerprint) cache = { fingerprint };
+  const current = cache;
+  if (current.token && current.token.expiresAt > Date.now()) return current.token;
+  if (current.pending) return current.pending;
+  current.pending = (async () => {
     const response = await fetch('https://accounts.spotify.com/api/token', {
-      method: 'POST',
+      method: 'POST', redirect: 'error',
       headers: {
         Authorization: `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString('base64')}`,
         'Content-Type': 'application/x-www-form-urlencoded',
@@ -32,10 +43,10 @@ async function accessToken(): Promise<string> {
     });
     if (!response.ok) throw new SpotifySearchError(502, 'Die Verbindung zu Spotify ist derzeit nicht möglich. Bitte versuchen Sie es später erneut.');
     const token = z.object({ access_token: z.string().min(1), expires_in: z.number().positive() }).parse(await response.json());
-    cachedToken = { value: token.access_token, expiresAt: Date.now() + Math.max(0, token.expires_in - 60) * 1000 };
-    return token.access_token;
+    current.token = { value: token.access_token, expiresAt: Date.now() + Math.max(0, token.expires_in - 60) * 1000 };
+    return current.token;
   })();
-  try { return await pendingToken; } finally { pendingToken = undefined; }
+  try { return await current.pending; } finally { current.pending = undefined; }
 }
 
 export async function searchSpotifyPlaylists(query: string, offset = 0) {
@@ -43,12 +54,13 @@ export async function searchSpotifyPlaylists(query: string, offset = 0) {
   url.search = new URLSearchParams({ q: query.trim(), type: 'playlist', market: 'DE', limit: '10', offset: String(offset) }).toString();
   let response: Response | undefined;
   for (let attempt = 0; attempt < 2; attempt++) {
+    const token = await accessToken();
     response = await fetch(url, {
-      headers: { Authorization: `Bearer ${await accessToken()}` },
+      headers: { Authorization: `Bearer ${token.value}` },
       signal: AbortSignal.timeout(8_000),
     });
     if (response.status !== 401) break;
-    cachedToken = undefined;
+    if (cache && Object.is(cache.token, token)) cache.token = undefined;
   }
   if (response!.status === 429) throw new SpotifySearchError(429, 'Spotify erhält gerade zu viele Suchanfragen. Bitte versuchen Sie es später erneut.');
   if (!response!.ok) throw new SpotifySearchError(502, 'Die Playlist-Suche ist derzeit nicht erreichbar. Bitte versuchen Sie es später erneut.');

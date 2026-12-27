@@ -1,7 +1,7 @@
 import { configuredAddressMode, deviceText, type AddressMode } from "../../src/lib/deviceAddress.js";
 import type { Application } from "express";
 import { GUIDE_SPEECH, type GuideSpeechId } from "../../src/lib/deviceGuide.js";
-import { config } from "../config.js";
+import { providerKey } from "../services/provider-keys.js";
 import { asyncHandler, HttpError, readRequestText } from "../http-utils.js";
 import { validatePairedSpeechDevice } from "./movement-coach-speech.js";
 
@@ -22,10 +22,11 @@ async function guideAudio(id: GuideSpeechId, addressMode: AddressMode): Promise<
   const pending = pendingAudio.get(cacheKey);
   if (pending) return pending;
   const request = (async () => {
-    if (!config.openAi.apiKey) throw new HttpError("Speech is not configured", 503);
+    const apiKey = await providerKey("openai");
+    if (!apiKey) throw new HttpError("Speech is not configured", 503);
     const response = await fetch("https://api.openai.com/v1/audio/speech", {
       method: "POST",
-      headers: { authorization: `Bearer ${config.openAi.apiKey}`, "content-type": "application/json" },
+      headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
       body: JSON.stringify({ model: "gpt-4o-mini-tts", voice: "marin", input: deviceText(GUIDE_SPEECH[id], addressMode),
         speed: 0.85, response_format: "mp3",
         instructions: "Sprich auf Deutsch. Sprich ruhig, warm und sehr deutlich für ältere Menschen. Mache kurze Pausen zwischen den Sätzen. Bleibe respektvoll und erwachsen. Lies nur den vorgegebenen Text vor." }),

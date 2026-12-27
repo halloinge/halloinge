@@ -7,6 +7,7 @@ import {
   IconExternalLink,
   IconHelpSquare,
   IconLogout,
+  IconKey,
   IconRubberStamp,
   IconUser,
   IconUsersGroup,
@@ -106,6 +107,13 @@ export default function SettingsAdvanced() {
             }
             to={`/${organization}/organization`}
           />
+          {account.manageProviderKeys && (
+            <SettingsLink
+              icon={IconKey}
+              title="Externe Dienste"
+              to={`/${organization}/advanced/services`}
+            />
+          )}
           <SettingsLink
             icon={IconArrowsExchange}
             title={<Trans>Switch group</Trans>}

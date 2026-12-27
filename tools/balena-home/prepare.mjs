@@ -64,7 +64,7 @@ const kiosk = 'deviceapp/electron';
 copy(kiosk, kiosk, ['Dockerfile', 'package.json', 'package-lock.json', 'balena', 'recovery', 'debug',
   'controlCommands.json', 'whatsapp.css', 'pulse-system.pa', 'start-electron.sh', ...select(kiosk, /\.cjs$/)]);
 copy('deviceapp', 'device/deviceapp', ['Dockerfile.dokploy', 'package.json', 'package-lock.json', 'index.html',
-  'tsconfig.json', 'tsconfig.server.json', 'vite.config.mts', 'public', 'server', 'src',
+  'tsconfig.json', 'tsconfig.server.json', 'vite.config.mts', 'captionModel.mts', 'public', 'server', 'src',
   'electron/controlCommands.json', 'electron/homeAssistantClient.cjs', 'electron/homeAssistantClient.d.cts']);
 copy('companion', 'companion', ['package.json', 'yarn.lock', 'eslint.config.mjs']);
 for (const name of ['api', 'web', 'helpers']) {
@@ -74,7 +74,7 @@ for (const name of ['api', 'web', 'helpers']) {
 const api = 'companion/packages/api';
 copy(api, api, ['Dockerfile', ...select(api + '/scripts', /\.mjs$/).map(file => 'scripts/' + file)]);
 const web = 'companion/packages/web';
-copy(web, web, ['Dockerfile', 'index.html', 'tsconfig.node.json', 'vite.config.ts', 'public',
+copy(web, web, ['Dockerfile', 'index.html', 'tsconfig.node.json', 'vite.config.ts', 'captionModel.ts', 'public',
   'releaseEnvironment.ts', 'release-target.ts', 'intakeTemplatePlugin.ts']);
 copy('companion/packages/helpers', 'companion/packages/helpers', ['rollup.config.mjs']);
 copy('tools/balena-home', '', ['mongo', 'gateway']);
@@ -176,6 +176,15 @@ if (desktop) {
     if (!original.includes(listener)) throw Error('Unexpected kiosk listener in ' + name);
     write(file, original.replace(listener, kioskOrigin + ' {\n  bind 0.0.0.0')
       .replace('ask http://127.0.0.1:3000/', 'ask ' + kioskOrigin + '/'));
+  }
+  // Only runtime Compose expands .env. Do not copy any build host values into images.
+  for (const name of [
+    'OPENAI_API_KEY', 'OPENWEATHERMAP_API_KEY', 'YOUTUBE_API_KEY', 'ELEVENLABS_API_KEY',
+    'SPOTIFY_CLIENT_ID', 'SPOTIFY_CLIENT_SECRET', 'SPOTIFY_REDIRECT_URI', 'SPOTIFY_CONNECTION_ENCRYPTION_KEY',
+    'TWILIO_ACCOUNT_SID', 'TWILIO_API_KEY_SID', 'TWILIO_API_KEY_SECRET', 'TWILIO_AUTH_TOKEN',
+    'TWILIO_TWIML_APP_SID', 'TWILIO_WEBHOOK_BASE_URL',
+  ]) {
+    services['companion-api'].environment[name] = '${' + name + ':-}';
   }
   home.networks.kiosk = {};
   delete services.gateway.network_mode;

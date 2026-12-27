@@ -1,3 +1,5 @@
+import type { Request } from 'express';
+import twilio from 'twilio';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { appsModel, callModel, aiUsageService, deviceCredential, devicesService } = vi.hoisted(() => ({
@@ -51,6 +53,21 @@ describe('Twilio telephony service', () => {
     process.env.AI_USD_TO_EUR_RATE = '0.9';
     delete process.env.TWILIO_VOICE_BROWSER_RATE_USD_PER_MINUTE;
     delete process.env.TWILIO_VOICE_OUTBOUND_LANDLINE_RATE_USD_PER_MINUTE;
+  });
+
+  it('validates webhook signatures against the current auth token and configured URL', async () => {
+    const originalUrl = '/v1/telephony/twilio/incoming';
+    const body = { CallSid: 'CA' + '1'.repeat(32) };
+    const signature = twilio.getExpectedTwilioSignature('test-auth-token', 'https://api.example.test' + originalUrl, body);
+    const req = { originalUrl, body, get: () => signature } as unknown as Request;
+    vi.stubEnv('TWILIO_VALIDATE_WEBHOOKS', 'true');
+    try {
+      expect(await service.validateTwilioWebhook(req)).toBe(true);
+      vi.stubEnv('TWILIO_AUTH_TOKEN', 'replacement-test-token');
+      expect(await service.validateTwilioWebhook(req)).toBe(false);
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it('reserves the full enforced duration and permits only an allowlisted phone contact', async () => {

@@ -21,8 +21,8 @@ const webhookLimiter = rateLimit({
   legacyHeaders: false,
 });
 
-const requireTwilioSignature = (req: Request, res: Response, next: NextFunction) => {
-  if (!validateTwilioWebhook(req)) {
+const requireTwilioSignature = async (req: Request, res: Response, next: NextFunction) => {
+  if (!await validateTwilioWebhook(req)) {
     res.status(403).send({ message: 'Invalid Twilio signature' });
     return;
   }

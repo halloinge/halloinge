@@ -131,6 +131,7 @@ export const config = {
   },
   yoloUrl:
     publicValue("YOLO_URL", "NEXT_PUBLIC_YOLO_URL", "VITE_YOLO_URL") || "",
+  providerSocketDirectory: text(process.env.OMAT_PROVIDER_SOCKET_DIR),
   openWeatherMapApiKey: text(process.env.OPENWEATHERMAP_API_KEY),
   paperlessPaper: {
     apiUrl:

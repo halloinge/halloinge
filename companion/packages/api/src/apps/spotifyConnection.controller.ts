@@ -1,3 +1,4 @@
+import { spotifyRedirectUri } from '../providerKeys/store.js';
 import type { Request, Response } from 'express';
 import { ApiError, catchAsync } from '@internetderdinge/api';
 import * as spotify from './spotifyConnection.service.js';
@@ -24,7 +25,7 @@ export const disconnect = catchAsync(async (_req: Request, res: Response) => {
 });
 export const deviceStatus = catchAsync(async (_req: Request, res: Response) => {
   if (!res.locals.device.patient) {
-    noStore(res).send({ configured: Boolean(spotify.spotifyConfiguration()), connected: false, revision: null });
+    noStore(res).send({ configured: Boolean(await spotify.spotifyConfiguration()), connected: false, revision: null });
     return;
   }
   noStore(res).send(await spotify.connectionStatus(deviceScope(res)));
@@ -36,8 +37,8 @@ const cookieName = (stateHash: string) => `avmk_spotify_${stateHash}`;
 const cookieOptions = () => ({
   httpOnly: true,
   sameSite: 'lax' as const,
-  secure: spotify.spotifyConfiguration()?.redirectUri.startsWith('https:') || false,
-  path: new URL(spotify.spotifyConfiguration()!.redirectUri).pathname,
+  secure: spotifyRedirectUri().startsWith('https:'),
+  path: new URL(spotifyRedirectUri()).pathname,
 });
 export const authorize = catchAsync(async (req: Request, res: Response) => {
   const ticket = typeof req.query.ticket === 'string' ? req.query.ticket : '';

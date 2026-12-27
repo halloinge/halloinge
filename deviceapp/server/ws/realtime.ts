@@ -1,5 +1,6 @@
 import WebSocket, { WebSocketServer, type RawData } from "ws";
 import type { IncomingMessage } from "node:http";
+import { providerKey } from "../services/provider-keys.js";
 import { config } from "../config.js";
 import { consumeRealtimeBudgetTicket } from "../services/realtime-budget-ticket.js";
 import {
@@ -29,7 +30,7 @@ function closeQuietly(socket: WebSocket): void {
 
 export function createRealtimeServer(): WebSocketServer {
   const server = new WebSocketServer({ noServer: true });
-  server.on("connection", (client, request: IncomingMessage) => {
+  server.on("connection", async (client, request: IncomingMessage) => {
     console.log("Realtime client connected");
     const ticketValue = new URL(request.url || REALTIME_PATH, "http://device.local").searchParams.get("ticket") || "";
     const budgetTicket = consumeRealtimeBudgetTicket(ticketValue);
@@ -37,7 +38,14 @@ export function createRealtimeServer(): WebSocketServer {
       client.close(1008, "Invalid or expired realtime ticket");
       return;
     }
-    if (!config.openAi.apiKey) {
+    // Hold the initial session.update frame until the local lookup finishes.
+    client.pause();
+    const onLookupError = () => client.terminate();
+    client.once("error", onLookupError);
+    const apiKey = await providerKey("openai");
+    client.off("error", onLookupError);
+    if (!apiKey || client.readyState !== WebSocket.OPEN) {
+      client.resume();
       client.close(1011, "OPENAI_API_KEY missing");
       void releaseOrganizationAiBudget({
         deviceKey: budgetTicket.deviceKey,
@@ -48,7 +56,7 @@ export function createRealtimeServer(): WebSocketServer {
     const realtimeModel = budgetTicket.model;
     const target = new WebSocket(
       `${config.openAi.realtimeUrl}?model=${encodeURIComponent(realtimeModel)}`,
-      { headers: { Authorization: `Bearer ${config.openAi.apiKey}` } },
+      { headers: { Authorization: `Bearer ${apiKey}` } },
     );
     const pending: Array<{
       data: RawData | string;
@@ -84,6 +92,7 @@ export function createRealtimeServer(): WebSocketServer {
       }
     });
 
+    client.resume();
     target.on("open", () => {
       console.log("Realtime target connected");
       for (const message of pending.splice(0)) {

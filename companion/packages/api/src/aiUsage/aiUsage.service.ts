@@ -1,3 +1,4 @@
+import { providerCredentials } from '../providerKeys/store.js';
 import { createHash, randomUUID } from 'node:crypto';
 import AiBudget from './aiBudget.model.js';
 import AiReservation from './aiReservation.model.js';
@@ -190,7 +191,7 @@ async function releaseExpiredReservations(organization: string, now = new Date()
 }
 
 async function ensureTwilioNumberCharges(organization: string, now: Date, timeZone: string) {
-  if (!process.env.TWILIO_ACCOUNT_SID?.trim()) return;
+  if (!(await providerCredentials('twilio')).accountSid) return;
   const { dayKey, monthKey } = periodKeys(now, timeZone);
   const numbers = (await Apps.distinct('call.twilioPhoneNumber', {
     organization,

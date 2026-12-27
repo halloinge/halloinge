@@ -1,3 +1,4 @@
+import { canManageProviderKeys, recordSetupOwner } from '../providerKeys/store.js';
 import { closeSessionSockets } from './sockets.js';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { betterAuth } from 'better-auth';
@@ -207,7 +208,10 @@ export function createIdentityService() {
           after: async (created, ctx) => {
             if (ctx?.path !== '/sign-up/email') return;
             const code = ctx.headers?.get('x-registration-code') ?? '';
-            if (setupCode(code)) return provisionFirstOperator(created.id);
+            if (setupCode(code)) {
+              await recordSetupOwner(created.id);
+              return provisionFirstOperator(created.id);
+            }
             if (!/^[\w-]{43}$/.test(code)) return;
             const grant = await database()
               .collection('authEnrollments')
@@ -282,6 +286,7 @@ export function mountAuth(app: Express) {
       .findOne({ providerId: 'credential', accountId: user.id }, { projection: { _id: 1 } });
     res.json({
       localAccount: Boolean(local),
+      ...(await canManageProviderKeys(user.id) && { manageProviderKeys: true }),
       deviceOrigin: deviceOrigin(),
       iceServers: process.env.WEBRTC_ICE_SERVERS || undefined,
       token,

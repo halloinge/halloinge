@@ -1,3 +1,4 @@
+import providerKeys from './providerKeys/routes.js';
 import { mountAuth } from './auth/session.js';
 import { logger, authLimiter, ApiError } from '@internetderdinge/api';
 import express from 'express';
@@ -156,6 +157,7 @@ if (config.env === 'production') {
 
 // ───── ROUTES & DASHBOARD ───────────────────────────────────────────────────
 mountAuth(app);
+app.use('/v1/provider-keys', providerKeys);
 // Community actions and installation receipts are small JSON requests.
 app.use('/v1/marketplace', express.json({ limit: '80kb' }));
 app.use(express.json({ limit: '50mb' }));

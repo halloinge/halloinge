@@ -246,6 +246,66 @@ Tailnet-Regeln auf berechtigte Angehörige. Die HTTPS-Zertifikate verwaltet
 hier Tailscale, der lokale Zertifikatsimport entfällt. Es gibt keine
 Routerfreigabe und keinen Funnel. Der Fernzugriff benötigt Internet.
 
+## Externe Dienste
+
+Melde dich in der Companion App mit dem Konto der Ersteinrichtung an und öffne
+**Einstellungen → Externe Dienste**. Auf dem Handy heißt der Menüpunkt **Mehr**.
+Dort kannst du OpenAI, OpenWeatherMap, YouTube, ElevenLabs, Spotify und Twilio für die gesamte Installation
+einrichten, testen, ersetzen und entfernen. Ein lokales Profil ohne Konto muss
+dafür zuerst mit einem Handy gekoppelt werden. Einladungen und Gruppenrechte
+geben keinen Zugriff auf die Schlüsselverwaltung. Bei alten Installationen ohne
+gespeicherte Eigentümer-ID bleibt die Verwaltung gesperrt.
+
+**Verbindung testen** schickt eine kurze Anfrage ohne Profildaten an den jeweiligen
+Anbieter. Bei Twilio werden Konto und TwiML App getrennt abgefragt. Die Prüfung speichert keine Eingabe und prüft keine Modellrechte oder
+Guthaben. **Speichern** übernimmt auch ungetestete Schlüssel. Die Änderung gilt
+für neue Anfragen und Sprachsitzungen. Bereits laufende Sitzungen bleiben bestehen.
+**Entfernen** löscht die lokale Kopie. Einen kompromittierten Schlüssel zusätzlich
+beim Anbieter sperren.
+
+| Dienst | Vorgabe für den Server | Verwendung |
+| --- | --- | --- |
+| OpenAI | `OPENAI_API_KEY` | Sprache, Bild- und Dokumentanalyse |
+| OpenWeatherMap | `OPENWEATHERMAP_API_KEY` | Wetter und Vorhersage |
+| YouTube | `YOUTUBE_API_KEY` | Video- und Playlistsuche mit der YouTube Data API v3 |
+| ElevenLabs | `ELEVENLABS_API_KEY` | Sprachausgabe, Test über die Stimmenliste |
+| Spotify | `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` | Playlistsuche und Anmeldung |
+| Twilio | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_API_KEY_SID`, `TWILIO_API_KEY_SECRET`, `TWILIO_TWIML_APP_SID` | Telefonie |
+
+Im erzeugten Desktop-Projekt kannst du diese Variablen in einer eigenen `.env`
+neben der Compose-Datei vorgeben. Auf Balena setzt du sie für `companion-api`.
+Für OpenAI und Wetter werden auch bestehende Vorgaben des Device-Servers
+`web` berücksichtigt. Jeder Server verwendet zuerst seinen eigenen nichtleeren
+Wert, dann den des anderen Servers. Die übrigen Zugangsdaten bleiben in der API.
+Jede Vorgabe sperrt das zugehörige Feld. Bei Spotify und Twilio gibst du die
+übrigen Felder zusammen ein. Eine Vorgabe allein überschreibt keine gespeicherten
+Werte. Ersetzen speichert nur die neu eingegebenen Felder. Entfernen löscht
+alle lokal hinterlegten Werte des Dienstes.
+Nach Änderungen der Umgebung die betroffenen Container neu erstellen.
+`npm run dev:device` lädt absichtlich keine lokalen Zugangsdaten.
+
+**Spotify** prüft beim Verbindungstest die Client ID und das Client Secret für
+die Suche. Registriere die angezeigte Redirect URI exakt im Spotify Dashboard
+und verbinde das Spotify-Konto pro Profil. Die API leitet die Adresse von der
+Companion App ab. `SPOTIFY_REDIRECT_URI` hat Vorrang. Ein eigener Schlüssel für
+die gespeicherten Anmeldungen liegt im Volume `identity`. Einen bestehenden
+`SPOTIFY_CONNECTION_ENCRYPTION_KEY` unbedingt beibehalten.
+
+**Twilio** braucht öffentlich erreichbare HTTPS-Webhooks. Lokales WLAN und
+privater Fernzugriff allein genügen dafür nicht. Die App zeigt standardmäßig
+die Companion-Adresse an. Über `TWILIO_WEBHOOK_BASE_URL` kannst du eine
+öffentliche Basisadresse vorgeben. Für die TwiML App `/v1/telephony/twilio/outgoing`
+und für die Rufnummer `/v1/telephony/twilio/incoming` als POST eintragen.
+Auch `/v1/telephony/twilio/status` muss erreichbar sein. Weise die Rufnummer
+im Profil zu. Der Test löst keinen Anruf aus und prüft keine Webhooks.
+
+Die API legt bei der ersten Ausführung oder beim Update einen separaten
+Schlüssel im Volume `identity` an. Die verschlüsselten Werte liegen in MongoDB.
+Nur `web` und `companion-api` teilen das private Volume `provider-sockets`
+für Unix-Sockets. Es enthält keine Schlüsseldateien. Stelle beide Server und
+die Companion App gemeinsam aus einem neu erzeugten Projekt bereit und behalte
+die bisherigen Daten- und Identitätsvolumes bei.
+
 ## Betrieb und Sicherung
 
 - `next-pwa` behält seine Balena-Berechtigungen, D-Bus und das Volume
@@ -265,7 +325,7 @@ Routerfreigabe und keinen Funnel. Der Fernzugriff benötigt Internet.
 - Sichere `mongo-data`, `mongo-config`, `db-login`, `identity`, `settings`
   und `tls` sowie gegebenenfalls `tailscale` zusammen, verschlüsselt und
   bei gestoppten Diensten. Prüfe die Wiederherstellung getrennt, ohne eine
-  kopierte Tailscale-Identität parallel zu betreiben. `sockets` und `enrol`
+  kopierte Tailscale-Identität parallel zu betreiben. `sockets`, `provider-sockets` und `enrol`
   sind temporär. Kein automatisches externes Backup. Beim Flottenwechsel
   oder Löschen von Volumes können Daten und Schlüssel verloren gehen.
 

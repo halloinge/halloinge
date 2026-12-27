@@ -5,7 +5,14 @@ import { Readable } from 'stream';
 import Ai from './ai.model.js';
 import * as detectionEventsService from '../detectionEvents/detectionEvents.service.js';
 import * as aiUsageService from '../aiUsage/aiUsage.service.js';
-import { logger, devicesService } from '@internetderdinge/api';
+import { providerKey } from '../providerKeys/store.js';
+import { ApiError, logger, devicesService } from '@internetderdinge/api';
+
+async function openAiClient() {
+  const apiKey = await providerKey('openai');
+  if (!apiKey) throw new ApiError(503, 'OpenAI is not configured');
+  return new OpenAI({ apiKey });
+}
 
 type DetectType = 'intake' | 'fall';
 
@@ -77,6 +84,7 @@ interface AiResponse {
 
 export const analyseVideo = async ({ detect, images, organization, modelChoice }: AnalyseVideoArgs): Promise<AiResponse | undefined> => {
   const model = configuredAnalysisModel(modelChoice && modelChoice !== 'default' ? modelChoice : process.env.OPENAI_ANALYSIS_MODEL, 'gpt-4o');
+  const openai = await openAiClient();
   const reservation = await aiUsageService.createReservation({
     organization,
     provider: 'openai',
@@ -86,7 +94,6 @@ export const analyseVideo = async ({ detect, images, organization, modelChoice }
     estimatedCostEur:
       Math.round((model === 'gpt-6-astra' ? 0.3 + images.length * 0.15 : 0.03 + images.length * 0.03) * 100) / 100,
   });
-  const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
   const imageList = images.map((url) => ({
     type: 'image_url' as const,
     image_url: { url },
@@ -108,9 +115,9 @@ export const analyseVideo = async ({ detect, images, organization, modelChoice }
       ],
       ...(model === 'gpt-6-astra' ? analysisCompletionOptions(model, 1024) : { max_tokens: 1024 }),
     });
-  } catch (error) {
+  } catch {
     await aiUsageService.releaseReservation({ organization, reservationId: reservation.reservationId });
-    throw error;
+    throw new ApiError(502, 'Analysis unavailable');
   }
 
   const aiUsage = summarizeOpenAiUsage({
@@ -140,14 +147,14 @@ interface GenerateTextArgs {
 }
 
 export const generateText = async ({ audio }: GenerateTextArgs): Promise<{ text: string }> => {
-  const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+  const openai = await openAiClient();
   const audioBuffer = Buffer.from(audio, 'base64');
   const converted = await toFile(Readable.from(audioBuffer), 'audio.webm');
   const transcription = await openai.audio.transcriptions.create({
     file: converted,
     model: 'whisper-1',
     language: 'de',
-  });
+  }).catch(() => { throw new ApiError(502, 'Transcription unavailable'); });
 
   return { text: transcription.text };
 };

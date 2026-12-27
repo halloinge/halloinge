@@ -1,4 +1,4 @@
-import { captionModel } from "./captionModel";
+import { captionModel } from "./captionModel.mts";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
 import { randomUUID } from "node:crypto";

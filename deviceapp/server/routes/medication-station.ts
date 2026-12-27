@@ -2,7 +2,7 @@ import { patientAnalysisModel } from "../services/analysis-model-settings.js";
 import type { Application, RequestHandler } from "express";
 import { createHash } from "node:crypto";
 import { z } from "zod";
-import { config } from "../config.js";
+import { providerKey } from "../services/provider-keys.js";
 import { readRequestText } from "../http-utils.js";
 import { createVisionReader } from "../services/medication-station-vision.js";
 import { packageResultSchema } from "../../src/lib/medicationStationSchema.js";
@@ -36,12 +36,6 @@ export function registerMedicationStationRoutes(
   app: Application,
   options: { reader?: Reader | null; now?: () => number } = {}
 ) {
-  const reader =
-    options.reader === undefined
-      ? config.openAi.apiKey
-        ? createVisionReader(config.openAi.apiKey, config.openAi.packageModel)
-        : null
-      : options.reader;
   const now = options.now ?? Date.now;
   const clients = new Map<string, { at: number; busy: boolean }>();
   const sameOrigin: RequestHandler = (req, res, next) => {
@@ -58,8 +52,9 @@ export function registerMedicationStationRoutes(
     res.setHeader("cache-control", "no-store");
     next();
   };
-  app.get("/api/medication-station/config", sameOrigin, (_req, res) => {
-    res.json({ packageRecognition: Boolean(reader), intervalMs: 12000 });
+  app.get("/api/medication-station/config", sameOrigin, async (_req, res) => {
+    const enabled = options.reader === undefined ? await providerKey("openai") : options.reader;
+    res.json({ packageRecognition: Boolean(enabled), intervalMs: 12000 });
   });
   app.post("/api/medication-station/packages", sameOrigin, async (req, res) => {
     let payload: z.infer<typeof payloadSchema>;
@@ -71,7 +66,8 @@ export function registerMedicationStationRoutes(
       res.status(400).json({ error: "Ungültiges oder zu großes Kamerabild." });
       return;
     }
-    if (!reader) {
+    const apiKey = options.reader === undefined ? await providerKey("openai") : "";
+    if (!apiKey && !options.reader) {
       res.status(503).json({
         error:
           "Packungserkennung ist noch nicht eingerichtet. Die Positionsverfolgung funktioniert weiterhin.",
@@ -104,15 +100,10 @@ export function registerMedicationStationRoutes(
     res.on("close", () => abort.abort());
     try {
       const selectedReader =
-        options.reader === undefined
-          ? createVisionReader(
-              config.openAi.apiKey,
-              await patientAnalysisModel(
-                req.get("x-device-key") || "",
-                "packages"
-              )
-            )
-          : reader;
+        options.reader ?? createVisionReader(
+          apiKey,
+          await patientAnalysisModel(req.get("x-device-key") || "", "packages")
+        );
       const result = packageResultSchema.parse(
         await selectedReader(payload.images ?? payload.image!, abort.signal)
       );

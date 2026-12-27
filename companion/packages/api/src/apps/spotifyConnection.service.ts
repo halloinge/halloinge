@@ -1,3 +1,4 @@
+import { providerCredentials, spotifyRedirectUri } from '../providerKeys/store.js';
 import { randomBytes } from 'node:crypto';
 import { ApiError, usersService } from '@internetderdinge/api';
 import { SpotifyAuthorization, SpotifyConnection } from './spotifyConnection.model.js';
@@ -12,23 +13,14 @@ export type SpotifyPatient = { patient: string; organization: string };
 const random = () => randomBytes(32).toString('base64url');
 const context = (scope: SpotifyPatient) => `${scope.organization}:${scope.patient}`;
 const scopes = 'streaming user-read-email user-read-private user-modify-playback-state user-read-playback-state';
-export function spotifyConfiguration() {
-  const clientId = process.env.SPOTIFY_CLIENT_ID?.trim();
-  const redirectUri = process.env.SPOTIFY_REDIRECT_URI?.trim();
+export async function spotifyConfiguration() {
+  const { clientId } = await providerCredentials('spotify');
+  const redirectUri = spotifyRedirectUri();
   if (!clientId || !redirectUri || !spotifySecretConfigured()) return null;
-  try {
-    const url = new URL(redirectUri);
-    if (url.protocol !== 'https:' && !(url.protocol === 'http:' && ['127.0.0.1', '[::1]'].includes(url.hostname)))
-      return null;
-    if (!url.pathname.endsWith('/apps/spotify/callback') || url.search || url.hash || url.username || url.password)
-      return null;
-    return { clientId, redirectUri };
-  } catch {
-    return null;
-  }
+  return { clientId, redirectUri };
 }
-function requiredConfiguration() {
-  const config = spotifyConfiguration();
+async function requiredConfiguration() {
+  const config = await spotifyConfiguration();
   if (!config) throw new ApiError(503, 'Die Spotify-Verbindung ist serverseitig noch nicht eingerichtet.');
   return config;
 }
@@ -40,15 +32,16 @@ async function assertPatientScope(scope: SpotifyPatient) {
 export async function connectionStatus(scope: SpotifyPatient) {
   await assertPatientScope(scope);
   const entry = await SpotifyConnection.findOne(scope).select('+refreshCipher').lean();
+  const configured = Boolean(await spotifyConfiguration());
   return {
-    configured: Boolean(spotifyConfiguration()),
-    connected: Boolean(entry?.refreshCipher),
+    configured,
+    connected: configured && Boolean(entry?.refreshCipher),
     revision: entry?.revision || null,
   };
 }
 export async function startConnection(scope: SpotifyPatient) {
   await assertPatientScope(scope);
-  const config = requiredConfiguration();
+  const config = await requiredConfiguration();
   const ticket = random();
   const state = random();
   const verifier = randomBytes(64).toString('base64url');
@@ -74,7 +67,7 @@ export async function startConnection(scope: SpotifyPatient) {
   return { authorizeUrl: authorizeUrl.toString() };
 }
 export async function launchConnection(ticket: string) {
-  const config = requiredConfiguration();
+  const config = await requiredConfiguration();
   const browser = random();
   const entry = await SpotifyAuthorization.findOneAndUpdate(
     {
@@ -137,7 +130,7 @@ async function requestToken(parameters: URLSearchParams) {
   return token;
 }
 export async function finishConnection(state: string, browser: string, code: string) {
-  const config = requiredConfiguration();
+  const config = await requiredConfiguration();
   // Atomic, expiring, browser-bound consumption prevents callback replay and login CSRF.
   const entry = await SpotifyAuthorization.findOneAndDelete({
     stateHash: hashSpotifySecret(state),
@@ -175,10 +168,11 @@ export async function disconnectConnection(scope: SpotifyPatient) {
 const refreshing = new Map<string, Promise<{ accessToken: string; expiresIn: number }>>();
 export async function patientAccessToken(scope: SpotifyPatient) {
   await assertPatientScope(scope);
-  const key = context(scope);
+  const { clientId } = await requiredConfiguration();
+  const key = context(scope) + ':' + clientId;
   const pending = refreshing.get(key);
   if (pending) return pending;
-  const operation = refreshAccessToken(scope);
+  const operation = refreshAccessToken(scope, clientId);
   refreshing.set(key, operation);
   try {
     return await operation;
@@ -186,8 +180,7 @@ export async function patientAccessToken(scope: SpotifyPatient) {
     if (refreshing.get(key) === operation) refreshing.delete(key);
   }
 }
-async function refreshAccessToken(scope: SpotifyPatient) {
-  const config = requiredConfiguration();
+async function refreshAccessToken(scope: SpotifyPatient, clientId: string) {
   const entry = await SpotifyConnection.findOne(scope).select('+refreshCipher').lean();
   if (!entry?.refreshCipher) throw new ApiError(409, 'Bitte Spotify in der Companion App verbinden.');
   let token: any;
@@ -195,7 +188,7 @@ async function refreshAccessToken(scope: SpotifyPatient) {
     token = await requestToken(
       new URLSearchParams({
         grant_type: 'refresh_token',
-        client_id: config.clientId,
+        client_id: clientId,
         refresh_token: decryptSpotifySecret(entry.refreshCipher, context(scope)),
       })
     );

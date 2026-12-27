@@ -7,6 +7,7 @@ import AppSettingsPanel from "components/SettingsApps/AppSettingsPanel";
 import VideoGreetings from "./VideoGreetings";
 import { GalleryOptions, type Album, type Review } from "./GalleryOptions";
 import VoiceMessageRecorder from "./VoiceMessageRecorder";
+import { waitForUploadConnection } from "./uploadConnection";
 import React, { useEffect, useRef, useState } from "react";
 import { AppIcon } from "ui/AppIcon";
 import {
@@ -149,6 +150,14 @@ export default function PhotoSettings({
   const selectionTouched = useRef(false);
   const [progress, setProgress] = useState("");
   const [isUploading, setIsUploading] = useState(false);
+  const batch = useRef<AbortController | null>(null);
+  useEffect(() => {
+    setIsUploading(false);
+    return () => {
+      batch.current?.abort();
+      batch.current = null;
+    };
+  }, [patient.id, organization]);
   const [draggedPhotoId, setDraggedPhotoId] = useState<string | null>(null);
   const [dropTargetPhotoId, setDropTargetPhotoId] = useState<string | null>(
     null,
@@ -311,7 +320,7 @@ export default function PhotoSettings({
   );
 
   const uploadFiles = async (files: File[]) => {
-    if (isUploading || !files.length) return;
+    if (batch.current || !files.length) return;
 
     const validFiles = files.filter(
       (file) =>
@@ -332,18 +341,31 @@ export default function PhotoSettings({
       return;
     }
 
+    const controller = new AbortController();
+    batch.current = controller;
     setIsUploading(true);
     let uploadedCount = 0;
     let failedCount = 0;
     let storageLimitReached = false;
-    for (const file of validFiles) {
+    filesLoop: for (const file of validFiles) {
+      if (controller.signal.aborted) return;
       try {
         const input = {
           patientId: patient.id, organization, uploadId: crypto.randomUUID(), description: "",
           contentType: file.type, data: await fileBase64(file),
         };
         for (let attempt = 0; ; attempt++) {
-          setProgress(`Datei ${uploadedCount + failedCount + 1} von ${validFiles.length}` +
+          if (controller.signal.aborted) return;
+          const position = `Datei ${uploadedCount + failedCount + 1} von ${validFiles.length}`;
+          if (navigator.onLine === false) {
+            setProgress(position + " · Warte auf die Internetverbindung …");
+            if (!await waitForUploadConnection(controller.signal)) {
+              if (controller.signal.aborted) return;
+              failedCount = validFiles.length - uploadedCount;
+              break filesLoop;
+            }
+          }
+          setProgress(position +
             (attempt ? " · Erneuter Versuch " + attempt : ""));
           try {
             await uploadPhoto(input).unwrap();
@@ -363,7 +385,10 @@ export default function PhotoSettings({
         }
       }
     }
-    await photos.refetch();
+    if (controller.signal.aborted) return;
+    if (navigator.onLine !== false) await photos.refetch();
+    if (controller.signal.aborted) return;
+    batch.current = null;
     setIsUploading(false);
 
     if (uploadedCount) {

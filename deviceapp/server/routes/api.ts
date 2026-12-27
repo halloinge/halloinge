@@ -3,6 +3,7 @@ import { access, readFile } from "node:fs/promises";
 import { Readable } from "node:stream";
 import path from "node:path";
 import type { Application, Request, Response } from "express";
+import { providerKey } from "../services/provider-keys.js";
 import { config } from "../config.js";
 import {
   asyncHandler,
@@ -686,7 +687,8 @@ export function registerApiRoutes(app: Application): void {
         response.status(400).json({ error: "Please provide a location" });
         return;
       }
-      if (!config.openWeatherMapApiKey) {
+      const apiKey = await providerKey("openweathermap");
+      if (!apiKey) {
         response
           .status(500)
           .json({ error: "Server error: API key not configured" });
@@ -695,17 +697,17 @@ export function registerApiRoutes(app: Application): void {
       const endpoint = kind === "forecast" ? "forecast" : "weather";
       const url = `https://api.openweathermap.org/data/2.5/${endpoint}?q=${encodeURIComponent(
         location
-      )}&appid=${config.openWeatherMapApiKey}&units=metric&lang=${language}`;
+      )}&appid=${encodeURIComponent(apiKey)}&units=metric&lang=${encodeURIComponent(language)}`;
       try {
-        const upstream = await fetch(url);
+        const upstream = await fetch(url, { redirect: "error" });
         const data = (await upstream.json()) as Record<string, unknown>;
         if (!upstream.ok) {
-          response.status(upstream.status).json({ error: data.message });
+          response.status(upstream.status).json({ error: "Weather service unavailable" });
           return;
         }
         response.json(data);
-      } catch (error) {
-        console.error("Error fetching weather data", error);
+      } catch {
+        console.error("Error fetching weather data");
         response
           .status(500)
           .json({ error: "Server error: unable to fetch weather data" });

@@ -359,6 +359,12 @@ BASE_URL=http://127.0.0.1:3203 npm run smoke
 
 Public browser configuration is generated at runtime by `/runtime-config.js`. Production values come from the container environment; `.env` files are not copied into production images.
 
+The [integrated home installation](../tools/balena-home/README.md#externe-dienste)
+also supports OpenAI and weather keys stored by the Companion App. Its generator
+sets `OMAT_PROVIDER_SOCKET_DIR` on the device server to the private directory
+shared only with the local companion API. Leave it unset for hosted deployments.
+Server environment values always take precedence.
+
 ## Spotify
 
 Spotify playback uses the Web Playback SDK and requires a Spotify Premium
@@ -421,7 +427,8 @@ stream, backend route, or port is needed.
 ## YouTube
 
 Enable YouTube Data API v3 in Google Cloud and set the server-only
-`YOUTUBE_API_KEY` on the companion API. The browser calls the paired-device
+`YOUTUBE_API_KEY` on the companion API or enter it in the local Companion App.
+The browser calls the paired-device
 companion endpoint directly for playlist videos and search, while neither the
 browser nor the device deployment receives the Google key. Set
 `COMPANION_API_URL` (or the companion WebSocket URL) to a browser-reachable
@@ -607,7 +614,7 @@ zusätzliche Kachel automatisch.
 
 Die Anleitung unter `/menu/guide` erklärt die Bedienung in fünf kurzen Schritten.
 Die Illustrationen und ihre ImageGen-Prompts liegen in `public/guide/`.
-Für das Vorlesen benötigt der Server den vorhandenen `OPENAI_API_KEY` und eine
+Für das Vorlesen benötigt der Server einen OpenAI-Schlüssel und eine
 gültige Gerätekopplung. Es werden nur feste Anleitungstexte gesprochen; Modell und
 Stimme sind `gpt-4o-mini-tts` und `marin`, unabhängig von Bewegungscoach-Einstellungen.
 

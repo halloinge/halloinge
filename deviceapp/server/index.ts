@@ -30,6 +30,8 @@ async function main(): Promise<void> {
       import("./ws/index.js"),
     ]);
   const application = await createApplication();
+  const { startProviderSocket } = await import("./services/provider-keys.js");
+  const providerSocket = startProviderSocket();
   const server = createServer(
     { maxHeaderSize: config.maxHeaderSize },
     application.app,
@@ -48,6 +50,7 @@ async function main(): Promise<void> {
     try {
       await webSockets.close();
       await closeServer(server);
+      if (providerSocket) await closeServer(providerSocket);
       await application.close();
       clearTimeout(forceTimer);
       process.exitCode = 0;
