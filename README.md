@@ -1,57 +1,63 @@
-# Hallo Inge
+[![Hallo Inge — The open senior tablet. A family video call between a tablet and a phone.](https://raw.githubusercontent.com/halloinge/.github/main/profile/hallo-inge.svg)](https://halloinge.com/#einblicke)
 
-Hallo Inge connects a device for everyday use with a companion app for relatives and caregivers.
-It supports video calls, shared activities, reminders and an optional connection to an external
-ANABOX smart medication dispenser. This is experimental software for research.
+<p align="center">
+  <strong><a href="https://halloinge.com">Website</a></strong> &nbsp; · &nbsp;
+  <strong><a href="https://halloinge.com/docs">Documentation</a></strong> &nbsp; · &nbsp;
+  <strong><a href="https://github.com/halloinge/halloinge/discussions">Discussions</a></strong>
+</p>
 
-[Website and documentation](https://halloinge.com) · [Website source](https://github.com/halloinge/website)
+**Hallo Inge** is open-source tablet software for older adults and their families.
+The home screen can be as simple as one large button to call Anna. Add a photo album,
+a favorite radio station or a calendar as needed. Family members and caregivers can
+share photos, add appointments and manage the tablet from the companion app.
 
-| Directory | Contents |
-| --- | --- |
-| [deviceapp](deviceapp/) | Device app, Express server, Electron kiosk and Android client |
-| [companion](companion/) | Companion app, native wrappers, API and shared libraries |
-| [yolo](yolo/) | Optional pose detection service |
-| [tools](tools/) | Self-hosting, device setup and community app tools |
+> [!NOTE]
+> Hallo Inge is experimental research software. Use test data when trying the apps.
 
-The device app consists of a Vite/React frontend and an Express backend. Express serves the compiled frontend, the API, OIDC integration, and the `/realtime` and `/calls` WebSocket endpoints from one HTTP port. Pose estimation runs in the separate FastAPI/YOLO service.
+## Get started
 
-[Complete Dokploy installation](docs/dokploy.md) · [Companion self-hosting, Better Auth, OIDC and OpenHealth](docs/companion-auth.md) · [Omat apps, store and local MCP server](docs/apps.md)
-
-[Designsysteme und Patterns](docs/designsysteme.md) · [Companion App](http://localhost:9200/design-system) · [Device App](http://localhost:3203/design-system)
+- **Try the demo** in [English](https://halloinge.com/#einblicke) or [Deutsch](https://halloinge.com/de#einblicke). Switch between one button, three favorites and the full menu.
+- **Set up a device** with the [getting started guide](https://halloinge.com/docs/getting-started).
+- **Run it yourself** with the [local development instructions](#local-development) or the [full Dokploy installation](docs/dokploy.md).
+- **Join the community** to [ask a question](https://github.com/halloinge/halloinge/discussions/categories/q-a), [suggest an idea](https://github.com/halloinge/halloinge/discussions/categories/ideas) or [show your setup](https://github.com/halloinge/halloinge/discussions/categories/show-and-tell). English and German are welcome.
 
 ## Features
 
-- AI-supported medication intake and fall detection
-- YOLO pose estimation
-- Realtime audio chat through the same-origin `/realtime` bridge
-- WebRTC call signaling at `/calls`
-- Browser-native piano, glockenspiel, and drums for solo or synchronized
-  music-making during video calls
-- Senior-friendly free painting, tap-to-fill pictures, and generated line-art
-  templates with local PNG export
-- ANABOX smart calendar and device integration
-- Companion-managed personal appointments with device reminders
-- Companion-managed proactive check-ins and recurring daily routines
-- Companion-managed activation, gentle movement, and biography sessions
-- Weather, kiosk, and Raspberry Pi device controls
-- Wi-Fi setup through NetworkManager on Balena devices
-- Native screen-brightness control on Electron/Raspberry Pi and Windows kiosk,
-  including Companion remote control
-- Installable Electron desktop app for Windows, macOS, and Linux, including
-  the former Windows CLI launch, permission, Wi-Fi, and brightness functions
-- Companion-managed Bluetooth speaker discovery, pairing, connection, and
-  audio-output selection on Raspberry Pi devices
-- Allowlisted Home Assistant lights, scenes, covers, sensor states, and global
-  safety alerts in the patient-facing "Zuhause" app
+- **Video calls.** Draw together or play piano, glockenspiel and drums in sync during a [call](#video-calls). You can also play solo, generate pictures to color in and save your artwork as a PNG.
+- **Daily routines.** Schedule [appointments and reminders](#personal-calendar-and-reminders), [regular check-ins](#proactive-check-ins-and-daily-routines), gentle exercises and conversations about life stories in the companion app.
+- **Home controls.** Choose which [Home Assistant](#home-assistant) lights, scenes, covers and sensors appear in the *Zuhause* app. Show weather information and receive safety alerts across the device app.
+- **Device settings.** Adjust screen brightness locally or remotely on Raspberry Pi and Windows kiosks. Pair Bluetooth speakers and select audio output on Raspberry Pi from the companion app. Set up Wi-Fi through NetworkManager on Balena devices.
+- **Research features.** Explore pose estimation with YOLO, AI-assisted medication intake and fall detection. You can also connect an external ANABOX smart medication dispenser and calendar.
+- **Desktop apps.** Install the Electron app on Windows, macOS or Linux. On Windows, it includes the launch, permission, Wi-Fi and brightness controls from the former CLI.
+
+## Explore the repository
+
+| Component | What you’ll find |
+| --- | --- |
+| [Device app](deviceapp/) | React and Vite frontend, Express server, Electron kiosk and Android client |
+| [Companion app](companion/) | Web app, native wrappers, API and shared libraries for family members and caregivers |
+| [Pose detection](yolo/) | Optional FastAPI service for YOLO |
+| [Tools](tools/) | Self-hosting, device setup and community app tools |
+| [Website source](https://github.com/halloinge/website) | Interactive demo, documentation and image builder in a separate repository |
+
+Express serves the compiled device app, HTTP API, OIDC integration and both WebSocket
+endpoints on one port. The `/realtime` endpoint handles audio chat and `/calls` handles
+WebRTC signaling. Pose estimation runs in a separate service.
+
+### Developer guides
+
+- [Companion self-hosting, Better Auth, OIDC and OpenHealth](docs/companion-auth.md)
+- [Apps, store and local MCP server](docs/apps.md) · [Publishing community apps](docs/community-apps.md)
+- [Design systems and patterns](docs/designsysteme.md) · [Device app catalog](https://designsystem.halloinge.com/) · [Companion app catalog](https://designsystemcompanion.halloinge.com/)
 
 ## Local development
 
-Requirements:
+Use Node.js 24 for local development. The companion workspace also uses Yarn 1.
+For the optional pose detection service, install Python 3.
 
-- Node.js 24 and Yarn 1 for the companion workspace
-- Python 3
+### Device app
 
-Install and start the web application:
+From the repository root, install the dependencies and start the development servers.
 
 ```bash
 cd deviceapp
@@ -59,9 +65,19 @@ npm ci --legacy-peer-deps
 npm run dev
 ```
 
-For local-only environment values, copy `deviceapp/sample.env` to `deviceapp/.env`. Production containers do not copy `.env` files; Balena, Dokploy, and Coolify inject their environment at runtime.
+Open [the device app](http://localhost:3203) in your browser. Vite runs on port `3203`
+and Express on port `3204`. For local configuration, copy `deviceapp/sample.env` to
+`deviceapp/.env`. Production containers exclude `.env` files and receive their
+environment from Balena, Dokploy or Coolify at runtime.
 
-Start YOLO in a second terminal:
+The [companion setup guide](companion/README.md) covers the web app and API.
+With the respective development servers running, you can preview the
+[device app](http://localhost:3203/design-system) and
+[companion app](http://localhost:9200/design-system) design systems locally.
+
+### Pose detection (optional)
+
+In a second terminal, start YOLO from the repository root. The service listens on port `8000`.
 
 ```bash
 cd yolo
@@ -70,8 +86,6 @@ source .venv/bin/activate
 pip install -r requirements.txt
 python yolo_server.py
 ```
-
-The development command starts Vite on `3203` and Express on `3204`; YOLO uses `8000`.
 
 ## Production artifacts
 
